@@ -6,13 +6,42 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		AABBDFE53017DAA200261213 /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AABBDFE43017DAA200261213 /* SwiftOBD2 */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AA571202302664F9000FD611 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		AA5711F0302664F8000FD611 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AABBDFD13017BB5F00261213 /* OBDII_smple.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OBDII_smple.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AAAE3445301A5A890003BDFE /* Exceptions for "OBDII_smple" folder in "OBDII_smple" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"OBDII-smple-Info.plist",
+			);
+			target = AABBDFD03017BB5F00261213 /* OBDII_smple */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		AABBDFD33017BB5F00261213 /* OBDII_smple */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AAAE3445301A5A890003BDFE /* Exceptions for "OBDII_smple" folder in "OBDII_smple" target */,
+			);
 			path = OBDII_smple;
 			sourceTree = "<group>";
 		};
@@ -22,15 +51,25 @@
 		AABBDFCE3017BB5F00261213 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				AABBDFE53017DAA200261213 /* SwiftOBD2 in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		AA5711ED302664F8000FD611 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AA5711F0302664F8000FD611 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		AABBDFC83017BB5F00261213 = {
 			isa = PBXGroup;
 			children = (
 				AABBDFD33017BB5F00261213 /* OBDII_smple */,
+				AA5711ED302664F8000FD611 /* Frameworks */,
 				AABBDFD23017BB5F00261213 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -53,6 +92,7 @@
 				AABBDFCD3017BB5F00261213 /* Sources */,
 				AABBDFCE3017BB5F00261213 /* Frameworks */,
 				AABBDFCF3017BB5F00261213 /* Resources */,
+				AA571202302664F9000FD611 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
@@ -60,6 +100,9 @@
 				AABBDFD33017BB5F00261213 /* OBDII_smple */,
 			);
 			name = OBDII_smple;
+			packageProductDependencies = (
+				AABBDFE43017DAA200261213 /* SwiftOBD2 */,
+			);
 			productName = OBDII_smple;
 			productReference = AABBDFD13017BB5F00261213 /* OBDII_smple.app */;
 			productType = "com.apple.product-type.application";
@@ -88,6 +131,9 @@
 			);
 			mainGroup = AABBDFC83017BB5F00261213;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AABBDFE33017DAA200261213 /* XCLocalSwiftPackageReference "../VS_Code/SwiftOBD2-main" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AABBDFD23017BB5F00261213 /* Products */;
 			projectDirPath = "";
@@ -240,19 +286,24 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = .5;
+				DEVELOPMENT_TEAM = 5QGP9K6N4Y;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OBDII-smple-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Requires connection to OBDII dongle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = .5;
 				PRODUCT_BUNDLE_IDENTIFIER = "SR.OBDII-smple";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -271,19 +322,24 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = .5;
+				DEVELOPMENT_TEAM = 5QGP9K6N4Y;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "OBDII-smple-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Requires connection to OBDII dongle";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = .5;
 				PRODUCT_BUNDLE_IDENTIFIER = "SR.OBDII-smple";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -316,6 +372,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AABBDFE33017DAA200261213 /* XCLocalSwiftPackageReference "../VS_Code/SwiftOBD2-main" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../VS_Code/SwiftOBD2-main";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AABBDFE43017DAA200261213 /* SwiftOBD2 */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftOBD2;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AABBDFC93017BB5F00261213 /* Project object */;
 	validationLevel = 1;
