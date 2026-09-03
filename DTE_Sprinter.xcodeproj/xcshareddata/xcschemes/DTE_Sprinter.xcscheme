@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-               BuildableName = "OBDII_smple.app"
-               ReferencedContainer = "container:OBDII_smple.xcodeproj">
+               BuildableName = "DTE_Sprinter.app"
+               ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-            BuildableName = "OBDII_smple.app"
-            ReferencedContainer = "container:OBDII_smple.xcodeproj">
+            BuildableName = "DTE_Sprinter.app"
+            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,8 +61,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-            BuildableName = "OBDII_smple.app"
-            ReferencedContainer = "container:OBDII_smple.xcodeproj">
+            BuildableName = "DTE_Sprinter.app"
+            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

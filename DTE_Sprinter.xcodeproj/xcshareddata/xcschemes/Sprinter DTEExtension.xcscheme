@@ -18,7 +18,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AA5711EB302664F8000FD611"
                BuildableName = "Sprinter DTEExtension.appex"
-               ReferencedContainer = "container:OBDII_smple.xcodeproj">
+               ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,8 +30,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-               BuildableName = "OBDII_smple.app"
-               ReferencedContainer = "container:OBDII_smple.xcodeproj">
+               BuildableName = "DTE_Sprinter.app"
+               ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -63,15 +63,15 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AA5711EB302664F8000FD611"
             BuildableName = "Sprinter DTEExtension.appex"
-            ReferencedContainer = "container:OBDII_smple.xcodeproj">
+            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
          </BuildableReference>
       </RemoteRunnable>
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-            BuildableName = "OBDII_smple.app"
-            ReferencedContainer = "container:OBDII_smple.xcodeproj">
+            BuildableName = "DTE_Sprinter.app"
+            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <EnvironmentVariables>
@@ -105,8 +105,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-            BuildableName = "OBDII_smple.app"
-            ReferencedContainer = "container:OBDII_smple.xcodeproj">
+            BuildableName = "DTE_Sprinter.app"
+            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

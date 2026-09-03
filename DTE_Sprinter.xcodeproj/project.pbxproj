@@ -23,26 +23,26 @@
 
 /* Begin PBXFileReference section */
 		AA5711F0302664F8000FD611 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		AABBDFD13017BB5F00261213 /* OBDII_smple.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OBDII_smple.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AABBDFD13017BB5F00261213 /* DTE_Sprinter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DTE_Sprinter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AAAE3445301A5A890003BDFE /* Exceptions for "OBDII_smple" folder in "OBDII_smple" target */ = {
+		AAAE3445301A5A890003BDFE /* Exceptions for "DTE_Sprinter" folder in "DTE_Sprinter" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"OBDII-smple-Info.plist",
 			);
-			target = AABBDFD03017BB5F00261213 /* OBDII_smple */;
+			target = AABBDFD03017BB5F00261213 /* DTE_Sprinter */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AABBDFD33017BB5F00261213 /* OBDII_smple */ = {
+		AABBDFD33017BB5F00261213 /* DTE_Sprinter */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AAAE3445301A5A890003BDFE /* Exceptions for "OBDII_smple" folder in "OBDII_smple" target */,
+				AAAE3445301A5A890003BDFE /* Exceptions for "DTE_Sprinter" folder in "DTE_Sprinter" target */,
 			);
-			path = OBDII_smple;
+			path = DTE_Sprinter;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -68,7 +68,7 @@
 		AABBDFC83017BB5F00261213 = {
 			isa = PBXGroup;
 			children = (
-				AABBDFD33017BB5F00261213 /* OBDII_smple */,
+				AABBDFD33017BB5F00261213 /* DTE_Sprinter */,
 				AA5711ED302664F8000FD611 /* Frameworks */,
 				AABBDFD23017BB5F00261213 /* Products */,
 			);
@@ -77,7 +77,7 @@
 		AABBDFD23017BB5F00261213 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AABBDFD13017BB5F00261213 /* OBDII_smple.app */,
+				AABBDFD13017BB5F00261213 /* DTE_Sprinter.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,9 +85,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AABBDFD03017BB5F00261213 /* OBDII_smple */ = {
+		AABBDFD03017BB5F00261213 /* DTE_Sprinter */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "OBDII_smple" */;
+			buildConfigurationList = AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DTE_Sprinter" */;
 			buildPhases = (
 				AABBDFCD3017BB5F00261213 /* Sources */,
 				AABBDFCE3017BB5F00261213 /* Frameworks */,
@@ -97,14 +97,14 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				AABBDFD33017BB5F00261213 /* OBDII_smple */,
+				AABBDFD33017BB5F00261213 /* DTE_Sprinter */,
 			);
-			name = OBDII_smple;
+			name = DTE_Sprinter;
 			packageProductDependencies = (
 				AABBDFE43017DAA200261213 /* SwiftOBD2 */,
 			);
-			productName = OBDII_smple;
-			productReference = AABBDFD13017BB5F00261213 /* OBDII_smple.app */;
+			productName = DTE_Sprinter;
+			productReference = AABBDFD13017BB5F00261213 /* DTE_Sprinter.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -122,7 +122,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "OBDII_smple" */;
+			buildConfigurationList = AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "DTE_Sprinter" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -139,7 +139,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AABBDFD03017BB5F00261213 /* OBDII_smple */,
+				AABBDFD03017BB5F00261213 /* DTE_Sprinter */,
 			);
 		};
 /* End PBXProject section */
@@ -161,7 +161,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "OBDII_smple" */ = {
+		AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "DTE_Sprinter" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -224,7 +224,7 @@
 			};
 			name = Debug;
 		};
-		AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "OBDII_smple" */ = {
+		AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "DTE_Sprinter" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -280,7 +280,7 @@
 			};
 			name = Release;
 		};
-		AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "OBDII_smple" */ = {
+		AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DTE_Sprinter" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -316,7 +316,7 @@
 			};
 			name = Debug;
 		};
-		AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "OBDII_smple" */ = {
+		AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DTE_Sprinter" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -355,19 +355,19 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "OBDII_smple" */ = {
+		AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "DTE_Sprinter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "OBDII_smple" */,
-				AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "OBDII_smple" */,
+				AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "DTE_Sprinter" */,
+				AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "DTE_Sprinter" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "OBDII_smple" */ = {
+		AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DTE_Sprinter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "OBDII_smple" */,
-				AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "OBDII_smple" */,
+				AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DTE_Sprinter" */,
+				AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DTE_Sprinter" */,
 			);
 			defaultConfigurationName = Release;
 		};

@@ -86,7 +86,7 @@ s</string>
 				<key>trailing</key>
 				<string>switch frameCount  {
         case 1:
-                debugPrint("In init frames case 1  \(frames ) and count \(frames.count)")
+                obdDebug("In init frames case 1  \(frames ) and count \(frames.count)")
 </string>
 			</dict>
 			<key>type</key>
@@ -102,11 +102,56 @@ s</string>
 					<key>payload</key>
 					<dict>
 						<key>relative-path</key>
-						<string>OBDII_smple/ContentView.swift</string>
+						<string>DTE_Sprinter/ContentView.swift</string>
 					</dict>
 				</dict>
 				<key>type</key>
 				<string>DVTDocumentLocation</string>
+			</dict>
+			<key>type</key>
+			<string>bookmark</string>
+		</dict>
+		<dict>
+			<key>destination</key>
+			<dict>
+				<key>location-parameters</key>
+				<dict>
+					<key>EndingColumnNumber</key>
+					<string>0</string>
+					<key>EndingLineNumber</key>
+					<string>484</string>
+					<key>StartingColumnNumber</key>
+					<string>0</string>
+					<key>StartingLineNumber</key>
+					<string>483</string>
+					<key>Timestamp</key>
+					<string>810145585.990671</string>
+				</dict>
+				<key>rebasable-url</key>
+				<dict>
+					<key>base</key>
+					<string>workspace</string>
+					<key>payload</key>
+					<dict>
+						<key>relative-path</key>
+						<string>DTE_Sprinter/ContentView.swift</string>
+					</dict>
+				</dict>
+			</dict>
+			<key>text-context</key>
+			<dict>
+				<key>focused</key>
+				<string>                Text("Distance to Empty: \(viewModel.distanceToEmpty,  specifier: "%3.2f")  ")
+</string>
+				<key>leading</key>
+				<string>                
+                
+</string>
+				<key>trailing</key>
+				<string>                   .onChange(of: viewModel.distanceToEmpty) { _, newValue in
+                        if newValue  &gt; 0 {
+                            viewModel.distanceToEmpty_SF = viewModel.distanceToEmpty  } }
+</string>
 			</dict>
 			<key>type</key>
 			<string>bookmark</string>
