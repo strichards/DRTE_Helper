@@ -1,11 +1,20 @@
 //
 //  ContentView.swift
-//  DTE_Sprinter
+//  DRTE_Helper
 //
 //  Created by Steve on 7/27/26 from sample code
 //
 
-
+//TODO: finish Imperial/Metric display and GB Imperial gallons etc
+//TODO: (done) add Info Page credit SwiftOBD2 project and developer
+//TODO: update Info and About Pages with manual MPG, restart app info
+//TODO: (done) add license info
+//TODO: update project page info for submission
+//TODO: Review swift UI guidlines to make sure package conforms
+//TODO: App Icon
+//TODO: Carplay
+//TODO: (done) Add to settings (Manual MPG ) for not full time connection (also maybe tank percent or miles since last fill)
+//TODO: (partial needs testing) Add setting for WillRestoreState True or False (RestoreState does not work as coded in library)
 
 
 import SwiftUI
@@ -27,21 +36,26 @@ class ViewModel: ObservableObject {
     @Published var isActive  = true
  //   @Published var approximate_MPG_Pub: Double = 0.0
     
-    @AppStorage("fueltankSize")             var fueltankSize: Double = 0.0
     
-    @AppStorage("fuelEconomy")              var fuelEconomy:  Double = 0.0
+    @AppStorage("fueltankSize")             var fueltankSize:           Double = 40.0
     @AppStorage("accumulatedFuelEconomy")   var accumulatedFuelEconomy: Double = 0.0
-    @AppStorage("fuelEconomyCount")         var fuelEconomyCount: Int = 0
-    @AppStorage("useMetric")                var useMetric: Bool = false
+    @AppStorage("fuelEconomyCount")         var fuelEconomyCount:       Int = 0
     
-    @AppStorage("approximate_KPL_SF")       var approximate_KPL_SF: Double = 0.0  //  kilometers per liter
-    @AppStorage("approximate_MPG_SF")       var approximate_MPG_SF: Double = 0.0
+    @AppStorage("useMetric")                var useMetric:    Bool   = false
+    @AppStorage("fuelEconomy")              var fuelEconomy:  Double = 0.0
+    
+    @AppStorage("approximate_KPL_SF")       var approximate_KPL_SF:  Double = 0.0  //  kilometers per liter
+    @AppStorage("approximate_MPG_SF")       var approximate_MPG_SF:  Double = 0.0
     @AppStorage("distanceToEmpty_SF")       var distanceToEmpty_SF:  Double = 0.0
-    @AppStorage("gallonsRemaining_SF")      var gallonsRemaining_SF:  Double = 0.0
+    @AppStorage("gallonsRemaining_SF")      var gallonsRemaining_SF: Double = 0.0
     
     @AppStorage("accumulatedFuelEconomy_SF")  var accumulatedFuelEconomy_SF: Double = 0.0
-    @AppStorage("fuelEconomyCount_SF")        var fuelEconomyCount_SF: Int = 0
-    @AppStorage("fuelEconomy_SF")             var fuelEconomy_SF:  Double = 0.0
+    @AppStorage("fuelEconomyCount_SF")        var fuelEconomyCount_SF:       Int    = 0
+    @AppStorage("fuelEconomy_SF")             var fuelEconomy_SF:            Double = 0.0
+    
+    @AppStorage("useUserFE")                  var useUserFE:       Bool   = false       // use user entered fuel Economy
+    @AppStorage("userEnteredFE")              var userEnteredFE:   Double = 0.0         // user entered fuel Economy
+    @AppStorage("autoResumeOBDII")            var autoResumeOBDII: Bool   = false
  
     
     
@@ -123,7 +137,7 @@ class ViewModel: ObservableObject {
     public var gallonsRemaining: Double {
         let fuelLevel = (try? fuelLevelResponse.get())
         let sf = gallonsRemaining_SF.isFinite ? gallonsRemaining_SF : 0.0
-        obdDebug("In gallonsRemaining:  \(sf)")
+   //     obdDebug("In gallonsRemaining:  \(sf)")
         if (fuelLevel?.measurementResult?.value ?? 0.0) > 0 {
             let calcGallonsRemaining = (fuelLevel?.measurementResult?.value ?? 100.0) / 100   * fueltankSize
             return calcGallonsRemaining
@@ -134,10 +148,15 @@ class ViewModel: ObservableObject {
    
     
     public var distanceToEmpty: Double {
-        let mpg = approximateMPG.isFinite  ?  approximateMPG   : approximate_MPG_SF
+        let mpg: Double
+        if useUserFE  {
+            mpg = userEnteredFE.isFinite  ?  userEnteredFE   : 5.0
+          } else {
+            mpg = approximateMPG.isFinite  ?  approximateMPG   : approximate_MPG_SF
+          }
         let gr =  gallonsRemaining.isFinite  ? gallonsRemaining  :  gallonsRemaining_SF
         let sf =  distanceToEmpty_SF.isFinite ? distanceToEmpty_SF : 0.0
-        obdDebug("In DTE: SF:  \(sf)  gr: \(gr)  mpg: \(mpg)  ")
+  //      obdDebug("In DTE: SF:  \(sf)  gr: \(gr)  mpg: \(mpg)  ")
         let calcDistanceToEmpty = gr * mpg
         return calcDistanceToEmpty.isFinite ? calcDistanceToEmpty : sf
     }
@@ -178,7 +197,7 @@ class ViewModel: ObservableObject {
         }
     }
   
-    
+
     
     init(obdService: OBDService = OBDService(connectionType: .bluetooth)) {
         obdDebug(" === Trace === In ViewModel func  init.obdService ")
@@ -380,154 +399,198 @@ class ViewModel: ObservableObject {
 //
 
 // MARK: - Content View
-    struct ContentView: View {
-        
-        @StateObject private var viewModel = ViewModel()
-        
-        @AppStorage("fueltankSize")             private var fueltankSize: Double = 0.0
-        @AppStorage("accumulatedFuelEconomy")   private var accumulatedFuelEconomy: Double = 0.0
-        @AppStorage("fuelEconomyCount")         private var fuelEconomyCount: Int = 0
-        @AppStorage("pollingInterval")          private var pollingInterval: Int = 5
-        
-   //     @AppStorage("approximate_MPG_SF")       private var approximate_MPG_SF: Double = 0.0
-  //      @AppStorage("distanceToEmpty_SF")       private var distanceToEmpty_SF:  Double = 0.0
-      
-        
-        @State  private var latestConnectionState: ConnectionState = .disconnected
-        @State  private var StopbuttonText  = "Stop Continous Update"
-        @State  private var StartbuttonText = "Restart Updating"
-        @State          var pollerTask: Task<Void, Never>? = nil
-
-        @State  private var isShowingSettings = false
- 
-        
-        
-
-//#################################  View to Display data
-// MARK: - some View
-        var body: some View {
-            
-            
+struct ContentView: View {
+    
+    @Environment(\.dismiss)                 private var dismiss
+    @Environment(\.restartApp)                      var restartApp
+    
+    @StateObject                            private var viewModel = ViewModel()
+    
+    @AppStorage("fueltankSize")             private var fueltankSize: Double = 0.0
+    @AppStorage("accumulatedFuelEconomy")   private var accumulatedFuelEconomy: Double = 0.0
+    @AppStorage("fuelEconomyCount")         private var fuelEconomyCount: Int = 0
+    @AppStorage("pollingInterval")          private var pollingInterval: Int = 5
+    @AppStorage("autoResumeOBDII")                  var autoResumeOBDII: Bool   = false
+    
+    //     @AppStorage("approximate_MPG_SF")       private var approximate_MPG_SF: Double = 0.0
+    //      @AppStorage("distanceToEmpty_SF")       private var distanceToEmpty_SF:  Double = 0.0
+    
+    
+    @State  private var latestConnectionState: ConnectionState = .disconnected
+    @State  private var StopbuttonText  = "Stop Continous Update"
+    @State  private var StartbuttonText = "Restart Updating"
+    @State          var pollerTask: Task<Void, Never>? = nil
+    
+    @State  private var isShowingSettings = false
+    @State private var showMenu = false
+    
+    
+    
+    
+    //#################################  View to Display data
+    // MARK: - some View
+    var body: some View {
         NavigationStack {
             Form {
-            VStack(spacing: 10) {
-                Spacer()
-                let  latestConnectionState = viewModel.connectionState
-                
-                if viewModel.connectionState == .connectedToVehicle {
-                    Text("Connection State:  \(String(describing: latestConnectionState)) ")
-                    .bold()
-                }  else {
-                    if viewModel.connectionState == .connectedToAdapter {
+                VStack(spacing: 5) {
+                //    Spacer()
+                    let  latestConnectionState = viewModel.connectionState
+                    
+                    if viewModel.connectionState == .connectedToVehicle {
                         Text("Connection State:  \(String(describing: latestConnectionState)) ")
                             .bold()
-                    } else {
-                        Text("Connection State: \(String(describing: latestConnectionState)) ")
-                            .bold()
+                    }  else {
+                        if viewModel.connectionState == .connectedToAdapter {
+                            Text("Connection State:  \(String(describing: latestConnectionState)) ")
+                                .bold()
+                        } else {
+                            Text("Connection State: \(String(describing: latestConnectionState)) ")
+                                .bold()
+                        }
                     }
-                }
-                Spacer()
-                
+                    Spacer()
+                    
                     //     let fuelUsage = (try?  viewModel.fuelRateResponse.get())
                     // Engine Fuel Rate Section
                     //   if (fuelUsage?.measurementResult?.value ?? 0.0 ) > 0 {
-                if viewModel.connectionState == .connectedToVehicle {
-                    let fuelRate = (try?  viewModel.fuelRateResponse.get()  )
-                    Text("Fuel Rate Usage LPH: \(fuelRate?.measurementResult?.value ?? 0.0, specifier: "%2.2f") GPH: \(viewModel.approximateGPH,  specifier: "%2.2f") ")
+                    if viewModel.connectionState == .connectedToVehicle {
+                        let fuelRate = (try?  viewModel.fuelRateResponse.get()  )
+                        Text("Fuel Rate Usage LPH: \(fuelRate?.measurementResult?.value ?? 0.0, specifier: "%2.2f") GPH: \(viewModel.approximateGPH,  specifier: "%2.2f") ")
                         //   Text("            Engine Fuel Rate: \(viewModel.fuelRateResponse ?? 0.0,  specifier: "%2.2f")  L/H ")
                         //   Text("            Engine Fuel Rate: (missing)  L/H ")
-                } else {
-                    Text("Engine Fuel Rate:  N/A  ")
-                }
-
-                
-                
-                
-                
+                    } else {
+                        Text("Engine Fuel Rate:  N/A  ")
+                    }
+                    
+                    
+                    
+                    
+                    
                     // Fuel Tank Level Section
-                if viewModel.connectionState == .connectedToVehicle {
+                    if viewModel.connectionState == .connectedToVehicle {
                         //   if (fuelUsage?.measurementResult?.value ?? 0.0 ) > 0 {
                         // Example assuming you can extract a Double from the success case
-                    let fuelLevel = (try? viewModel.fuelLevelResponse.get())
-                    Text("Fuel Tank Level: \(fuelLevel?.measurementResult?.value ?? 0.0, specifier: "%3.2f") %")
+                        let fuelLevel = (try? viewModel.fuelLevelResponse.get())
+                        Text("Fuel Tank Level: \(fuelLevel?.measurementResult?.value ?? 0.0, specifier: "%3.2f") %")
                         //  Text("            Fuel Tank Level: \(viewModel.fuelLevelResponse,  specifier: "%2.2f") % ")
-                } else {
-                    Text("Fuel Tank Level:  N/A  ")
-                }
-                
-                
-
-                
-                    // Vehicle Speed Section
-                if viewModel.connectionState == .connectedToVehicle {
-                    if viewModel.useMetric {
-                        Text("Vehicle Speed KPH: \(viewModel.vehicleSpeed, specifier: "%3.2f") ")
-                       } else {
-                        Text("Vehicle Speed MPH: \(viewModel.vehicleSpeed, specifier: "%3.2f") ")
+                    } else {
+                        Text("Fuel Tank Level:  N/A  ")
                     }
-                  } else {
+                    
+                    
+                    
+                    
+                    // Vehicle Speed Section
+                    if viewModel.connectionState == .connectedToVehicle {
+                        if viewModel.useMetric {
+                            Text("Vehicle Speed KPH: \(viewModel.vehicleSpeed, specifier: "%3.2f") ")
+                        } else {
+                            Text("Vehicle Speed MPH: \(viewModel.vehicleSpeed, specifier: "%3.2f") ")
+                        }
+                    } else {
                         Text("Vehicle Speed: N/A  ")
                     }
-                
-                
+                    
+                    
                     // Extracted computed math results displayed safely
-                HStack {
-                    Text("Gallons Remaining:  ")
-                    Text("\(viewModel.gallonsRemaining, specifier: "%2.2f") ")  // FTS: \(fueltankSize, specifier: "%3.2f")")
-                        .onChange(of: viewModel.gallonsRemaining) { _, newValue in
+                    HStack {
+                        Text("Gallons Remaining:  ")
+                        Text("\(viewModel.gallonsRemaining, specifier: "%2.2f") ")  // FTS: \(fueltankSize, specifier: "%3.2f")")
+                            .onChange(of: viewModel.gallonsRemaining) { _, newValue in
+                                if newValue  > 0 {
+                                    viewModel.gallonsRemaining_SF = viewModel.gallonsRemaining }    }
+                    }
+                    
+                    
+                    
+                    Text("Distance to Empty: \(viewModel.distanceToEmpty,  specifier: "%3.2f")  ")
+                        .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
+                        .onChange(of: viewModel.distanceToEmpty) { _, newValue in
                             if newValue  > 0 {
-                                viewModel.gallonsRemaining_SF = viewModel.gallonsRemaining }    }
+                                viewModel.distanceToEmpty_SF = viewModel.distanceToEmpty  } }
+                    //   Text("Last Known DTE: \(distanceToEmpty_SF,   specifier: "%3.2f")  ")
+                    
+                    if viewModel.useUserFE {
+                        Text("Miles per Gallon From Settings:  \(viewModel.userEnteredFE,   specifier: "%3.2f")  ")
+                            .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
+                          //  .onChange(of: viewModel.userEnteredFE ) { _, newValue in
+                          //      if newValue  > 0 {
+                          //          viewModel.approximate_MPG_SF = viewModel.fuelEconomy_SF }    }
+                        //   Text("Last Known MPG: \(approximate_MPG_SF,   specifier: "%3.2f")  ")
+                    }  else  {
+                        Text("Miles per Gallon Since Fill:  \(viewModel.fuelEconomy_SF,   specifier: "%3.2f")  ")
+                            .onChange(of: viewModel.fuelEconomy_SF ) { _, newValue in
+                                if newValue  > 0 {
+                                    viewModel.approximate_MPG_SF = viewModel.fuelEconomy_SF }    }
+                        //   Text("Last Known MPG: \(approximate_MPG_SF,   specifier: "%3.2f")  ")
+                    }
+                    
+                    
+                    Text("MPG Since Last Reset: \(viewModel.fuelEconomy,   specifier: "%3.2f")  ")
+                    
+                    
+                    
+                    
+                    
+                    Section() {
+                        Spacer()
+                        Spacer()
+                        VStack(spacing: 25) {
+                            Text("DTE since reset: ")
+                                .multilineTextAlignment(.trailing)
+                                .textFieldStyle(.roundedBorder)
+                                .bold()
+                                .cornerRadius(10)
+                                .foregroundStyle(.black)
+                                .font(.largeTitle)
+                            Text("\(viewModel.distanceToEmptySinceReset,  specifier: "%3.2f")  ")
+                                .multilineTextAlignment(.trailing)
+                                .textFieldStyle(.roundedBorder)
+                                .bold()
+                                .cornerRadius(10)
+                                .foregroundStyle(.black)
+                                .font(.largeTitle)
+                        }
+                        Spacer()
+                        Spacer()
+                    }
+                    
                 }
+                // Action Buttons
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
                 
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Menu {
+                            NavigationLink(destination: SettingsView() ) {
+                                Label("Settings", systemImage: "gearshape")
+                            }
+                            NavigationLink(destination: InfoView() ) {
+                                Label("Info", systemImage: "info.circle")
+                            }
+                            NavigationLink(destination: LegalView() ) {
+                                Label("Legal", systemImage: "scroll")
+                            }
+                            NavigationLink(destination: AboutView() ) {
+                                Label("About", systemImage: "star")
+                            }
+                            Button(action: {
+                                SetFromUserRestore(autoResumeOBDII)
+                                restartApp()
+                            }) {
+                                Label("Restart App", systemImage: "arrow.clockwise")
+                            }
+                        } label: {
+                            Image(systemName: "line.3.horizontal")
+                        }
+                    }
+                }
+
                 
-                
-                Text("Distance to Empty: \(viewModel.distanceToEmpty,  specifier: "%3.2f")  ")
-                   .onChange(of: viewModel.distanceToEmpty) { _, newValue in
-                        if newValue  > 0 {
-                            viewModel.distanceToEmpty_SF = viewModel.distanceToEmpty  } }
-             //   Text("Last Known DTE: \(distanceToEmpty_SF,   specifier: "%3.2f")  ")
-                
-                
-                Text("Miles per Gallon Since Fill:  \(viewModel.fuelEconomy_SF,   specifier: "%3.2f")  ")
-                   .onChange(of: viewModel.fuelEconomy_SF ) { _, newValue in
-                       if newValue  > 0 {
-                           viewModel.approximate_MPG_SF = viewModel.fuelEconomy_SF }    }
-             //   Text("Last Known MPG: \(approximate_MPG_SF,   specifier: "%3.2f")  ")
-                
-                Text("MPG Since Last Reset: \(viewModel.fuelEconomy,   specifier: "%3.2f")  ")
-                
+                .listRowSeparator(.hidden)
                 
                 let poller = DataPoller(viewModel: viewModel)
-                
-
-                        Section() {
-                            Spacer()
-                            Spacer()
-                            VStack(spacing: 25) {
-                                Text("DTE since reset: ")
-                                    .multilineTextAlignment(.trailing)
-                                    .textFieldStyle(.roundedBorder)
-                                    .bold()
-                                    .cornerRadius(10)
-                                    .foregroundStyle(.black)
-                                    .font(.largeTitle)
-                                Text("\(viewModel.distanceToEmptySinceReset,  specifier: "%3.2f")  ")
-                                    .multilineTextAlignment(.trailing)
-                                    .textFieldStyle(.roundedBorder)
-                                    .bold()
-                                    .cornerRadius(10)
-                                    .foregroundStyle(.black)
-                                    .font(.largeTitle)
-                            }
-                            Spacer()
-                            Spacer()
-                         }
-
-                    
-                    // Action Buttons
-                
-                VStack(alignment: .leading, spacing: 20) {
-                }
                 
                 VStack(spacing: 5) {
                     Button("Connect OBD-II") {
@@ -537,8 +600,8 @@ class ViewModel: ObservableObject {
                                 viewModel.stopPolling()
                                 viewModel.stopConnection()
                                 try await viewModel.startConnection()
-                                    // Pass the view model reference directly to the actor
-                                    // let poller = DataPoller(viewModel: viewModel)
+                                // Pass the view model reference directly to the actor
+                                // let poller = DataPoller(viewModel: viewModel)
                                 
                                 pollerTask = Task {
                                     viewModel.isPolling = true
@@ -550,8 +613,8 @@ class ViewModel: ObservableObject {
                         }
                     }
                     .buttonStyle(.bordered)
-                    
-                    
+                    .bold()
+                    .foregroundColor(.black)
                     
                     Button("Disconnect OBD-II") {
                         pollerTask?.cancel()
@@ -563,9 +626,9 @@ class ViewModel: ObservableObject {
                     
                     .buttonStyle(.bordered)
                     .font(.headline)
-                    .foregroundColor(viewModel.isActive ? .green : .secondary)
-                    
-                        //           Text("The system is \(isActive ? "RUNNING" : "STOPPED")")
+                    .bold()
+                    .foregroundColor(.black)
+  
                     Button(action: {
                         if viewModel.isActive {
                             pollerTask?.cancel()
@@ -584,34 +647,30 @@ class ViewModel: ObservableObject {
                     Text(viewModel.isActive ? StopbuttonText : StartbuttonText )
                   }
                   .buttonStyle(.bordered)
-                    
-                    
-                        // Display Settings menu
-                    Button(action: { isShowingSettings = true })
-                    { Label("Settings", systemImage: "gearshape")  }
-                        // Modifier that catches the state change and presents the view
-                        .fullScreenCover(isPresented: $isShowingSettings)
-                    {  SettingsView()
-                    }
-                    .padding(10)
-                    .buttonStyle(.bordered)
-                    .bold()
-                    .cornerRadius(10)
-                    .font(.headline)
-                        // .foregroundColor(isActive ? .blue : .secondary)
-                    
+                  .bold()
+                  .foregroundColor(.black)
+                  .frame(maxWidth: .infinity)
+                  .multilineTextAlignment(.center)
+                  .listRowSeparator(.hidden)
+
                 }
+
                 Text("All calculated fields are approximations")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowSeparator(.hidden)
+                
+
             }
-                //        .padding()
-            .frame(maxWidth: .infinity)
-            .multilineTextAlignment(.center)
+
         }
-    }
-   }
- }
+
+     }
+    
+}
+   
+ 
     
     
 //
@@ -728,7 +787,7 @@ actor DataPoller {
         //            let fuelLevel = await viewModel.fetchOBDDatafuelLevel()
             
         // Thread-safe update back to Main actor view model
-    //TODO: fix when not real fuel level returned it clears counters (may be fixed needs more testing)
+    //TODO: fix when not real fuel level returned it clears counters (this appears to be fixed needs more testing)
             await MainActor.run {
                 viewModel.fuelEconomy = normalizedFuelEconomy
                 viewModel.fuelEconomy_SF = normalizedFuelEconomy_SF
@@ -775,16 +834,21 @@ actor DataPoller {
 //
 //####################################    Settings Page
 //
-    struct SettingsView: View {
+ struct SettingsView: View {
         @Environment(\.dismiss) private var dismiss
         
-            // AppStorage bindings
-        @AppStorage("useMetric")                private var useMetric = false
+    // AppStorage bindings
         @AppStorage("pollingInterval")          private var pollingInterval = 5
+        
         @AppStorage("fueltankSize")             private var fueltankSize = 40.0
-      
         @AppStorage("accumulatedFuelEconomy")   private var accumulatedFuelEconomy: Double = 0.0
         @AppStorage("fuelEconomyCount")         private var fuelEconomyCount = 0
+        
+        @AppStorage("useMetric")                private var useMetric       = false
+        @AppStorage("autoResumeOBDII")          private var autoResumeOBDII = false
+        @AppStorage("useUserFE")                private var useUserFE       = false       // use user entered fuel Economy
+        @AppStorage("userEnteredFE")            private var userEnteredFE   = 0.0         // user entered fuel Economy
+     
         @AppStorage("approximate_KPL_SF")       private var approximate_KPL_SF: Double = 0.0
         @AppStorage("approximate_MPG_SF")       private var approximate_MPG_SF: Double = 0.0
         @AppStorage("distanceToEmpty_SF")       private var distanceToEmpty_SF:  Double = 0.0
@@ -795,10 +859,36 @@ actor DataPoller {
         @AppStorage("fuelEconomy_SF")             private var fuelEconomy_SF:  Double = 0.0
         
             // UI State
-        @FocusState private var isFieldFocused: Bool
-        @State      private var inputString: String = ""
+        @FocusState private var isFieldFocused:    Bool
+        @FocusState private var isFieldFocusedFE:  Bool
+        @State      private var inputString:     String = ""
+        @State      private var inputStringFE:   String = ""
         @State      private var clearFECounters: Bool = false
         @State      private var clearSFCounters: Bool = false
+        @State      private var isShowingInfo:   Bool = false
+        @State      private var isMenuOpen            = false
+        
+        
+        
+
+        
+//                NavigationStack {
+//                    Text("Main Content")
+//                        .navigationTitle("Home")
+//                        .toolbar {
+//                            ToolbarItem(placement: .topBarLeading) {
+//                                Button {
+//                                    isMenuOpen.toggle()
+//                                } label: {
+//                                    Image(systemName: "line.3.horizontal")
+//                                }
+//                            }
+//                        }
+//                }
+//            
+        
+        
+        
         
         
             // Clamping Boundaries
@@ -813,7 +903,9 @@ actor DataPoller {
         var body: some View {
             NavigationStack { // Provides proper top/bottom spacing for Forms
                 Form {
+                    
                     Section(header: Text("Units & Performance")) {
+                        
                         Toggle("Use Metric Units (Liters)", isOn: $useMetric)
                             .toggleStyle(.switch)
                         
@@ -830,11 +922,23 @@ actor DataPoller {
                             Text("Fuel Tank Size:")
                             Spacer()
                             TextField("Size", text: $inputString)
-                                .keyboardType(.decimalPad)
-                                .scrollDismissesKeyboard(.interactively)
                                 .focused($isFieldFocused)
                                 .multilineTextAlignment(.trailing)
                                 .textFieldStyle(.roundedBorder)
+//                                .toolbar {
+//                                    ToolbarItemGroup(placement: .keyboard) {
+//                                       // Spacer()
+//                                        Text("Dismiss Keyboard")
+//                                            .textFieldStyle(.plain)
+//                                            .foregroundStyle(.secondary)
+//                                            .font(.caption)
+//                                            .onTapGesture {
+//                                                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+//                                            }
+//                                            .textFieldStyle(.plain)
+//                                    }
+//                                }
+                                .keyboardType(.decimalPad)
                                 .onChange(of: isFieldFocused) { _, isFocused in
                                     if !isFocused {
                                         commitAndClampValue()
@@ -886,27 +990,72 @@ actor DataPoller {
                             }
                     }
                 
-
                     
-                    Section {
-                        Button(action: { dismiss() }) {
-                            Text("Dismiss Page")
-                                //   .frame(maxWidth: .width)
-                                //  .alignmentGuide(.horizontal) { d in d[.center] }
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(.gray)
-                        .foregroundStyle(.black)
-                     //   .foregroundColor(.black)
-                    }
-                }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Toggle("Try to automatically resume OBDII session", isOn: $autoResumeOBDII)
+                            .tint(autoResumeOBDII  ? .green : .gray)
+                         
+                                }
+                    
+                    
+                    VStack(alignment: .leading, spacing: 6) {
+                        Toggle("Override calculated Fuel Economy", isOn: $useUserFE)
+                            .foregroundStyle(!useUserFE ? .black : .blue)
+                            .tint(useUserFE  ? .green : .gray)
+                        HStack {
+                            Text("Fuel Economy Value:")
+                                .foregroundStyle(!useUserFE ? .black : .blue)
+                            TextField("usage per distance", text: $inputStringFE)
+                                .buttonStyle(.plain)
+                                .keyboardType(.decimalPad)
+                                .focused($isFieldFocusedFE)
+                                .multilineTextAlignment(.trailing)
+                                .textFieldStyle(.roundedBorder)
+                                .onChange(of: isFieldFocusedFE) { _, isFocusedFE in
+                                    if !isFocusedFE  {
+                                        commitAndClampValueFE()
+                                    }
+                                  }
+                                }
+                            Text("FEV: \(userEnteredFE, specifier: "%.2f") ")
+                              .foregroundStyle(!useUserFE ? .black : .blue)
+                              .font(.caption)
+                              .foregroundStyle(.secondary)
+                      }
+                            
+                    
+              }
                 .navigationTitle("Settings")
+                .navigationBarBackButtonHidden(true)
+                // Keep the bar empty so it doesn't collide with your custom title
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarBackButtonHidden(true)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: { dismiss() }) {
+                            Image(systemName: "chevron.backward")
+                            //Text("Close")
+                        }
+                    }
+                    
+                }
+                .scrollDismissesKeyboard(.interactively)
             }
             .onAppear {
                 formatDoubleToString(fueltankSize)
+                formatDoubleToStringFE(userEnteredFE)}
+                
+            .onDisappear {
+                commitAndClampValueFE()
+                commitAndClampValue()
             }
         }
         
+        
+        
+        
+  //====================================================== Start
+  //=============User entered fuel tank size functions
         private func commitAndClampValue() {
                 // Handle localized decimal separators safely
             let sanitized = inputString.replacingOccurrences(of: ",", with: ".")
@@ -926,6 +1075,7 @@ actor DataPoller {
             }
             
             formatDoubleToString(fueltankSize)
+            isFieldFocused = false
         }
         
         private func formatDoubleToString(_ value: Double) {
@@ -935,8 +1085,382 @@ actor DataPoller {
                 inputString = String(format: "%.1f", value)
             }
         }
+  //=============User entered fuel tank size functions
+  //====================================================== end
+     
+  
+  //====================================================== start
+  //=============User entered fuel economy functions
+     private func commitAndClampValueFE() {
+             // Handle localized decimal separators safely
+         let sanitizedFE = inputStringFE.replacingOccurrences(of: ",", with: ".")
+         
+         guard let typedValueFE = Double(sanitizedFE) else {
+             formatDoubleToStringFE(userEnteredFE)
+             return
+         }
+         
+             // Clamp between metric/imperial limits
+ //        if typedValue > fuelmaxLevel {
+ //            fueltankSize = fuelmaxLevel
+ //        } else if typedValue < fuelminLevel {
+ //            fueltankSize = fuelminLevel
+ //        } else {
+        userEnteredFE = typedValueFE
+ //        }
+         
+        formatDoubleToStringFE(userEnteredFE)
+        isFieldFocusedFE = false
+     }
+     
+     private func formatDoubleToStringFE(_ value: Double) {
+         if value.truncatingRemainder(dividingBy: 1) == 0 {
+             inputStringFE = String(format: "%.0f", value)
+         } else {
+             inputStringFE = String(format: "%.1f", value)
+         }
+     }
+  //=============User entered fuel economy functions
+  //====================================================== end
+     
     }
-        
+
+
+//
+//####################################    Info Page
+//
+struct InfoView: View {
+    @Environment(\.dismiss) private var dismiss
+    
+    @State      private var isShowingInfo:    Bool = false
+    
+
+
+    let generalInfoI: String = {
+    return """
+    The DRTE_Helper ("Distance Remaining To Empty") App is used to calculate the \
+    "Distance To Empty" on MB Sprinter™ vans with \
+    non OEM fuel tank. The calculations rely \
+    on OBDII readings "Fuel Level", "Vehicle Speed",\ 
+     and "Engine Fuel Usage Rate." The \
+    DRTE is calculated by getting the speed and fuel \
+    usage rate to calculate an average "MPG." \ 
+    The fuel remaining in the tank is multiplied by \
+    the fuel tank size to get the number of gallons \
+    available in the tank. The available gallons are \
+    multiplied by the average MPG to get the DRTE. \
+    The fuel tank size is a constant and the "Fuel Level" \ 
+    is accurate any time there is a OBDII App connection. The \
+    average MPG depends upon the App being actively \
+    connected during driving. To get a "Point in Time" \
+    estimate you should enter the avarage MPG returned on the \
+    trip vehicle odometer and enable the setting for manual MPG.
+    """
+    }()
+    
+    let generalInfoM: String = { //Metric info
+    return """
+    """
+    }()
+    
+    
+    var body: some View {
+        NavigationStack { // Provides proper top/bottom spacing for Forms
+            Form {
+                
+                Text("DRTE_Helper App Info")
+                    .font(.system(size: 20, weight: .bold)) // Matches iOS Large Title size
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.top, 10)
+                    
+                
+                ScrollView(.vertical, showsIndicators: true) {
+                    VStack(spacing: 10) {
+// Custom Centered Large Title
+//                        Text("About This App")
+//                            .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
+//                            .frame(maxWidth: .infinity, alignment: .center)
+//                            .padding(.top, 10)
+//                        
+                        // Your content goes here
+                        ForEach(1...9, id: \.self) { index in
+                            if index == 1 {
+                                Text("\(generalInfoI)")
+                                    .font(.caption)
+                                    .frame(maxWidth: .infinity)
+                                    .multilineTextAlignment(.leading)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                .cornerRadius(8)}
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                // Keep the bar empty so it doesn't collide with your custom title
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarBackButtonHidden(true)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: { dismiss() }) {
+                            Image(systemName: "chevron.backward")
+                            //Text("Close")
+                        }
+                    }
+                }
+                
+
+                
+            }
+        }
+    }
+}
+
+
+//
+//####################################    About Page
+//
+struct AboutView: View {
+    @Environment(\.dismiss) private var dismiss
+    
+    @State      private var isShowingInfo:    Bool = false
+    
+ 
+    let generalInfoI: String = {
+    return """
+    The DRTE_Helper ("Distance Remaining To Empty") App is used to calculate the \
+    "Distance To Empty" on MB Sprinter™ vans with \
+    non OEM fuel tank. The calculations rely \
+    on OBDII readings "Fuel Level", "Vehicle Speed",\ 
+     and "Engine Fuel Usage Rate." The \
+    DRTE is calculated by getting the speed and fuel \
+    usage rate to calculate an average "MPG." \ 
+    The fuel remaining in the tank is multiplied by \
+    the fuel tank size to get the number of gallons \
+    available in the tank. The available gallons are \
+    multiplied by the average MPG to get the DRTE. \
+    The fuel tank size is a constant and the "Fuel Level" \ 
+    is accurate any time there is a OBDII App connection. The \
+    average MPG depends upon the App being actively \
+    connected during driving. To get a "Point in Time" \
+    estimate you should enter the avarage MPG returned on the \
+    trip vehicle odometer and enable the setting for manual MPG.
+    """
+    }()
+    
+    let aboutInfo: String = { //Metric info
+    return """
+    """
+    }()
+    
+  
+    
+    var body: some View {
+        NavigationStack { // Provides proper top/bottom spacing for Forms
+            Form {
+                
+                Text("About")
+                    .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.top, 10)
+                    
+                
+                ScrollView(.vertical, showsIndicators: true) {
+                    VStack(spacing: 10) {
+// Custom Centered Large Title
+//                        Text("About This App")
+//                            .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
+//                            .frame(maxWidth: .infinity, alignment: .center)
+//                            .padding(.top, 10)
+//
+                        // Your content goes here
+                        ForEach(1...9, id: \.self) { index in
+                            if index == 1 {
+                                Text("\(aboutInfo)")
+                                    .font(.caption)
+                                    .frame(maxWidth: .infinity)
+                                    .multilineTextAlignment(.leading)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                .cornerRadius(8)}
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                // Keep the bar empty so it doesn't collide with your custom title
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarBackButtonHidden(true)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: { dismiss() }) {
+                            Image(systemName: "chevron.backward")
+                            //Text("Close")
+                        }
+                    }
+                }
+                
+
+                
+            }
+        }
+    }
+}
+
+
+//
+//####################################    Legal Info Page
+//
+struct LegalView: View {
+    @Environment(\.dismiss) private var dismiss
+    
+    @State      private var isShowingInfo:    Bool = false
+    
+    let kemoKonteh_SwiftOBD2_License: String = {
+        return """
+    MIT License
+    
+    SwiftOBD2 Library
+    Copyright (c) 2024 Kemo Konteh
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy\
+    of this software and associated documentation files (the "Software"), to deal\
+    in the Software without restriction, including without limitation the rights\
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\
+    copies of the Software, and to permit persons to whom the Software is\
+    furnished to do so, subject to the following conditions:
+    
+    The above copyright notice and this permission notice shall be included in all\
+    copies or substantial portions of the Software.
+    
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\
+    SOFTWARE.
+    """
+    }()
+    
+    let steveRichards_License: String = {
+    return """
+    MIT License
+    
+    DRTE_Helper
+    Copyright (c) 2026 Steve Richards
+    
+    Permission is hereby granted, free of charge, to any person obtaining a copy\
+    of this software and associated documentation files (the "Software"), to deal\
+    in the Software without restriction, including without limitation the rights\
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\
+    copies of the Software, and to permit persons to whom the Software is\
+    furnished to do so, subject to the following conditions:
+    
+    The above copyright notice and this permission notice shall be included in all\
+    copies or substantial portions of the Software.
+    
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\
+    SOFTWARE.
+    """
+    }()
+
+    
+    let generalInfoTM: String = { // MB Sprinter TM disclaimer
+    return """
+    Trademark & Intellectual Property Disclaimer
+    
+    This application is independently \
+    developed and is not affiliated with, authorized, maintained, sponsored, \
+    or endorsed by Mercedes-Benz Group AG, Mercedes-Benz AG, Mercedes-Benz Vans, \
+    or any of their affiliates or subsidiaries. 
+    
+    "MB", "Mercedes-Benz", \
+    and "Sprinter" are registered trademarks owned by Mercedes-Benz Group \
+    AG (or its respective rights holders). Any use of these trademarked names, \
+    model designations, or associated imagery within this application is \
+    solely for the purpose of identifying and describing compatible \
+    vehicle models, parts, or services under fair use principles. No claim \
+    of ownership or official relationship is made to any Mercedes-Benz \
+    intellectual property.
+    """
+    }()
+    
+    var body: some View {
+        NavigationStack { // Provides proper top/bottom spacing for Forms
+            Form {
+                
+                Text("Legal Information")
+                    .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(.top, 10)
+                    
+                
+                ScrollView(.vertical, showsIndicators: true) {
+                    VStack(spacing: 10) {
+// Custom Centered Large Title
+//                        Text("About This App")
+//                            .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
+//                            .frame(maxWidth: .infinity, alignment: .center)
+//                            .padding(.top, 10)
+//
+                        // Your content goes here
+                        ForEach(1...9, id: \.self) { index in
+                            if index == 7 {
+                                Text("\(steveRichards_License)")
+                                    .font(.caption)
+                                    .frame(maxWidth: .infinity)
+                                    .multilineTextAlignment(.leading)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                .cornerRadius(8)}
+                            if index == 8 {
+                                Text("\(kemoKonteh_SwiftOBD2_License)")
+                                    .font(.caption)
+                                    .frame(maxWidth: .infinity)
+                                    .multilineTextAlignment(.leading)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                .cornerRadius(8)}
+                            if index == 9 {
+                                Text("\(generalInfoTM)")
+                                    .font(.caption)
+                                    .frame(maxWidth: .infinity)
+                                    .multilineTextAlignment(.leading)
+                                    .padding()
+                                    .background(Color(.systemGray6))
+                                .cornerRadius(8)}
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                // Keep the bar empty so it doesn't collide with your custom title
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationBarBackButtonHidden(true)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(action: { dismiss() }) {
+                            Image(systemName: "chevron.backward")
+                            //Text("Close")
+                        }
+                    }
+                }
+                
+
+                
+            }
+        }
+    }
+}
+
+
+
+//
+//####################################    Preview and Execution
+//
 
 #Preview {
 //@Previewable

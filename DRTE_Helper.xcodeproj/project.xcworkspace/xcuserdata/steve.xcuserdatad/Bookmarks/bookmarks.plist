@@ -10,15 +10,15 @@
 				<key>location-parameters</key>
 				<dict>
 					<key>EndingColumnNumber</key>
-					<string>1</string>
+					<string>0</string>
 					<key>EndingLineNumber</key>
-					<string>668</string>
+					<string>670</string>
 					<key>StartingColumnNumber</key>
-					<string>1</string>
+					<string>0</string>
 					<key>StartingLineNumber</key>
-					<string>668</string>
+					<string>669</string>
 					<key>Timestamp</key>
-					<string>807816796.97189</string>
+					<string>810160017.7606</string>
 				</dict>
 				<key>rebasable-url</key>
 				<dict>
@@ -34,15 +34,16 @@
 			<key>text-context</key>
 			<dict>
 				<key>focused</key>
-				<string></string>
+				<string>struct PercentDecoder: Decoder {
+</string>
 				<key>leading</key>
 				<string>}
 
-s</string>
+</string>
 				<key>trailing</key>
-				<string>truct PercentDecoder: Decoder {
-    func decode(data: Data, unit: MeasurementUnit) -&gt; Result&lt;DecodeResult, DecodeError&gt; {
+				<string>    func decode(data: Data, unit: MeasurementUnit) -&gt; Result&lt;DecodeResult, DecodeError&gt; {
       
+        obdDebug("Executed: \(#function) in \(#file) at line \(#line)")
 </string>
 			</dict>
 			<key>type</key>
@@ -54,15 +55,15 @@ s</string>
 				<key>location-parameters</key>
 				<dict>
 					<key>EndingColumnNumber</key>
-					<string>8</string>
+					<string>0</string>
 					<key>EndingLineNumber</key>
-					<string>82</string>
+					<string>84</string>
 					<key>StartingColumnNumber</key>
 					<string>0</string>
 					<key>StartingLineNumber</key>
-					<string>82</string>
+					<string>83</string>
 					<key>Timestamp</key>
-					<string>807816917.956871</string>
+					<string>810160270.473672</string>
 				</dict>
 				<key>rebasable-url</key>
 				<dict>
@@ -78,15 +79,16 @@ s</string>
 			<key>text-context</key>
 			<dict>
 				<key>focused</key>
-				<string>        </string>
+				<string>        switch frameCount  {
+</string>
 				<key>leading</key>
 				<string>//sr        switch frames.count {
         
 </string>
 				<key>trailing</key>
-				<string>switch frameCount  {
-        case 1:
+				<string>        case 1:
                 obdDebug("In init frames case 1  \(frames ) and count \(frames.count)")
+            data = try parseSingleFrameMessage(frames)
 </string>
 			</dict>
 			<key>type</key>
@@ -102,7 +104,7 @@ s</string>
 					<key>payload</key>
 					<dict>
 						<key>relative-path</key>
-						<string>DTE_Sprinter/ContentView.swift</string>
+						<string>DRTE_Helper/ContentView.swift</string>
 					</dict>
 				</dict>
 				<key>type</key>
@@ -119,13 +121,13 @@ s</string>
 					<key>EndingColumnNumber</key>
 					<string>0</string>
 					<key>EndingLineNumber</key>
-					<string>484</string>
+					<string>506</string>
 					<key>StartingColumnNumber</key>
 					<string>0</string>
 					<key>StartingLineNumber</key>
-					<string>483</string>
+					<string>505</string>
 					<key>Timestamp</key>
-					<string>810145585.990671</string>
+					<string>811099190.882928</string>
 				</dict>
 				<key>rebasable-url</key>
 				<dict>
@@ -134,23 +136,23 @@ s</string>
 					<key>payload</key>
 					<dict>
 						<key>relative-path</key>
-						<string>DTE_Sprinter/ContentView.swift</string>
+						<string>DRTE_Helper/ContentView.swift</string>
 					</dict>
 				</dict>
 			</dict>
 			<key>text-context</key>
 			<dict>
 				<key>focused</key>
-				<string>                Text("Distance to Empty: \(viewModel.distanceToEmpty,  specifier: "%3.2f")  ")
+				<string>                    Text("Distance to Empty: \(viewModel.distanceToEmpty,  specifier: "%3.2f")  ")
 </string>
 				<key>leading</key>
-				<string>                
-                
+				<string>                    
+                    
 </string>
 				<key>trailing</key>
-				<string>                   .onChange(of: viewModel.distanceToEmpty) { _, newValue in
-                        if newValue  &gt; 0 {
-                            viewModel.distanceToEmpty_SF = viewModel.distanceToEmpty  } }
+				<string>                        .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
+                        .onChange(of: viewModel.distanceToEmpty) { _, newValue in
+                            if newValue  &gt; 0 {
 </string>
 			</dict>
 			<key>type</key>

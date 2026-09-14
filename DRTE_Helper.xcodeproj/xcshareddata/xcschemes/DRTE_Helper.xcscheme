@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-               BuildableName = "DTE_Sprinter.app"
-               ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
+               BuildableName = "DRTE_Helper.app"
+               ReferencedContainer = "container:DRTE_Helper.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -45,8 +45,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-            BuildableName = "DTE_Sprinter.app"
-            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
+            BuildableName = "DRTE_Helper.app"
+            ReferencedContainer = "container:DRTE_Helper.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,8 +61,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
-            BuildableName = "DTE_Sprinter.app"
-            ReferencedContainer = "container:DTE_Sprinter.xcodeproj">
+            BuildableName = "DRTE_Helper.app"
+            ReferencedContainer = "container:DRTE_Helper.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -23,26 +23,26 @@
 
 /* Begin PBXFileReference section */
 		AA5711F0302664F8000FD611 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		AABBDFD13017BB5F00261213 /* DTE_Sprinter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DTE_Sprinter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AABBDFD13017BB5F00261213 /* DRTE_Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DRTE_Helper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AAAE3445301A5A890003BDFE /* Exceptions for "DTE_Sprinter" folder in "DTE_Sprinter" target */ = {
+		AAAE3445301A5A890003BDFE /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"OBDII-smple-Info.plist",
 			);
-			target = AABBDFD03017BB5F00261213 /* DTE_Sprinter */;
+			target = AABBDFD03017BB5F00261213 /* DRTE_Helper */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AABBDFD33017BB5F00261213 /* DTE_Sprinter */ = {
+		AABBDFD33017BB5F00261213 /* DRTE_Helper */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AAAE3445301A5A890003BDFE /* Exceptions for "DTE_Sprinter" folder in "DTE_Sprinter" target */,
+				AAAE3445301A5A890003BDFE /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */,
 			);
-			path = DTE_Sprinter;
+			path = DRTE_Helper;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -68,7 +68,7 @@
 		AABBDFC83017BB5F00261213 = {
 			isa = PBXGroup;
 			children = (
-				AABBDFD33017BB5F00261213 /* DTE_Sprinter */,
+				AABBDFD33017BB5F00261213 /* DRTE_Helper */,
 				AA5711ED302664F8000FD611 /* Frameworks */,
 				AABBDFD23017BB5F00261213 /* Products */,
 			);
@@ -77,7 +77,7 @@
 		AABBDFD23017BB5F00261213 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AABBDFD13017BB5F00261213 /* DTE_Sprinter.app */,
+				AABBDFD13017BB5F00261213 /* DRTE_Helper.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,9 +85,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AABBDFD03017BB5F00261213 /* DTE_Sprinter */ = {
+		AABBDFD03017BB5F00261213 /* DRTE_Helper */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DTE_Sprinter" */;
+			buildConfigurationList = AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DRTE_Helper" */;
 			buildPhases = (
 				AABBDFCD3017BB5F00261213 /* Sources */,
 				AABBDFCE3017BB5F00261213 /* Frameworks */,
@@ -97,14 +97,14 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				AABBDFD33017BB5F00261213 /* DTE_Sprinter */,
+				AABBDFD33017BB5F00261213 /* DRTE_Helper */,
 			);
-			name = DTE_Sprinter;
+			name = DRTE_Helper;
 			packageProductDependencies = (
 				AABBDFE43017DAA200261213 /* SwiftOBD2 */,
 			);
-			productName = DTE_Sprinter;
-			productReference = AABBDFD13017BB5F00261213 /* DTE_Sprinter.app */;
+			productName = DRTE_Helper;
+			productReference = AABBDFD13017BB5F00261213 /* DRTE_Helper.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -122,7 +122,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "DTE_Sprinter" */;
+			buildConfigurationList = AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "DRTE_Helper" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -139,7 +139,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AABBDFD03017BB5F00261213 /* DTE_Sprinter */,
+				AABBDFD03017BB5F00261213 /* DRTE_Helper */,
 			);
 		};
 /* End PBXProject section */
@@ -161,7 +161,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "DTE_Sprinter" */ = {
+		AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "DRTE_Helper" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -224,7 +224,7 @@
 			};
 			name = Debug;
 		};
-		AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "DTE_Sprinter" */ = {
+		AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "DRTE_Helper" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -264,6 +264,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=0";
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
@@ -280,7 +281,7 @@
 			};
 			name = Release;
 		};
-		AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DTE_Sprinter" */ = {
+		AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DRTE_Helper" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -304,7 +305,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = .5;
-				PRODUCT_BUNDLE_IDENTIFIER = "SR.OBDII-smple";
+				PRODUCT_BUNDLE_IDENTIFIER = "DTE-Sprinter";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -316,7 +317,7 @@
 			};
 			name = Debug;
 		};
-		AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DTE_Sprinter" */ = {
+		AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DRTE_Helper" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -340,7 +341,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = .5;
-				PRODUCT_BUNDLE_IDENTIFIER = "SR.OBDII-smple";
+				PRODUCT_BUNDLE_IDENTIFIER = "DTE-Sprinter";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -355,19 +356,19 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "DTE_Sprinter" */ = {
+		AABBDFCC3017BB5F00261213 /* Build configuration list for PBXProject "DRTE_Helper" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "DTE_Sprinter" */,
-				AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "DTE_Sprinter" */,
+				AABBDFDA3017BB5F00261213 /* Debug configuration for PBXProject "DRTE_Helper" */,
+				AABBDFDB3017BB5F00261213 /* Release configuration for PBXProject "DRTE_Helper" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DTE_Sprinter" */ = {
+		AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DRTE_Helper" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DTE_Sprinter" */,
-				AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DTE_Sprinter" */,
+				AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DRTE_Helper" */,
+				AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DRTE_Helper" */,
 			);
 			defaultConfigurationName = Release;
 		};
