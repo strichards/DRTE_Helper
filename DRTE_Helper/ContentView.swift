@@ -404,7 +404,9 @@ struct ContentView: View {
     @Environment(\.dismiss)                 private var dismiss
     @Environment(\.restartApp)                      var restartApp
     
-    @StateObject                            private var viewModel = ViewModel()
+    @StateObject                            private var viewModel  = ViewModel()
+    @StateObject                            private var obdService = OBDService()
+
     
     @AppStorage("fueltankSize")             private var fueltankSize: Double = 0.0
     @AppStorage("accumulatedFuelEconomy")   private var accumulatedFuelEconomy: Double = 0.0
@@ -577,6 +579,10 @@ struct ContentView: View {
                             }
                             Button(action: {
                                 SetFromUserRestore(autoResumeOBDII)
+                                pollerTask?.cancel()
+                                viewModel.stopPolling()
+                                viewModel.stopConnection()
+                                obdService.resetComms()
                                 restartApp()
                             }) {
                                 Label("Restart App", systemImage: "arrow.clockwise")
@@ -605,6 +611,7 @@ struct ContentView: View {
                                 
                                 pollerTask = Task {
                                     viewModel.isPolling = true
+                                    viewModel.isActive = true
                                     await poller.startPolling(interval: UInt64(pollingInterval), isPolling: viewModel.isPolling)
                                 }
                             } catch {
@@ -638,8 +645,8 @@ struct ContentView: View {
                         } else {
                             viewModel.isActive = true
                             pollerTask = Task {
-                                viewModel.isPolling = true
-                                await poller.startPolling(interval: UInt64(pollingInterval), isPolling: viewModel.isPolling)
+                            viewModel.isPolling = true
+                            await poller.startPolling(interval: UInt64(pollingInterval), isPolling: viewModel.isPolling)
                             }
                         }
                     })  // end Button(action
@@ -867,7 +874,7 @@ actor DataPoller {
         @State      private var clearSFCounters: Bool = false
         @State      private var isShowingInfo:   Bool = false
         @State      private var isMenuOpen            = false
-        
+        @State              var dummy                 = false
         
         
 
@@ -990,13 +997,19 @@ actor DataPoller {
                             }
                     }
                 
-                    
+
+                  
                     VStack(alignment: .leading, spacing: 6) {
-                        Toggle("Try to automatically resume OBDII session", isOn: $autoResumeOBDII)
+                        //    Toggle("Try to automatically resume OBDII session", isOn: $autoResumeOBDII)
+                        Toggle("Try to automatically resume OBDII session", isOn:  $dummy )
                             .tint(autoResumeOBDII  ? .green : .gray)
-                         
-                                }
-                    
+                        Text("Experimental - unimplemented - results unpredictable")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .onChange(of: dummy) { _, isDummy in
+                                dummy = false
+                            }
+                    }
                     
                     VStack(alignment: .leading, spacing: 6) {
                         Toggle("Override calculated Fuel Economy", isOn: $useUserFE)

@@ -34,11 +34,17 @@ struct DRTE_HelperApp: App {
     @AppStorage("autoResumeOBDII")            var autoResumeOBDII: Bool   = false
     @State                            private var appRestartID            = UUID()
 
+    //  let bleManager = BLEManager()
+   // init() {
+    //   let BLEManager = BLEManager()
+    //   self.BLEManager = BLEManager
+    //    }
+    
     init() {
       //  if !autoResumeOBDII {
-            SetFromUserRestore(autoResumeOBDII)
+            SetFromUserRestore(autoResumeOBDII) // do whether true or false
       //  }
-    }
+            }
 
       
     
@@ -49,9 +55,8 @@ struct DRTE_HelperApp: App {
             ContentView()
                 .id(appRestartID)               // Attach the ID here
                 .environment(\.restartApp) {
-                    appRestartID = UUID()           // Trigger a restart by generating a new UUID
+                    appRestartID = UUID()        // Trigger a restart by generating a new UUID
                 }
-                                                   //       .environment(settings)
             
         }
     }
@@ -77,5 +82,6 @@ extension EnvironmentValues {
     var restartApp: () -> Void {
         get { self[RestartAppKey.self] }
         set { self[RestartAppKey.self] = newValue }
+       
     }
 }
