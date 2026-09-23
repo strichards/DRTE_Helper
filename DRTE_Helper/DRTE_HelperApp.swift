@@ -1,4 +1,6 @@
 //
+//  Copyright (c) 2026 Steve Richards
+
 //  DRTE_HelperApp.swift
 //  DRTE_Helper
 //
@@ -46,7 +48,7 @@ struct DRTE_HelperApp: App {
       //  }
             }
 
-      
+     
     
     
     var body: some Scene {

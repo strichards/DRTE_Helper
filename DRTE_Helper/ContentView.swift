@@ -1,8 +1,11 @@
 //
+//  Copyright (c) 2026 Steve Richards
+//
 //  ContentView.swift
 //  DRTE_Helper
 //
 //  Created by Steve on 7/27/26 from sample code
+
 //
 
 //TODO: finish Imperial/Metric display and GB Imperial gallons etc
@@ -60,7 +63,7 @@ class ViewModel: ObservableObject {
     
     
     var cancellables = Set<AnyCancellable>()
-    public let obdService: OBDService   //sr AI
+    public var obdService: OBDService?   //sr AI
     
 
 
@@ -213,7 +216,7 @@ class ViewModel: ObservableObject {
    // MARK: - startContinousUpdates
     func startContinousUpdates() {
         obdDebug(" === Trace === In ViewModel func  startContinousUpdates ")
-        obdService.startContinuousUpdates([.mode1(.fuelLevel) ])
+        obdService?.startContinuousUpdates([.mode1(.fuelLevel) ])
             //   obdService.startContinuousUpdates([.mode1(.fuelLevel), .mode1(.fuelRate), .mode1(.speed)])// You can add more PIDs
             .sink { completion in
                 print(completion)
@@ -228,7 +231,7 @@ class ViewModel: ObservableObject {
     
     func addPID(command: OBDCommand) {
         obdDebug(" === Trace === In ViewModel func  addPID ")
-        obdService.addPID(command)
+        obdService?.addPID(command)
             //  obdInfo("AddPID ContentView command  - command: \(command)", category: .service)
         obdInfo("""
                 obdDebug("addPID ContentView command  - command: \(command)
@@ -242,24 +245,24 @@ class ViewModel: ObservableObject {
     
     func startConnection() async throws  {
         obdDebug(" === Trace === In ViewModel func  startConnection ")
-        let obd2info = try await obdService.startConnection(preferedProtocol: .protocol7)
+        let obd2info = try await obdService?.startConnection(preferedProtocol: .protocol7)
         //  let obd2info = try await obdService.startConnection()
         print(obd2info)
     }
     
     func stopConnection() {
         obdDebug(" === Trace === In ViewModel func  stopConnection")
-        obdService.stopConnection()
+        obdService?.stopConnection()
     }
     
     func switchConnectionType() {
         obdDebug(" === Trace === In ViewModel func  switchConnectionType")
-        obdService.switchConnectionType(.bluetooth)
+        obdService?.switchConnectionType(.bluetooth)
     }
     
     func getStatus() async {
         obdDebug(" === Trace === In ViewModel func  getStatus")
-        let status = try? await obdService.getStatus()
+        let status = try? await obdService?.getStatus()
         if let status = status {
             switch status {
             case .success(let decodeResult):
@@ -275,7 +278,7 @@ class ViewModel: ObservableObject {
     
     func getTroubleCodes() async {
         obdDebug(" === Trace === In ViewModel func  getTroubleCodes ")
-        let troubleCodes = try? await obdService.scanForTroubleCodes()
+        let troubleCodes = try? await obdService?.scanForTroubleCodes()
         print(troubleCodes ?? "nil")
     }
     
@@ -288,7 +291,8 @@ class ViewModel: ObservableObject {
         defer { self.isLoading = false  }         // Ensure isLoading resets when the function exits
         
         do {
-            let response: Result<DecodeResult, DecodeError> = try await obdService.sendCommand(fuelRateCommand)
+         //   let response: Result<DecodeResult, DecodeError> = try await obdService?.sendCommand(fuelRateCommand)
+            let response = try await obdService?.sendCommand(fuelRateCommand) ?? .failure(.invalidData)
             self.fuelRateResponse = response
             
             switch response {
@@ -325,7 +329,8 @@ class ViewModel: ObservableObject {
         defer { self.isLoading = false  }         // Ensure isLoading resets when the function exits
         
         do {
-            let response: Result<DecodeResult, DecodeError> = try await obdService.sendCommand(fuelLevelCommand)
+         //   let response: Result<DecodeResult, DecodeError> = try await obdService?.sendCommand(fuelLevelCommand)
+            let response = try await obdService?.sendCommand(fuelLevelCommand) ?? .failure(.invalidData)
             self.fuelLevelResponse = response
             
             switch response {
@@ -359,7 +364,8 @@ class ViewModel: ObservableObject {
         defer { self.isLoading = false  }         // Ensure isLoading resets when the function exits
         
         do {
-            let response: Result<DecodeResult, DecodeError> = try await obdService.sendCommand(speedCommand)
+          //  let response: Result<DecodeResult, DecodeError> = try await obdService?.sendCommand(speedCommand)
+            let response = try await obdService?.sendCommand(speedCommand) ?? .failure(.invalidData)
             self.speedResponse = response
             
             switch response {
@@ -390,7 +396,26 @@ class ViewModel: ObservableObject {
          isPolling = false
             //   viewModel.isPolling = false
     }
-   
+ 
+    /// Complete cleanup of all cancelables, instance memory, and active connections
+    func clearAllMemoryAndInstance() {
+        // 1. Cancel all active publishers/subscriptions immediately
+        cancellables.forEach { $0.cancel() }
+        cancellables.removeAll()
+        
+        // 2. Disconnect from adapter/vehicle if service is still active
+        // This stops internal timers and background polling loops
+     //   obdService?.disconnect()
+        
+        // 3. Clear delegate properties to break strong reference retain cycles
+     //   obdService?.delegate = nil
+        
+        // 4. Nil out the instance so ARC can safely deallocate it from memory
+        obdService = nil
+    }
+    
+    
+    
     
 }
     
@@ -583,6 +608,7 @@ struct ContentView: View {
                                 viewModel.stopPolling()
                                 viewModel.stopConnection()
                                 obdService.resetComms()
+                                viewModel.clearAllMemoryAndInstance()
                                 restartApp()
                             }) {
                                 Label("Restart App", systemImage: "arrow.clockwise")
@@ -837,7 +863,57 @@ actor DataPoller {
     
 
 }
-        
+
+//
+//####################################    Set up short help field for each setting and data fields
+//
+struct TouchHelpModifier: ViewModifier {
+    let helpText: String
+    @State private var isPresented = false
+    @State private var dismissTask: Task<Void, Never>? = nil
+
+    func body(content: Content) -> some View {
+        HStack(spacing: 8) {
+            content // This represents your text field or button
+            
+            Image(systemName: "info.circle")
+                .foregroundColor(.orange)
+                .font(.body)
+                .onTapGesture {
+                    dismissTask?.cancel()
+                    isPresented = true
+                    dismissTask = Task {
+                              // 3 seconds = 3 * 1_000_000_000 nanoseconds
+                              try? await Task.sleep(nanoseconds: 4_000_000_000)
+                              
+                              // Check if the user didn't manually dismiss it already
+                              if !Task.isCancelled {
+                                  await MainActor.run {
+                                      isPresented = false
+                                  }
+                              }
+                          }
+                }
+                .popover(isPresented: $isPresented) {
+                    Text(helpText)
+                        .padding()
+                        .presentationCompactAdaptation(.popover)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .foregroundColor(.black)
+                        .frame(width: 280)
+                }
+        }
+    }
+}
+
+// 2. Extend View to make it easy to call
+extension View {
+    func touchHelp(_ text: String) -> some View {
+        self.modifier(TouchHelpModifier(helpText: text))
+    }
+}
+
 //
 //####################################    Settings Page
 //
@@ -875,6 +951,7 @@ actor DataPoller {
         @State      private var isShowingInfo:   Bool = false
         @State      private var isMenuOpen            = false
         @State              var dummy                 = false
+        @State      private var showHelp              = false
         
         
 
@@ -907,6 +984,51 @@ actor DataPoller {
             useMetric ? 189.27 : 50.0
         }
         
+        let helpUnits = """
+            Units type selection for display or calculation: (off) for "US MPG"  \
+            (on) for "L/110K" or "Imperial MPG" for British. 
+            """
+         let helpPoll = """
+             Polling interval betwen requests to OBDII adapter, in  \
+             general 5 seconds is good.  
+             """
+         let helpTank = """
+             Fuel Tank size in gallons or liters depending on \
+             metric units switch.  
+             """
+         let helpClearEconomy = """
+             Clear long term fuel economy counters. This clears the \
+             counters used to calculate Large DTE display.  
+             """
+         let helpShowEconomy = """
+             AFE = Accumulated Fuel Economy   Count is number of times \
+             sample taken. AFE \u{00F7} count to get avg. fuel economy.  
+             """
+         let helpClearRefill = """
+             Clear accumulaters since last tank refill. These clear \
+             automatically if tank fuel fill percentage increases.  
+             """
+         let helpShowRefill = """
+             AFE: Accumulated Fuel Economy   Count: Number of times \
+             sample taken. FE: Fuel Economy Remain: Fuel remaining \
+             DTE: Distance to empty MPG: Miles per gallon  LPK: Liters \
+             per 100 kilometers
+             """
+         let helpResume = """
+             Autoresume session should automatically reconnect OBDII \
+             adapter. It is not currently working and may be implemented \
+             in a future release. 
+             """
+         let helpOverrideFE = """
+             Use entered average fuel economy to calculate \
+             DTE. When enable fields using this will be hilighted in blue.
+             """
+         let helpOverrideValue = """
+             Enter average fuel economy value from your trip odometer \
+             used to manually calculate DTE rather than using OBDII counters.
+             """
+    
+        
         var body: some View {
             NavigationStack { // Provides proper top/bottom spacing for Forms
                 Form {
@@ -915,6 +1037,8 @@ actor DataPoller {
                         
                         Toggle("Use Metric Units (Liters)", isOn: $useMetric)
                             .toggleStyle(.switch)
+                            .touchHelp("\(helpUnits)")
+
                         
                         Picker("Polling Interval", selection: $pollingInterval) {
                             ForEach([5, 7, 11, 15, 25, 60], id: \.self) { number in
@@ -922,6 +1046,7 @@ actor DataPoller {
                             }
                         }
                         .pickerStyle(.menu)
+                        .touchHelp("\(helpPoll)")
                     }
                     
                     Section(header: Text("Fuel Configuration")) {
@@ -932,20 +1057,9 @@ actor DataPoller {
                                 .focused($isFieldFocused)
                                 .multilineTextAlignment(.trailing)
                                 .textFieldStyle(.roundedBorder)
-//                                .toolbar {
-//                                    ToolbarItemGroup(placement: .keyboard) {
-//                                       // Spacer()
-//                                        Text("Dismiss Keyboard")
-//                                            .textFieldStyle(.plain)
-//                                            .foregroundStyle(.secondary)
-//                                            .font(.caption)
-//                                            .onTapGesture {
-//                                                UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-//                                            }
-//                                            .textFieldStyle(.plain)
-//                                    }
-//                                }
+
                                 .keyboardType(.decimalPad)
+                                .touchHelp("\(helpTank)")
                                 .onChange(of: isFieldFocused) { _, isFocused in
                                     if !isFocused {
                                         commitAndClampValue()
@@ -956,10 +1070,12 @@ actor DataPoller {
                         VStack(alignment: .leading, spacing: 6) {
                             Toggle("Clear Fuel Economy Counters", isOn: $clearFECounters)
                                 .toggleStyle(.switch)
+                                .touchHelp("\(helpClearEconomy)")
                             
                             Text("AFE: \(accumulatedFuelEconomy, specifier: "%.2f") | Count: \(fuelEconomyCount)")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
+                                .touchHelp("\(helpShowEconomy)")
                                 .onChange(of: clearFECounters) { _, isToClear in
                                     if isToClear {
                                         accumulatedFuelEconomy = 0.0
@@ -973,9 +1089,11 @@ actor DataPoller {
                     VStack(alignment: .leading, spacing: 6) {
                         Toggle("Clear Accumulators Since Tank Fill", isOn: $clearSFCounters)
                             .tint(clearSFCounters  ? .green : .gray)
+                            .touchHelp("\(helpClearRefill)")
                             Text("AFE: \(accumulatedFuelEconomy_SF, specifier: "%.2f") | Count: \(fuelEconomyCount_SF)")
                               .font(.caption)
                               .foregroundStyle(.secondary)
+                              .touchHelp("\(helpShowRefill)")
                             Text("FE: \(fuelEconomy_SF, specifier: "%.2f") | Remain: \(gallonsRemaining_SF)")
                               .font(.caption)
                               .foregroundStyle(.secondary)
@@ -1003,6 +1121,7 @@ actor DataPoller {
                         //    Toggle("Try to automatically resume OBDII session", isOn: $autoResumeOBDII)
                         Toggle("Try to automatically resume OBDII session", isOn:  $dummy )
                             .tint(autoResumeOBDII  ? .green : .gray)
+                            .touchHelp("\(helpResume)")
                         Text("Experimental - unimplemented - results unpredictable")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -1015,6 +1134,7 @@ actor DataPoller {
                         Toggle("Override calculated Fuel Economy", isOn: $useUserFE)
                             .foregroundStyle(!useUserFE ? .black : .blue)
                             .tint(useUserFE  ? .green : .gray)
+                            .touchHelp("\(helpOverrideFE)")
                         HStack {
                             Text("Fuel Economy Value:")
                                 .foregroundStyle(!useUserFE ? .black : .blue)
@@ -1024,16 +1144,17 @@ actor DataPoller {
                                 .focused($isFieldFocusedFE)
                                 .multilineTextAlignment(.trailing)
                                 .textFieldStyle(.roundedBorder)
+                                .touchHelp("\(helpOverrideValue)")
                                 .onChange(of: isFieldFocusedFE) { _, isFocusedFE in
                                     if !isFocusedFE  {
                                         commitAndClampValueFE()
                                     }
                                   }
                                 }
-                            Text("FEV: \(userEnteredFE, specifier: "%.2f") ")
-                              .foregroundStyle(!useUserFE ? .black : .blue)
-                              .font(.caption)
-                              .foregroundStyle(.secondary)
+                          //  Text("FEV: \(userEnteredFE, specifier: "%.2f") ")
+                          //    .foregroundStyle(!useUserFE ? .black : .blue)
+                          //    .font(.caption)
+                          //    .foregroundStyle(.secondary)
                       }
                             
                     
@@ -1156,18 +1277,18 @@ struct InfoView: View {
     non OEM fuel tank. The calculations rely \
     on OBDII readings "Fuel Level", "Vehicle Speed",\ 
      and "Engine Fuel Usage Rate." The \
-    DRTE is calculated by getting the speed and fuel \
-    usage rate to calculate an average "MPG." \ 
-    The fuel remaining in the tank is multiplied by \
-    the fuel tank size to get the number of gallons \
-    available in the tank. The available gallons are \
-    multiplied by the average MPG to get the DRTE. \
+    DRTE is calculated by using the speed and fuel \
+    usage rate to calculate an average "MPG/LP100K" "Fuel Economy Rate." \ 
+    The percentage of fuel remaining in the tank is multiplied by \
+    the fuel tank size to get the volume of fuel \
+    remaining in the tank. The available volume units are \
+    multiplied by the average fuel economy rate to get the DRTE. \
     The fuel tank size is a constant and the "Fuel Level" \ 
     is accurate any time there is a OBDII App connection. The \
-    average MPG depends upon the App being actively \
+    average more accurate fuel economy reading  depends upon the App being actively \
     connected during driving. To get a "Point in Time" \
-    estimate you should enter the avarage MPG returned on the \
-    trip vehicle odometer and enable the setting for manual MPG.
+    estimate you should enter the average fuel economy rate (MPG/LP100K) returned on the \
+    trip vehicle odometer and enable the setting for manual MPG/LP100K.
     """
     }()
     
@@ -1175,6 +1296,10 @@ struct InfoView: View {
     return """
     """
     }()
+    
+    
+    
+    
     
     
     var body: some View {
@@ -1185,6 +1310,7 @@ struct InfoView: View {
                     .font(.system(size: 20, weight: .bold)) // Matches iOS Large Title size
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 10)
+                    .listRowSeparator(.hidden)
                     
                 
                 ScrollView(.vertical, showsIndicators: true) {
@@ -1229,6 +1355,7 @@ struct InfoView: View {
 }
 
 
+
 //
 //####################################    About Page
 //
@@ -1236,36 +1363,39 @@ struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     
     @State      private var isShowingInfo:    Bool = false
+    @State              var aboutInfo1:       AttributedString = ""
     
- 
-    let generalInfoI: String = {
-    return """
-    The DRTE_Helper ("Distance Remaining To Empty") App is used to calculate the \
-    "Distance To Empty" on MB Sprinter™ vans with \
-    non OEM fuel tank. The calculations rely \
-    on OBDII readings "Fuel Level", "Vehicle Speed",\ 
-     and "Engine Fuel Usage Rate." The \
-    DRTE is calculated by getting the speed and fuel \
-    usage rate to calculate an average "MPG." \ 
-    The fuel remaining in the tank is multiplied by \
-    the fuel tank size to get the number of gallons \
-    available in the tank. The available gallons are \
-    multiplied by the average MPG to get the DRTE. \
-    The fuel tank size is a constant and the "Fuel Level" \ 
-    is accurate any time there is a OBDII App connection. The \
-    average MPG depends upon the App being actively \
-    connected during driving. To get a "Point in Time" \
-    estimate you should enter the avarage MPG returned on the \
-    trip vehicle odometer and enable the setting for manual MPG.
-    """
-    }()
+    let changeLog: String = {
+        return """
+     Change Log:
+            Initial Release
+     """   }()
     
-    let aboutInfo: String = { //Metric info
-    return """
-    """
-    }()
     
-  
+    
+    let appInfo = "App Information:"
+    
+    //    var aboutInfo: String = { //Metric info
+    //   return """
+
+    public  var aboutInfo = AttributedString("""
+                App Name: \(Bundle.main.appName)
+                Version: \(Bundle.main.appVersion) (\(Bundle.main.appBuild))
+                Author:  \(CopyrightName)
+                Build Date: \(BuildDate)
+                Swift Version: \(Bundle.main.infoValue(forKey: "SwiftVersion"))
+                Minimum Target: \(DEPLOYMENT_TARGET)
+                Copyright (c) \(CopyrightYear) \(CopyrightName)
+                
+            """)
+    //     }()
+    
+    
+    
+    
+    
+    
+    
     
     var body: some View {
         NavigationStack { // Provides proper top/bottom spacing for Forms
@@ -1275,29 +1405,61 @@ struct AboutView: View {
                     .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 10)
-                    
+                    .listRowSeparator(.hidden)
+                    .onAppear {
+                        aboutInfo1 = applyTextStyles(to: aboutInfo)
+                       // debugPrint("\(aboutInfo1)")
+                    }
+                
                 
                 ScrollView(.vertical, showsIndicators: true) {
-                    VStack(spacing: 10) {
-// Custom Centered Large Title
-//                        Text("About This App")
-//                            .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
-//                            .frame(maxWidth: .infinity, alignment: .center)
-//                            .padding(.top, 10)
-//
+                    
+                    VStack(spacing: 0) {
+                        // Custom Centered Large Title
+                        //                        Text("About This App")
+                        //                            .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
+                        //                            .frame(maxWidth: .infinity, alignment: .center)
+                        //                            .padding(.top, 10)
+                        //
                         // Your content goes here
                         ForEach(1...9, id: \.self) { index in
                             if index == 1 {
-                                Text("\(aboutInfo)")
-                                    .font(.caption)
-                                    .frame(maxWidth: .infinity)
-                                    .multilineTextAlignment(.leading)
-                                    .padding()
+                                Text("\(appInfo)")
+                                    .bold()
+                                //  .frame(maxWidth: .infinity)
+                                //    .multilineTextAlignment(.leading)
+                                // .padding()
                                     .background(Color(.systemGray6))
-                                .cornerRadius(8)}
+                                //  .cornerRadius(8)}
+                            }
+                            if index == 2 {
+                                Text("\(aboutInfo1)")
+                                //   .font(.caption)
+                                //.frame(maxWidth: .infinity)
+                                //    .multilineTextAlignment(.leading)
+                                //   .padding()
+                                    .background(Color(.systemGray6))
+                                //    .cornerRadius(8)}
+                            }
+                            if index == 3 {
+                                Text("\(changeLog)")
+                                //   .font(.caption)
+                                //.frame(maxWidth: .infinity)
+                                //    .multilineTextAlignment(.leading)
+                                //   .padding()
+                                    .background(Color(.systemGray6))
+                                //    .cornerRadius(8)}
+                            }
+                            
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color(.systemGray6))
+                        .cornerRadius(8)
+                        
                     }
-                    .padding(.horizontal)
+                    //  .listRowSeparator(.hidden)
+                    //  .padding(.horizontal)
+                    // .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 // Keep the bar empty so it doesn't collide with your custom title
                 .navigationBarTitleDisplayMode(.inline)
@@ -1311,13 +1473,44 @@ struct AboutView: View {
                     }
                 }
                 
-
+                
                 
             }
         }
     }
+    
 }
 
+func applyTextStyles(to aboutInfo: AttributedString) -> AttributedString {
+    var aboutInfo = aboutInfo
+    var styleContainer = AttributeContainer()
+    styleContainer.font = .system(.callout, weight: .regular)
+    styleContainer.foregroundColor = .black
+
+    if let range = aboutInfo.range(of: BuildDate) {
+        aboutInfo[range].mergeAttributes(styleContainer)
+        // Moved inside the if-let scope because 'range' only exists here
+        // debugPrint("\(range)")
+    }
+    
+    // Fixed capitalization and added missing parentheses
+   // debugPrint("\(aboutInfo)")
+    return aboutInfo
+}
+
+
+ // Helper Extension to clean up Bundle lookups
+    extension Bundle {
+       var appName: String { object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Unknown" }
+       var appVersion: String { object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0" }
+       var appBuild: String { object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0" }
+            
+       func infoValue(forKey key: String) -> String {
+                return object(forInfoDictionaryKey: key) as? String ?? "N/A"
+            }
+        
+        
+        }
 
 //
 //####################################    Legal Info Page
@@ -1334,22 +1527,22 @@ struct LegalView: View {
     SwiftOBD2 Library
     Copyright (c) 2024 Kemo Konteh
     
-    Permission is hereby granted, free of charge, to any person obtaining a copy\
-    of this software and associated documentation files (the "Software"), to deal\
-    in the Software without restriction, including without limitation the rights\
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\
-    copies of the Software, and to permit persons to whom the Software is\
+    Permission is hereby granted, free of charge, to any person obtaining a copy \
+    of this software and associated documentation files (the "Software"), to deal \
+    in the Software without restriction, including without limitation the rights \
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell \
+    copies of the Software, and to permit persons to whom the Software is \
     furnished to do so, subject to the following conditions:
     
-    The above copyright notice and this permission notice shall be included in all\
+    The above copyright notice and this permission notice shall be included in all \
     copies or substantial portions of the Software.
     
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR \
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, \
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE \
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER \
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, \
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE \
     SOFTWARE.
     """
     }()
@@ -1361,22 +1554,22 @@ struct LegalView: View {
     DRTE_Helper
     Copyright (c) 2026 Steve Richards
     
-    Permission is hereby granted, free of charge, to any person obtaining a copy\
-    of this software and associated documentation files (the "Software"), to deal\
-    in the Software without restriction, including without limitation the rights\
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\
-    copies of the Software, and to permit persons to whom the Software is\
+    Permission is hereby granted, free of charge, to any person obtaining a copy \
+    of this software and associated documentation files (the "Software"), to deal \
+    in the Software without restriction, including without limitation the rights \
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell \
+    copies of the Software, and to permit persons to whom the Software is \
     furnished to do so, subject to the following conditions:
     
-    The above copyright notice and this permission notice shall be included in all\
+    The above copyright notice and this permission notice shall be included in all \
     copies or substantial portions of the Software.
     
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR \
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, \
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE \
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER \
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, \
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE \
     SOFTWARE.
     """
     }()
@@ -1410,6 +1603,7 @@ struct LegalView: View {
                     .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 10)
+                    .listRowSeparator(.hidden)
                     
                 
                 ScrollView(.vertical, showsIndicators: true) {
