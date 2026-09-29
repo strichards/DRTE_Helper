@@ -6,22 +6,22 @@
 
 //  Application information
 let ApplicationName = "DRTE_Helper"
-let Configuration = "Debug"    // Configuration: Debug, Release, etc
+let Configuration = "Release"    // Configuration: Debug, Release, etc
 let CopyrightName = "Steve Richards"
 let CopyrightYear = "2026"
 let Copyright = "Copyright \(CopyrightYear) by \(CopyrightName). All rights reserved."
 
 //  Version information
-let SimpleVersion = ".5 "
-let Version = ".5 (2) "    // From General tab or short bundle string in plist
-let FullVersion = ".5 (2)  (dirty)"
+let SimpleVersion = "0.5.4 "
+let Version = "0.5.4 (4) "    // From General tab or short bundle string in plist
+let FullVersion = "0.5.4 (4)  (dirty)"
 
 //  Information about this build
-let BuildNumber = "2"    // Increment this by changing CFBundleVersion in app plist.
+let BuildNumber = "4"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Wed Sep 23 15:02:23 UTC 2026"
+let BuildDate = "Mon Sep 28 20:43:30 UTC 2026"
 
 //  Environment version
-let XCODE_VERSION = "2700"
-let SDK_NAME = "iphonesimulator27.0"
+let XCODE_VERSION = "2720"
+let SDK_NAME = "iphoneos27.2"
 let DEPLOYMENT_TARGET = "17.0"

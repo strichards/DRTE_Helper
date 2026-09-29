@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2700"
+   LastUpgradeVersion = "2720"
    wasCreatedForAppExtension = "YES"
    version = "2.0">
    <BuildAction
@@ -31,6 +31,7 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AABBDFD03017BB5F00261213"
                BuildableName = "DRTE_Helper.app"
+               BlueprintName = "DRTE_Helper"
                ReferencedContainer = "container:DRTE_Helper.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -71,6 +72,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
             BuildableName = "DRTE_Helper.app"
+            BlueprintName = "DRTE_Helper"
             ReferencedContainer = "container:DRTE_Helper.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
@@ -106,6 +108,7 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AABBDFD03017BB5F00261213"
             BuildableName = "DRTE_Helper.app"
+            BlueprintName = "DRTE_Helper"
             ReferencedContainer = "container:DRTE_Helper.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

@@ -89,8 +89,8 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DRTE_Helper" */;
 			buildPhases = (
-				AAB6EEC3305DCB2A00779FBE /* ShellScript */,
-				AAB6EEC2305DBCF900779FBE /* ShellScript */,
+				AAB6EEC3305DCB2A00779FBE /* Run Script-inject_Version_Info */,
+				AAB6EEC2305DBCF900779FBE /* Run Script-Inject_Build_Info */,
 				AABBDFCD3017BB5F00261213 /* Sources */,
 				AABBDFCE3017BB5F00261213 /* Frameworks */,
 				AABBDFCF3017BB5F00261213 /* Resources */,
@@ -117,7 +117,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2700;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					AABBDFD03017BB5F00261213 = {
 						CreatedOnToolsVersion = 27.0;
@@ -155,8 +155,10 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		AAB6EEC2305DBCF900779FBE /* ShellScript */ = {
+		AAB6EEC2305DBCF900779FBE /* Run Script-Inject_Build_Info */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Run Script-Inject_Build_Info";
 			shellPath = /bin/sh;
 			shellScript = (
 				"# Type a script or drag a script file from your workspace to insert its path.",
@@ -178,9 +180,12 @@
 				"/usr/libexec/PlistBuddy -c \"Set :BuildAuthor $BUILD_AUTHOR\" \"$PLIST_PATH\" 2>/dev/null || /usr/libexec/PlistBuddy -c \"Add :BuildAuthor string $BUILD_AUTHOR\" \"$PLIST_PATH\"",
 				"",
 			);
+			showEnvVarsInLog = 0;
 		};
-		AAB6EEC3305DCB2A00779FBE /* ShellScript */ = {
+		AAB6EEC3305DCB2A00779FBE /* Run Script-inject_Version_Info */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Run Script-inject_Version_Info";
 			outputPaths = (
 				"${PROJECT}/version.swift",
 			);
@@ -283,6 +288,7 @@
 				"echo \"let DEPLOYMENT_TARGET = \\\"${IPHONEOS_DEPLOYMENT_TARGET}\\\"\" >> ${PROJECT}/version.swift",
 				"",
 			);
+			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -330,6 +336,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 5QGP9K6N4Y;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -353,6 +360,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -393,6 +401,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 5QGP9K6N4Y;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -410,6 +419,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -418,13 +428,13 @@
 		AABBDFDD3017BB5F00261213 /* Debug configuration for PBXNativeTarget "DRTE_Helper" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "DRTE-Helper";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = 5QGP9K6N4Y;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -440,7 +450,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = .5;
+				MARKETING_VERSION = 0.5.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.devadu.drte-helper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -456,13 +466,13 @@
 		AABBDFDE3017BB5F00261213 /* Release configuration for PBXNativeTarget "DRTE_Helper" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "DRTE-Helper";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 2;
-				DEVELOPMENT_TEAM = 5QGP9K6N4Y;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -478,7 +488,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = .5;
+				MARKETING_VERSION = 0.5.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.devadu.drte-helper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

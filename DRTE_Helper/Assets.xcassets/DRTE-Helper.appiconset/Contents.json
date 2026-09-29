@@ -1,6 +1,7 @@
 {
   "images" : [
     {
+	  "filename" : "DRTE-Helper.heic",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -12,7 +13,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "PlaygroundImage-EFD5419D-5452-40F0-8D59-180FBFEB959D.heic",
+      "filename" : "DRTE-Helper.heic",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -24,6 +25,7 @@
           "value" : "tinted"
         }
       ],
+	   "filename" : "DRTE-Helper.heic",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
