@@ -1124,7 +1124,7 @@ extension View {
         @Environment(\.dismiss) private var dismiss
         
     // AppStorage bindings
-        @AppStorage("pollingInterval")          private var pollingInterval = 5
+        @AppStorage("pollingInterval")          private var pollingInterval = 1
         
         @AppStorage("fueltankSizeOEM")          private var fueltankSizeOEM = 24.5
         @AppStorage("fueltankSize")             private var fueltankSize = 40.0
@@ -1201,7 +1201,7 @@ extension View {
             """
          let helpPoll = """
              Polling interval betwen requests to OBDII adapter, in  \
-             general 5 seconds is good.  
+             general 1 second is good.  
              """
          let helpOEMTank = """
              OEM Fuel Tank size in gallons or liters depending on \
@@ -1258,7 +1258,7 @@ extension View {
                             
                             
                             Picker("Polling Interval", selection: $pollingInterval) {
-                                ForEach([5, 7, 11, 15, 25, 60], id: \.self) { number in
+                                ForEach([1, 5, 7, 11, 15, 25, 60], id: \.self) { number in
                                     Text("\(number)s").tag(number)
                                 }
                             }
@@ -1680,8 +1680,15 @@ struct AboutView: View {
     
     let changeLog: String = {
         return """
+     Public Link to Join via TestFlight:
+     https://testflight.apple.com/join/Csx3uT1y
+     
      Change Log:
-            Initial Release
+            Initial Release \n
+     Build 5:
+            Made default polling interval 1 second from 5.\n
+     
+     
      """   }()
     
     

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA721067306EB5C30035213E /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AA721066306EB5C30035213E /* SwiftOBD2 */; };
 		AABBDFE53017DAA200261213 /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AABBDFE43017DAA200261213 /* SwiftOBD2 */; };
 /* End PBXBuildFile section */
 
@@ -52,6 +53,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				AABBDFE53017DAA200261213 /* SwiftOBD2 in Frameworks */,
+				AA721067306EB5C30035213E /* SwiftOBD2 in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -104,6 +106,7 @@
 			name = DRTE_Helper;
 			packageProductDependencies = (
 				AABBDFE43017DAA200261213 /* SwiftOBD2 */,
+				AA721066306EB5C30035213E /* SwiftOBD2 */,
 			);
 			productName = DRTE_Helper;
 			productReference = AABBDFD13017BB5F00261213 /* DRTE_Helper.app */;
@@ -134,7 +137,7 @@
 			mainGroup = AABBDFC83017BB5F00261213;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AABBDFE33017DAA200261213 /* XCLocalSwiftPackageReference "../VS_Code/SwiftOBD2-main" */,
+				AA721065306EB5C30035213E /* XCLocalSwiftPackageReference "SwiftOBD2-main" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AABBDFD23017BB5F00261213 /* Products */;
@@ -434,7 +437,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -472,7 +475,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -523,13 +526,17 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		AABBDFE33017DAA200261213 /* XCLocalSwiftPackageReference "../VS_Code/SwiftOBD2-main" */ = {
+		AA721065306EB5C30035213E /* XCLocalSwiftPackageReference "SwiftOBD2-main" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../VS_Code/SwiftOBD2-main";
+			relativePath = "SwiftOBD2-main";
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		AA721066306EB5C30035213E /* SwiftOBD2 */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwiftOBD2;
+		};
 		AABBDFE43017DAA200261213 /* SwiftOBD2 */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SwiftOBD2;
