@@ -6,7 +6,7 @@
 //
 //  Created by Steve on 7/27/26 from sample code
 
-//
+//TODO: ReTest and get working multiple PID and continous updates
 //TODO: Add Simple manual entry interface
 //TODO: finish Imperial/Metric display and GB Imperial gallons etc
 //TODO: (done) add Info Page credit SwiftOBD2 project and developer
@@ -437,7 +437,7 @@ struct ContentView: View {
     @AppStorage("fueltankSizeOEM")          private var fueltankSizeOEM: Double = 0.0
     @AppStorage("accumulatedFuelEconomy")   private var accumulatedFuelEconomy: Double = 0.0
     @AppStorage("fuelEconomyCount")         private var fuelEconomyCount: Int = 0
-    @AppStorage("pollingInterval")          private var pollingInterval: Int = 5
+    @AppStorage("pollingInterval")          private var pollingInterval: Int = 0
     @AppStorage("autoResumeOBDII")                  var autoResumeOBDII: Bool   = false
     @AppStorage("useSimpleInterface")       private var useSimpleInterface: Bool   = false       // Don't use OBD2 let user enter trip DTE
 
@@ -461,6 +461,9 @@ struct ContentView: View {
         
         
         NavigationStack {
+            
+           
+            
             
             if useSimpleInterface {
                 Form {
@@ -547,6 +550,7 @@ struct ContentView: View {
         
             } else {
                 Form {
+                    
                     VStack(spacing: 5) {
                         //    Spacer()
                         let  latestConnectionState = viewModel.connectionState
@@ -984,54 +988,6 @@ actor DataPoller {
 
 //
 //####################################    Set up short help field for each setting and data fields
-//
-//struct TouchHelpModifier: ViewModifier {
-//    let helpText: String
-//    @State private var isPresented = false
-//    @State private var dismissTask: Task<Void, Never>? = nil
-//
-//    func body(content: Content) -> some View {
-//        HStack(spacing: 8) {
-//            content // This represents your text field or button
-//            
-//            Image(systemName: "info.circle")
-//                .foregroundColor(.orange)
-//                .font(.body)
-//                .onTapGesture {
-//                    dismissTask?.cancel()
-//                    isPresented = true
-//                    dismissTask = Task {
-//                              // 3 seconds = 3 * 1_000_000_000 nanoseconds
-//                              try? await Task.sleep(nanoseconds: 4_000_000_000)
-//                              
-//                              // Check if the user didn't manually dismiss it already
-//                              if !Task.isCancelled {
-//                                  await MainActor.run {
-//                                      isPresented = false
-//                                  }
-//                              }
-//                          }
-//                }
-//                .popover(isPresented: $isPresented) {
-//                    Text(helpText)
-//                        .padding()
-//                        .presentationCompactAdaptation(.popover)
-//                        .font(.caption)
-//                        .foregroundStyle(.secondary)
-//                        .foregroundColor(.black)
-//                        .frame(width: 280)
-//                }
-//        }
-//    }
-//}
-//
-//// 2. Extend View to make it easy to call
-//extension View {
-//    func touchHelp(_ text: String) -> some View {
-//        self.modifier(TouchHelpModifier(helpText: text))
-//    }
-//}
-import SwiftUI
 
 struct TouchHelpModifier: ViewModifier {
     let helpText: String
@@ -1124,10 +1080,10 @@ extension View {
         @Environment(\.dismiss) private var dismiss
         
     // AppStorage bindings
-        @AppStorage("pollingInterval")          private var pollingInterval = 1
+        @AppStorage("pollingInterval")          private var pollingInterval: Int = 0
         
-        @AppStorage("fueltankSizeOEM")          private var fueltankSizeOEM = 24.5
-        @AppStorage("fueltankSize")             private var fueltankSize = 40.0
+        @AppStorage("fueltankSizeOEM")          private var fueltankSizeOEM: Double  = 0.0
+        @AppStorage("fueltankSize")             private var fueltankSize:    Double  = 0.0
         @AppStorage("accumulatedFuelEconomy")   private var accumulatedFuelEconomy: Double = 0.0
         @AppStorage("fuelEconomyCount")         private var fuelEconomyCount = 0
         
@@ -1426,6 +1382,14 @@ extension View {
                 }
                 .scrollDismissesKeyboard(.interactively)
             }
+    
+#if DEBUG
+            .onAppear {
+                print(UserDefaults.standard.dictionaryRepresentation())
+                print(URL.libraryDirectory.appending(path: "Preferences").path())
+            }
+            
+#endif
             
             .onAppear {
                 formatDoubleToString(fueltankSize)

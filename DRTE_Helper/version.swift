@@ -13,15 +13,15 @@ let Copyright = "Copyright \(CopyrightYear) by \(CopyrightName). All rights rese
 
 //  Version information
 let SimpleVersion = "0.5.4 "
-let Version = "0.5.4 (5) "    // From General tab or short bundle string in plist
-let FullVersion = "0.5.4 (5)  (dirty)"
+let Version = "0.5.4 (6) "    // From General tab or short bundle string in plist
+let FullVersion = "0.5.4 (6)  (dirty)"
 
 //  Information about this build
-let BuildNumber = "5"    // Increment this by changing CFBundleVersion in app plist.
+let BuildNumber = "6"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Thu Oct  1 15:44:16 UTC 2026"
+let BuildDate = "Sun Oct  4 13:47:14 UTC 2026"
 
 //  Environment version
 let XCODE_VERSION = "2720"
-let SDK_NAME = "iphoneos27.2"
+let SDK_NAME = "iphonesimulator27.2"
 let DEPLOYMENT_TARGET = "17.0"

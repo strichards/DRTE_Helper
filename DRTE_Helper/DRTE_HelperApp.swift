@@ -33,8 +33,12 @@ struct DRTE_HelperApp: App {
 //    viewModel.stopConnection()
 //    
 //    
-    @AppStorage("autoResumeOBDII")            var autoResumeOBDII: Bool   = false
-    @State                            private var appRestartID            = UUID()
+    @State                                  private var appRestartID            = UUID()
+    @AppStorage("autoResumeOBDII")                  var autoResumeOBDII: Bool   = false
+    @AppStorage("fueltankSizeOEM")          private var fueltankSizeOEM: Double = 24.5
+    @AppStorage("fueltankSize")             private var fueltankSize:    Double = 40.0
+    @AppStorage("pollingInterval")          private var pollingInterval: Int    = 1
+    @AppStorage("firstTimeInitialized")     private var firstTimeInitialized: Bool   = false
 
     //  let bleManager = BLEManager()
    // init() {
@@ -46,7 +50,13 @@ struct DRTE_HelperApp: App {
       //  if !autoResumeOBDII {
             SetFromUserRestore(autoResumeOBDII) // do whether true or false
       //  }
+        if !firstTimeInitialized {
+            fueltankSize          = 40.0
+            fueltankSizeOEM       = 24.5
+            pollingInterval       = 1
+            firstTimeInitialized  = true
             }
+        }
 
      
     
