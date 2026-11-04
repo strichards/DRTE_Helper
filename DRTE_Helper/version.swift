@@ -19,9 +19,9 @@ let FullVersion = "0.5.4 (6)  (dirty)"
 //  Information about this build
 let BuildNumber = "6"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Sun Oct  4 13:47:14 UTC 2026"
+let BuildDate = "Mon Nov  2 21:30:11 UTC 2026"
 
 //  Environment version
 let XCODE_VERSION = "2720"
-let SDK_NAME = "iphonesimulator27.2"
+let SDK_NAME = "iphoneos27.2"
 let DEPLOYMENT_TARGET = "17.0"

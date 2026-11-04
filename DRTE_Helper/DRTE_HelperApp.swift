@@ -37,11 +37,11 @@ struct DRTE_HelperApp: App {
     @AppStorage("autoResumeOBDII")                  var autoResumeOBDII: Bool   = false
     @AppStorage("fueltankSizeOEM")          private var fueltankSizeOEM: Double = 24.5
     @AppStorage("fueltankSize")             private var fueltankSize:    Double = 40.0
-    @AppStorage("pollingInterval")          private var pollingInterval: Int    = 1
+    @AppStorage("pollingInterval")          private var pollingInterval: Int    = 5
     @AppStorage("firstTimeInitialized")     private var firstTimeInitialized: Bool   = false
 
     //  let bleManager = BLEManager()
-   // init() {
+    // init() {
     //   let BLEManager = BLEManager()
     //   self.BLEManager = BLEManager
     //    }
@@ -69,6 +69,7 @@ struct DRTE_HelperApp: App {
                 .environment(\.restartApp) {
                     appRestartID = UUID()        // Trigger a restart by generating a new UUID
                 }
+                .environmentObject(ViewModel())
             
         }
     }

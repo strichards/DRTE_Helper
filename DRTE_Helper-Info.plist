@@ -8,5 +8,27 @@
 	<array>
 		<string>bluetooth-central</string>
 	</array>
+
+<key>OSLogPreferences</key>
+<dict>
+    <key>com.devadu.drte-helper</key>
+    <dict>
+        <key>DEFAULT-OPTIONS</key>
+        <dict>
+            <key>Level</key>
+            <dict>
+                <key>Enable</key>
+                <string>Debug</string>
+                <key>Persist</key>
+                <string>Debug</string>
+		    </dict>
+				<key>Default-Privacy-Setting</key>
+				<string>Public</string>
+        </dict>
+    </dict>
+ </dict>
 </dict>
+
 </plist>
+
+
