@@ -121,13 +121,13 @@
 					<key>EndingColumnNumber</key>
 					<string>0</string>
 					<key>EndingLineNumber</key>
-					<string>658</string>
+					<string>933</string>
 					<key>StartingColumnNumber</key>
 					<string>0</string>
 					<key>StartingLineNumber</key>
-					<string>657</string>
+					<string>932</string>
 					<key>Timestamp</key>
-					<string>815347461.137918</string>
+					<string>816299633.081205</string>
 				</dict>
 				<key>rebasable-url</key>
 				<dict>
@@ -143,16 +143,16 @@
 			<key>text-context</key>
 			<dict>
 				<key>focused</key>
-				<string>                        Text("Distance to Empty: \(viewModel.distanceToEmpty,  specifier: "%3.2f")  ")
+				<string>                            Text("Distance to Empty Since Fill: \(viewModel.distanceToEmpty,  format: .number.precision(.fractionLength(2)))  ")
 </string>
 				<key>leading</key>
-				<string>                        
-                        
+				<string>                //   if viewModel.connectionState == .connectedToVehicle {
+                        if viewModel.useAlgorithm1 {
 </string>
 				<key>trailing</key>
-				<string>                            .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
-                            .onChange(of: viewModel.distanceToEmpty) { _, newValue in
-                                if newValue  &gt; 0 {
+				<string>                                .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
+                        }
+                        
 </string>
 			</dict>
 			<key>type</key>

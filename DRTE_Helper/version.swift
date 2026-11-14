@@ -13,13 +13,13 @@ let Copyright = "Copyright \(CopyrightYear) by \(CopyrightName). All rights rese
 
 //  Version information
 let SimpleVersion = "0.5.4 "
-let Version = "0.5.4 (6) "    // From General tab or short bundle string in plist
-let FullVersion = "0.5.4 (6)  (dirty)"
+let Version = "0.5.4 (12) "    // From General tab or short bundle string in plist
+let FullVersion = "0.5.4 (12)  (dirty)"
 
 //  Information about this build
-let BuildNumber = "6"    // Increment this by changing CFBundleVersion in app plist.
+let BuildNumber = "12"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Mon Nov  2 21:30:11 UTC 2026"
+let BuildDate = "Fri Nov 13 22:39:39 UTC 2026"
 
 //  Environment version
 let XCODE_VERSION = "2720"

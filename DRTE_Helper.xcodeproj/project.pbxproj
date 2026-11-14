@@ -31,6 +31,7 @@
 		AAAE3445301A5A890003BDFE /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				DH_MBtrip.swift,
 				"OBDII-smple-Info.plist",
 			);
 			target = AABBDFD03017BB5F00261213 /* DRTE_Helper */;
@@ -437,7 +438,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 12;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -475,7 +476,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 12;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
