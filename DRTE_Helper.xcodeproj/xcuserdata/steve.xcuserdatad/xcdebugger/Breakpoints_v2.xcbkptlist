@@ -28,8 +28,8 @@
             filePath = "DRTE_Helper/ContentView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "951"
-            endingLineNumber = "951"
+            startingLineNumber = "1175"
+            endingLineNumber = "1175"
             landmarkName = "body"
             landmarkType = "24">
          </BreakpointContent>
@@ -44,8 +44,8 @@
             filePath = "DRTE_Helper/ContentView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "247"
-            endingLineNumber = "247"
+            startingLineNumber = "266"
+            endingLineNumber = "266"
             landmarkName = "ViewModel"
             landmarkType = "3">
          </BreakpointContent>
@@ -60,8 +60,8 @@
             filePath = "DRTE_Helper/ContentView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1271"
-            endingLineNumber = "1271"
+            startingLineNumber = "1492"
+            endingLineNumber = "1492"
             landmarkName = "startPolling(interval:isPolling:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -76,8 +76,8 @@
             filePath = "DRTE_Helper/ContentView.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "177"
-            endingLineNumber = "177"
+            startingLineNumber = "196"
+            endingLineNumber = "196"
             landmarkName = "vehicleSpeed"
             landmarkType = "24">
          </BreakpointContent>

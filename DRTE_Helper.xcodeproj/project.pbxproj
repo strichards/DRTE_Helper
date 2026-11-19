@@ -7,8 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AA721067306EB5C30035213E /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AA721066306EB5C30035213E /* SwiftOBD2 */; };
-		AABBDFE53017DAA200261213 /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AABBDFE43017DAA200261213 /* SwiftOBD2 */; };
+		AA6B355230A8EE16009F849D /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AA721066306EB5C30035213E /* SwiftOBD2 */; };
+		AA6B356C30A8F0FE009F849D /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AA6B356B30A8F0FE009F849D /* SwiftOBD2 */; };
+		AA7E259530AB5D4D00EF8D1A /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AABBDFE43017DAA200261213 /* SwiftOBD2 */; };
+		AAFA477630A8A3720018B812 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AAFA477530A8A3720018B812 /* WidgetKit.framework */; };
+		AAFA477730A8A3720018B812 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA5711F0302664F8000FD611 /* SwiftUI.framework */; };
+		AAFA478430A8A3720018B812 /* DRTE_WidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -17,6 +21,7 @@
 			dstPath = "";
 			dstSubfolder = PlugIns;
 			files = (
+				AAFA478430A8A3720018B812 /* DRTE_WidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 		};
@@ -25,16 +30,42 @@
 /* Begin PBXFileReference section */
 		AA5711F0302664F8000FD611 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AABBDFD13017BB5F00261213 /* DRTE_Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DRTE_Helper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DRTE_WidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAFA477530A8A3720018B812 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		AAFA478E30A8A82C0018B812 /* DRTE_WidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DRTE_WidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AAAE3445301A5A890003BDFE /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */ = {
+		AA6B357B30A9DCAE009F849D /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				DH_MBtrip.swift,
-				"OBDII-smple-Info.plist",
+				"version-widget.swift",
 			);
 			target = AABBDFD03017BB5F00261213 /* DRTE_Helper */;
+		};
+		AA6B358130AA22E4009F849D /* Exceptions for "DRTE_Widget" folder in "DRTE_Helper" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AppIntent.swift,
+			);
+			target = AABBDFD03017BB5F00261213 /* DRTE_Helper */;
+		};
+		AAFA478830A8A3720018B812 /* Exceptions for "DRTE_Widget" folder in "DRTE_WidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = AAFA477330A8A3720018B812 /* DRTE_WidgetExtension */;
+		};
+		AAFA479630A8E0EA0018B812 /* Exceptions for "DRTE_Helper" folder in "DRTE_WidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				ContentView.swift,
+				DRTE_HelperApp.swift,
+				version.swift,
+			);
+			target = AAFA477330A8A3720018B812 /* DRTE_WidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -42,9 +73,19 @@
 		AABBDFD33017BB5F00261213 /* DRTE_Helper */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AAAE3445301A5A890003BDFE /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */,
+				AA6B357B30A9DCAE009F849D /* Exceptions for "DRTE_Helper" folder in "DRTE_Helper" target */,
+				AAFA479630A8E0EA0018B812 /* Exceptions for "DRTE_Helper" folder in "DRTE_WidgetExtension" target */,
 			);
 			path = DRTE_Helper;
+			sourceTree = "<group>";
+		};
+		AAFA477830A8A3720018B812 /* DRTE_Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AA6B358130AA22E4009F849D /* Exceptions for "DRTE_Widget" folder in "DRTE_Helper" target */,
+				AAFA478830A8A3720018B812 /* Exceptions for "DRTE_Widget" folder in "DRTE_WidgetExtension" target */,
+			);
+			path = DRTE_Widget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -53,8 +94,16 @@
 		AABBDFCE3017BB5F00261213 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				AABBDFE53017DAA200261213 /* SwiftOBD2 in Frameworks */,
-				AA721067306EB5C30035213E /* SwiftOBD2 in Frameworks */,
+				AA7E259530AB5D4D00EF8D1A /* SwiftOBD2 in Frameworks */,
+				AA6B355230A8EE16009F849D /* SwiftOBD2 in Frameworks */,
+			);
+		};
+		AAFA477130A8A3720018B812 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				AAFA477730A8A3720018B812 /* SwiftUI.framework in Frameworks */,
+				AAFA477630A8A3720018B812 /* WidgetKit.framework in Frameworks */,
+				AA6B356C30A8F0FE009F849D /* SwiftOBD2 in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -64,6 +113,7 @@
 			isa = PBXGroup;
 			children = (
 				AA5711F0302664F8000FD611 /* SwiftUI.framework */,
+				AAFA477530A8A3720018B812 /* WidgetKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -71,7 +121,9 @@
 		AABBDFC83017BB5F00261213 = {
 			isa = PBXGroup;
 			children = (
+				AAFA478E30A8A82C0018B812 /* DRTE_WidgetExtension.entitlements */,
 				AABBDFD33017BB5F00261213 /* DRTE_Helper */,
+				AAFA477830A8A3720018B812 /* DRTE_Widget */,
 				AA5711ED302664F8000FD611 /* Frameworks */,
 				AABBDFD23017BB5F00261213 /* Products */,
 			);
@@ -81,6 +133,7 @@
 			isa = PBXGroup;
 			children = (
 				AABBDFD13017BB5F00261213 /* DRTE_Helper.app */,
+				AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -92,12 +145,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = AABBDFDC3017BB5F00261213 /* Build configuration list for PBXNativeTarget "DRTE_Helper" */;
 			buildPhases = (
-				AAB6EEC3305DCB2A00779FBE /* Run Script-inject_Version_Info */,
+				AA571202302664F9000FD611 /* Embed Foundation Extensions */,
 				AAB6EEC2305DBCF900779FBE /* Run Script-Inject_Build_Info */,
+				AAB6EEC3305DCB2A00779FBE /* Run Script-inject_Version_Info */,
 				AABBDFCD3017BB5F00261213 /* Sources */,
 				AABBDFCE3017BB5F00261213 /* Frameworks */,
 				AABBDFCF3017BB5F00261213 /* Resources */,
-				AA571202302664F9000FD611 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
@@ -113,6 +166,30 @@
 			productReference = AABBDFD13017BB5F00261213 /* DRTE_Helper.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AAFA477330A8A3720018B812 /* DRTE_WidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAFA478530A8A3720018B812 /* Build configuration list for PBXNativeTarget "DRTE_WidgetExtension" */;
+			buildPhases = (
+				AA6B357630A9DAB8009F849D /* Run Script Inject Build Info */,
+				AA6B357730A9DABC009F849D /* Run Script Inject Version Info */,
+				AAFA477030A8A3720018B812 /* Sources */,
+				AAFA477130A8A3720018B812 /* Frameworks */,
+				AAFA477230A8A3720018B812 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				AABBDFD33017BB5F00261213 /* DRTE_Helper */,
+				AAFA477830A8A3720018B812 /* DRTE_Widget */,
+			);
+			name = DRTE_WidgetExtension;
+			packageProductDependencies = (
+				AA6B356B30A8F0FE009F849D /* SwiftOBD2 */,
+			);
+			productName = DRTE_WidgetExtension;
+			productReference = AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -120,11 +197,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					AABBDFD03017BB5F00261213 = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					AAFA477330A8A3720018B812 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -146,6 +226,7 @@
 			projectRoot = "";
 			targets = (
 				AABBDFD03017BB5F00261213 /* DRTE_Helper */,
+				AAFA477330A8A3720018B812 /* DRTE_WidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -156,9 +237,131 @@
 			files = (
 			);
 		};
+		AAFA477230A8A3720018B812 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		AA6B357630A9DAB8009F849D /* Run Script Inject Build Info */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Run Script Inject Build Info";
+			shellPath = /bin/sh;
+			shellScript = (
+				"# Type a script or drag a script file from your workspace to insert its path.",
+				"",
+			);
+		};
+		AA6B357730A9DABC009F849D /* Run Script Inject Version Info */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			name = "Run Script Inject Version Info";
+			outputPaths = (
+				"${PROJECT}/version-widget.swift",
+			);
+			shellPath = /bin/sh;
+			shellScript = (
+				"# Type a script or drag a script file from your workspace to insert its path.",
+				"#   Copyright 2015-2023 Malcolm Teas.  See https://github.com/malcolmteas/AutoVersionXcode",
+				"",
+				"#   This uses the Version (CFBundleShortVersionString), Build (CFBundleVersion), and",
+				"#   Bundle Identifier fields in your project's General tab (also found in the Info.plist ",
+				"#   file) to determine the version and build number and app id.",
+				"",
+				"#   The copyright info comes from user-defined settings in the Build Settings (these can",
+				"#   in an also be in an .xcconfig file as well). The COPYRIGHT_NAME is used for the",
+				"#   copyright owner and COPYRIGHT_YEAR is the year of copyright. If the below CopyrightUpdating variable is defined, then COPYRIGHT_YEAR is the start year of ",
+				"#   copyright and is automatically update to the current year such as 2008-2021.",
+				"",
+				"#   The version is a three digit version like 1.2.3 as in http://semver.org. You can ",
+				"#   optionally add a RELEASE_TAG user-defind build value (same as for copyright) that",
+				"#   is made to be part of the version such as \"beta 1\". This is used to avoid confusing",
+				"#   the bare version for the App store and TestFlight beta releases.",
+				"",
+				"#   All values are created in the file version-widget.swift to be used at runtime.  Some data is",
+				"#   printed in the build log for reference as well.  Do not commit version-widget.swift to your",
+				"#   git code repository as it's regenerated with each new build.",
+				"",
+				"#   Define this to enable automatic copyright year updating, comment it out to disable.",
+				"CopyrightUpdating=1",
+				"",
+				"#   Get the git commit hash short version so we can track builds in the repo",
+				"buildHash=`git rev-parse --short=5  HEAD | tr \"[:lower:]\" \"[:upper:]\"`",
+				"if ! git diff --quiet",
+				"then",
+				"    buildHash=\"${buildHash}(dirty)\"      # Has un-committed changes.",
+				"fi",
+				"",
+				"if ${Stage}",
+				"then",
+				"    Stage = \"${Stage}-${StageNumber}\"",
+				"else",
+				"    Stage = \"\"",
+				"fi",
+				"",
+				"#   Assemble version information",
+				"if [ -z \"${RELEASE_TAG}\" ]",
+				"then",
+				"    releaseTag=\"\"",
+				"else",
+				"    releaseTag=\"${RELEASE_TAG}\"",
+				"fi",
+				"buildNumber=${CURRENT_PROJECT_VERSION}",
+				"simpleVersion=\"${MARKETING_VERSION} ${releaseTag}\"",
+				"version=\"${MARKETING_VERSION} (${buildNumber}) ${releaseTag}\"",
+				"fullVersion=\"${MARKETING_VERSION} (${buildNumber}) ${releaseTag} ${buildHash}\"",
+				"",
+				"if [ ! -z $CopyrightUpdating ]",
+				"then",
+				"    year=`date \"+%Y\"`",
+				"    if [ \"${year}\" != \"${COPYRIGHT_YEAR}\" ]",
+				"    then",
+				"        COPYRIGHT_YEAR=\"${COPYRIGHT_YEAR}-${year}\"",
+				"    fi",
+				"fi",
+				"",
+				"#  Write out the version to the console",
+				"echo \"> ${PRODUCT_NAME} ${fullVersion}, Copyright by ${COPYRIGHT_NAME} ${COPYRIGHT_YEAR}\"",
+				"echo \"> Built in ${CONFIGURATION} configuration by Xcode ${XCODE_VERSION_ACTUAL} for ${SDK_NAME} and compatible with ${IPHONEOS_DEPLOYMENT_TARGET}.\"",
+				"",
+				"#  Write out the version-widget.swift file",
+				"echo \"//  Application version information automatically generated at build time.\" > ${PROJECT}/version-widget.swift",
+				"echo \"//  Do not edit this file.\" >> ${PROJECT}/version-widget.swift",
+				"echo \"//  Do not commit this file to your code repository.\" >> ${PROJECT}/version-widget.swift",
+				"echo \"//  This is generated by a script in Run Script build phase. See script for\" >> ${PROJECT}/version-widget.swift",
+				"echo \"//  details on updating version, release tag (such as beta) and copyright.\" >> ${PROJECT}/version-widget.swift",
+				"",
+				"echo >> ${PROJECT}/version-widget.swift",
+				"echo \"//  Application information\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let ApplicationName = \\\"${PRODUCT_NAME}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let Configuration = \\\"${CONFIGURATION}\\\"    // Configuration: Debug, Release, etc\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let CopyrightName = \\\"${COPYRIGHT_NAME}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let CopyrightYear = \\\"${COPYRIGHT_YEAR}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let Copyright = \\\"Copyright \\\\(CopyrightYear) by \\\\(CopyrightName). All rights reserved.\\\"\" >> ${PROJECT}/version-widget.swift",
+				"",
+				"echo >> ${PROJECT}/version-widget.swift",
+				"echo \"//  Version information\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let SimpleVersion = \\\"${simpleVersion}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let Version = \\\"${version}\\\"    // From General tab or short bundle string in plist\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let FullVersion = \\\"${fullVersion}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"",
+				"echo >> ${PROJECT}/version-widget.swift",
+				"echo \"//  Information about this build\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let BuildNumber = \\\"${buildNumber}\\\"    // Increment this by changing CFBundleVersion in app plist.\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let BuildHash = \\\"${buildHash}\\\"        // git commit hash (dirty if not checked in)\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let BuildDate = \\\"`date -u`\\\"\" >> ${PROJECT}/version-widget.swift",
+				"",
+				"echo >> ${PROJECT}/version-widget.swift",
+				"echo \"//  Environment version\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let XCODE_VERSION = \\\"${XCODE_VERSION_ACTUAL}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let SDK_NAME = \\\"${SDK_NAME}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"echo \"let DEPLOYMENT_TARGET = \\\"${IPHONEOS_DEPLOYMENT_TARGET}\\\"\" >> ${PROJECT}/version-widget.swift",
+				"",
+			);
+		};
 		AAB6EEC2305DBCF900779FBE /* Run Script-Inject_Build_Info */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -302,6 +505,11 @@
 			files = (
 			);
 		};
+		AAFA477030A8A3720018B812 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
@@ -435,10 +643,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "DRTE-Helper";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = DRTE_Helper/DRTE_Helper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 14;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -457,7 +666,9 @@
 				MARKETING_VERSION = 0.5.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.devadu.drte-helper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "MAIN_APP DEBUG";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -473,10 +684,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "DRTE-Helper";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = DRTE_Helper/DRTE_Helper.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COPYRIGHT_NAME = "Steve Richards";
 				COPYRIGHT_YEAR = 2026;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 14;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "DRTE_Helper-Info.plist";
@@ -495,9 +707,75 @@
 				MARKETING_VERSION = 0.5.4;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.devadu.drte-helper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = MAIN_APP;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AAFA478630A8A3720018B812 /* Debug configuration for PBXNativeTarget "DRTE_WidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = DRTE_WidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 14;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DRTE_Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DRTE_Widget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.5.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.devadu.drte-helper.DRTE-Widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AAFA478730A8A3720018B812 /* Release configuration for PBXNativeTarget "DRTE_WidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = DRTE_WidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 14;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DRTE_Widget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DRTE_Widget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.5.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.devadu.drte-helper.DRTE-Widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -524,6 +802,14 @@
 			);
 			defaultConfigurationName = Release;
 		};
+		AAFA478530A8A3720018B812 /* Build configuration list for PBXNativeTarget "DRTE_WidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAFA478630A8A3720018B812 /* Debug configuration for PBXNativeTarget "DRTE_WidgetExtension" */,
+				AAFA478730A8A3720018B812 /* Release configuration for PBXNativeTarget "DRTE_WidgetExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -534,6 +820,11 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		AA6B356B30A8F0FE009F849D /* SwiftOBD2 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA721065306EB5C30035213E /* XCLocalSwiftPackageReference "SwiftOBD2-main" */;
+			productName = SwiftOBD2;
+		};
 		AA721066306EB5C30035213E /* SwiftOBD2 */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SwiftOBD2;

@@ -10,38 +10,44 @@
 import SwiftUI
 import SwiftOBD2
 import Observation
+import Foundation
+import AppIntents
+
+
+
 
 @main
 struct DRTE_HelperApp: App {
-    // 1. Initialize your @Observable ViewModel as @State at the root of the app
-    @State private var viewModel = ViewModel()
     @State private var appRestartID = UUID()
-
-    // 2. Use @AppStorage directly; the default values here automatically apply on first launch
-    @AppStorage("autoResumeOBDII") private var autoResumeOBDII: Bool = false
-    @AppStorage("useAlgorithm1")   private var useAlgorithm1:   Bool = true
-    @AppStorage("fueltankSizeOEM") private var fueltankSizeOEM: Double = 24.5
-    @AppStorage("fueltankSize")    private var fueltankSize:    Double = 40.0
-    @AppStorage("pollingInterval") private var pollingInterval: Int = 1
-
-    init() {
-        // Read UserDefaults directly in init() rather than mutating @AppStorage wrappers
-        let savedAutoResume = UserDefaults.standard.bool(forKey: "autoResumeOBDII")
-        SetFromUserRestore(savedAutoResume)
-    }
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .id(appRestartID)
-                .environment(\.restartApp) {
-                    appRestartID = UUID()
+                .environment(\.restartApp, { appRestartID = UUID() })
+                .environment(ViewModel.shared)
+                .onAppear {
+                    initializeAppIfNeeded()
                 }
-                // 3. Inject @Observable classes using .environment(), NOT .environmentObject()
-                .environment(viewModel)
+        }
+    }
+
+    private func initializeAppIfNeeded() {
+        let vm = ViewModel.shared
+        let savedAutoResume = vm.autoResumeOBDII
+        SetFromUserRestore(savedAutoResume)
+
+        if !vm.firstTimeInitialized {
+            vm.fueltankSize = 40.0
+            vm.fueltankSizeOEM = 24.5
+            vm.pollingInterval = 1
+            vm.useAlgorithm1 = false
+            vm.firstTimeInitialized = true
         }
     }
 }
+
+
 
 // MARK: - Helper Functions & Environment Keys
 
@@ -52,13 +58,30 @@ public func SetFromUserRestore(_ setLocalBool: Bool) {
     obdDebug("SetFromUserRestore setting: \(setLocalBool) => \(useRestoreKey)")
 }
 
-struct RestartAppKey: EnvironmentKey {
-    static let defaultValue: () -> Void = {}
-}
+
 
 extension EnvironmentValues {
-    var restartApp: () -> Void {
-        get { self[RestartAppKey.self] }
-        set { self[RestartAppKey.self] = newValue }
-    }
+    @Entry var restartApp: () -> Void = {}
 }
+
+
+//struct MyApp: App {
+//    @State private var dataStore: DataStore
+//   
+//    init() {
+//        // Register the shared instance with AppIntents before any intent runs
+//        let store = DataStore()
+//        _dataStore = State(initialValue: store)
+//        AppDependencyManager.shared.add(dependency: store)
+//    }
+//
+//    var body: some Scene {
+//        WindowGroup {
+//            ContentView()
+//                .environment(ViewModel.shared)
+//                .environment(DataStore.shared)
+//        }
+//    }
+//}
+
+
