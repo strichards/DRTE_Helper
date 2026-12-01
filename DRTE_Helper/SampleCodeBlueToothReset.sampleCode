@@ -1,0 +1,84 @@
+//
+//  Untitled.swift
+//  DRTE_Helper
+//
+//  Created by Steve on 11/24/26.
+//
+Code for Bluetooth reset
+
+
+
+import SwiftOBD2
+
+class OBDConnectionEngine {
+    // Keep your OBD2 manager optional so it can be completely destroyed
+    var obd2Service: OBD2?
+    
+    func initializeOBD() {
+        // Pass .bluetooth connection type to the library wrapper
+        self.obd2Service = OBD2(connectionType: .bluetooth)
+    }
+
+    func forceRecoveryTeardown() {
+        print("Initiating programmatic stack recovery for Veepeak BLE...")
+        
+        // 1. Tell SwiftOBD2 to stop any ongoing queue parsing or transmission
+        obd2Service?.stop()
+        
+        // 2. Disconnect the peripheral connection inside the library wrapper
+        obd2Service?.disconnect()
+        
+        // 3. SEVER the instance completely.
+        // This deallocates SwiftOBD2's internal CBCentralManager reference
+        // and flushes its command queues.
+        self.obd2Service = nil
+        
+        // 4. Force iOS CoreBluetooth to clear its hardware layer cache
+        self.clearNativeCoreBluetoothCache()
+    }
+}
+
+
+
+
+=====≠=========/===== phase 2
+import CoreBluetooth
+
+extension OBDConnectionEngine: CBCentralManagerDelegate {
+    
+    func clearNativeCoreBluetoothCache() {
+        // Instantiate a quick, independent central manager to talk directly to the OS stack
+        let temporaryRecoveryManager = CBCentralManager(delegate: nil, queue: nil)
+        
+        // Search the system layer for peripherals already connected to the OS (e.g. Veepeak)
+        // Note: ELM327 BLE profiles usually expose standard serial or custom vendor UUIDs
+        let connectedPeripherals = temporaryRecoveryManager.retrieveConnectedPeripherals(withServices: [])
+        
+        for peripheral in connectedPeripherals {
+            if peripheral.name?.contains("VEEPEAK") == true || peripheral.name?.contains("OBD") == true {
+                print("Found hung native reference to \(peripheral.name ?? ""). Forcing system-level cancel.")
+                
+                // Clear out the delegates to avoid missing reference errors
+                peripheral.delegate = nil
+                
+                // Break the OS kernel lock
+                temporaryRecoveryManager.cancelPeripheralConnection(peripheral)
+            }
+        }
+        
+        // 5. Reinitialize fresh after giving the hardware 1.5 seconds to settle
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            print("Rebuilding clean framework state...")
+            self?.initializeOBD()
+            // Proactively invoke your UI or automatic reconnection scan here
+        }
+    }
+    
+    // Conformance method required for CBCentralManagerDelegate
+    func centralManagerDidUpdateState(_ central: CBCentralManager) {}
+}
+
+
+
+
+Thx, Steve

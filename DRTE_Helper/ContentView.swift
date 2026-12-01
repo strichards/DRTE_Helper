@@ -62,6 +62,11 @@ class ViewModel  {
      var lastTimestamp:           Date? = nil
      var napproximateMPG                = 0.11
      var napproximateMPG_SF             = 0.11
+     var approximateGPH: Double         = 0.0
+     var approximateLPH: Double         = 0.0
+     var approximateIGPH: Double        = 0.0
+     var speedInKPH:      Double        = 0.0
+     var speedInMPH:      Double        = 0.0
     
   //  private init() {}
  
@@ -70,14 +75,14 @@ class ViewModel  {
         get { getValue(\.firstTimeInitialized, key: "firstTimeInitialized", default: false) }
         set { setValue(\.firstTimeInitialized, key: "firstTimeInitialized", value: newValue) }
     }
-    var useAlgorithm1: Bool {
-        get { getValue(\.useAlgorithm1, key: "useAlgorithm1", default: false) }   // original method use if true otherwise use new
-        set { setValue(\.useAlgorithm1, key: "useAlgorithm1", value: newValue) }
-    }
-    var useMetric: Bool {
-        get { getValue(\.useMetric, key: "useMetric", default: false) }
-        set { setValue(\.useMetric, key: "useMetric", value: newValue) }
-    }
+//    var useAlgorithm1: Bool {
+//        get { getValue(\.useAlgorithm1, key: "useAlgorithm1", default: false) }   // original method use if true otherwise use new
+//        set { setValue(\.useAlgorithm1, key: "useAlgorithm1", value: newValue) }
+//    }
+//    var useMetric: Bool {
+//        get { getValue(\.useMetric, key: "useMetric", default: false) }
+//        set { setValue(\.useMetric, key: "useMetric", value: newValue) }
+//    }
     var useUserFE: Bool {
         get { getValue(\.useUserFE, key: "useUserFE", default: false) }
         set { setValue(\.useUserFE, key: "useUserFE", value: newValue) }
@@ -90,17 +95,21 @@ class ViewModel  {
         get { getValue(\.useSimpleInterface, key: "useSimpleInterface", default: false) }
         set { setValue(\.useSimpleInterface, key: "useSimpleInterface", value: newValue) }
     }
+    var displayUnits: Int {
+        get { getValue(\.displayUnits, key: "displayUnits", default: 1) }
+        set { setValue(\.displayUnits, key: "displayUnits", value: newValue) }
+    }
     var fuelEconomyCount: Int {
-            get { getValue(\.fuelEconomyCount, key: "fuelEconomyCount", default: 0) }
-            set { setValue(\.fuelEconomyCount, key: "fuelEconomyCount", value: newValue) }
+        get { getValue(\.fuelEconomyCount, key: "fuelEconomyCount", default: 0) }
+        set { setValue(\.fuelEconomyCount, key: "fuelEconomyCount", value: newValue) }
     }
     var fuelEconomyCount_SF: Int {
-            get { getValue(\.fuelEconomyCount_SF, key: "fuelEconomyCount_SF", default: 0) }
-            set { setValue(\.fuelEconomyCount_SF, key: "fuelEconomyCount_SF", value: newValue) }
+        get { getValue(\.fuelEconomyCount_SF, key: "fuelEconomyCount_SF", default: 0) }
+        set { setValue(\.fuelEconomyCount_SF, key: "fuelEconomyCount_SF", value: newValue) }
     }
     var pollingInterval: Int {
-            get { getValue(\.pollingInterval, key: "pollingInterval", default: 0) }
-            set { setValue(\.pollingInterval, key: "pollingInterval", value: newValue) }
+        get { getValue(\.pollingInterval, key: "pollingInterval", default: 0) }
+        set { setValue(\.pollingInterval, key: "pollingInterval", value: newValue) }
     }
     var totalDistanceMiles: Double {
         get { getValue(\.totalDistanceMiles, key: "totalDistanceMiles", default: 0) }
@@ -122,10 +131,10 @@ class ViewModel  {
         get { getValue(\.accumulatedFuelEconomy, key: "accumulatedFuelEconomy", default: 0) }
         set { setValue(\.accumulatedFuelEconomy, key: "accumulatedFuelEconomy", value: newValue) }
     }
-    var fuelEconomy: Double {
-        get { getValue(\.fuelEconomy, key: "fuelEconomy", default: 0) }
-        set { setValue(\.fuelEconomy, key: "fuelEconomy", value: newValue) }
-    }
+//    var fuelEconomy: Double {
+//        get { getValue(\.fuelEconomy, key: "fuelEconomy", default: 0) }
+//        set { setValue(\.fuelEconomy, key: "fuelEconomy", value: newValue) }
+//    }
     var naccumulatedFuelEconomy: Double {
         get { getValue(\.naccumulatedFuelEconomy, key: "naccumulatedFuelEconomy", default: 0) }
         set { setValue(\.naccumulatedFuelEconomy, key: "naccumulatedFuelEconomy", value: newValue) }
@@ -146,10 +155,10 @@ class ViewModel  {
         get { getValue(\.totalFuelGallons_SF, key: "totalFuelGallons_SF", default: 0) }
         set { setValue(\.totalFuelGallons_SF, key: "totalFuelGallons_SF", value: newValue) }
     }
-    var approximate_KPL_SF: Double {
-        get { getValue(\.approximate_KPL_SF, key: "approximate_KPL_SF", default: 0) }
-        set { setValue(\.approximate_KPL_SF, key: "approximate_KPL_SF", value: newValue) }
-    }
+//    var approximate_KPL_SF: Double {
+//        get { getValue(\.approximate_KPL_SF, key: "approximate_KPL_SF", default: 0) }
+//        set { setValue(\.approximate_KPL_SF, key: "approximate_KPL_SF", value: newValue) }
+//    }
     var approximate_MPG_SF: Double {
         get { getValue(\.approximate_MPG_SF, key: "approximate_MPG_SF", default: 0) }
         set { setValue(\.approximate_MPG_SF, key: "approximate_MPG_SF", value: newValue) }
@@ -166,10 +175,10 @@ class ViewModel  {
         get { getValue(\.userEnteredFE, key: "userEnteredFE", default: 0) }
         set { setValue(\.userEnteredFE, key: "userEnteredFE", value: newValue) }
     }
-    var fuelEconomy_SF: Double {
-        get { getValue(\.fuelEconomy_SF, key: "fuelEconomy_SF", default: 0) }
-        set { setValue(\.fuelEconomy_SF, key: "fuelEconomy_SF", value: newValue) }
-    }
+//    var fuelEconomy_SF: Double {
+//        get { getValue(\.fuelEconomy_SF, key: "fuelEconomy_SF", default: 0) }
+//        set { setValue(\.fuelEconomy_SF, key: "fuelEconomy_SF", value: newValue) }
+//    }
     var accumulatedFuelEconomy_SF: Double {
         get { getValue(\.accumulatedFuelEconomy_SF, key: "accumulatedFuelEconomy_SF", default: 0) }
         set { setValue(\.accumulatedFuelEconomy_SF, key: "accumulatedFuelEconomy_SF", value: newValue) }
@@ -179,8 +188,46 @@ class ViewModel  {
     var cancellables = Set<AnyCancellable>()
     var obdService: OBDService?
 
-    
-    
+
+
+    enum LocalUnits: Int, CaseIterable, Identifiable {
+        case usg = 1
+        case impg = 2
+        case ltr = 3
+        
+        var id: Self { self }
+        
+        var localizedName: LocalizedStringResource {
+            switch self {
+            case .usg:  return "US Gallons"
+            case .impg: return "Imperial Gallons"
+            case .ltr:  return "Liters"
+            }
+        }
+        // Short abbreviation property
+            var unitAbrv: String {
+                switch self {
+                case .usg:  return "USG"  // US Gallon
+                case .impg: return "IMPG" // Imperial Gallon
+                case .ltr:  return "LTR"  // Liter
+                }
+            }
+        var unitsInt: Int {
+            switch self {
+                case .usg:  return 1
+                case .impg: return 2
+                case .ltr:  return 3
+            }
+        }
+        // Static helper to safely look up the name from any Int
+        static func localizedNameLU(for rawValue: Int, default defaultUnit: LocalUnits = .usg) ->
+             LocalizedStringResource {
+            (LocalUnits(rawValue: rawValue) ?? defaultUnit).localizedName
+        }
+    }
+
+
+
     //#################################  Setup data variables outside of View
     
     //  Some conversion formulas
@@ -188,78 +235,88 @@ class ViewModel  {
     //       Find GPH: Multiply your \(\text{L/h}\) rate by \(0.264172\) to convert it to Gallons per Hour (GPH).
     //       Find MPH: Ensure your speed is converted to Miles per Hour (\(\text{km/h} \times 0.621371\)).
     // These are instantaneous measurements and must be converted by # of samples / hour
-    
+    //
+    //    • US MPG to L/100 km: Divide 235.215 by the MPG value (e.g., 30 US MPG ≈ 7.84 L/100 km).
+    //    • UK (Imperial) MPG to L/100 km: Divide 282.481 by the MPG value (e.g., 30 UK MPG ≈ 9.42 L/100 km).
+    //    • US MPG to UK MPG: Multiply US MPG by 1.201.
+    //
     
     //   approximate Miles per Hour
     
     var vehicleSpeed: Double {
-        let speed1 = (try? speedResponse.get())  // speed seems to be KPH
-        let speed = Double(speed1?.measurementResult?.value ?? 0.0)       //  vehicleSpeed =   // Adjusted minimum for Kilometers or Miles
-        let speedInKPH = Measurement(value: speed, unit: UnitSpeed.kilometersPerHour)
-        obdDebug("In vehicleSpeed:  speedkph: \(speed)  SpeedMPH: \(speedInKPH.converted(to: .milesPerHour).value) ")
-        return useMetric ?  speedInKPH.value : speedInKPH.converted(to: .milesPerHour).value
+        let speedKPH = (try? speedResponse.get())  // speed seems to be KPH
+        let speed = Double(speedKPH?.measurementResult?.value ?? 0.0)       //  vehicleSpeed =   // Adjusted minimum for Kilometers or Miles
+        let speed_KPH = Measurement(value: speed, unit: UnitSpeed.kilometersPerHour)
+        obdDebug("In vehicleSpeed:  speedkph: \(speedKPH)  SpeedMPH: \(speed_KPH.converted(to: .milesPerHour).value) ")
+  //      return useMetric ?  speedInKPH.value : speedInKPH.converted(to: .milesPerHour).value
+        speedInKPH = speed
+        speedInMPH = speed_KPH.converted(to: .milesPerHour).value
+        return  speed_KPH.converted(to: .milesPerHour).value
     }
     
+    //   approximate Gallons/Liters/Imperial Gallons per Hour (updated only when polling)
+    func getFuelRate() {
+        let fuelRate = (try? fuelRateResponse.get())
+        let fuelRate1 = Measurement(value: (fuelRate?.measurementResult?.value ?? 0.0), unit: UnitVolume.liters)
+        approximateGPH = fuelRate1.converted(to: .gallons).value        // convert liters to gallons
+        approximateLPH = fuelRate1.value
+        approximateIGPH = fuelRate1.converted(to: .imperialGallons).value        // convert liters to gallons
+        obdDebug("In getFuelRate: RateGPH: \(approximateGPH) RateIGPH: \(approximateIGPH) RateLPH: \(approximateLPH)")                                                                            // Returns 0.0 if the calculation is exactly 0, otherwise caps the minimum at 0.25
+        
+    }
     
     //TODO: fix this code    approximate Liters per Kilometer
-    var approximateLPK: Double {
-        let fuelRate = (try? fuelRateResponse.get())
-        //   let speed = (try? speedResponse.get())
-        let speed = vehicleSpeed
-        
-        return (fuelRate?.measurementResult?.value ?? 1.4) * speed
-    }
-    
-    
-    //   approximate Gallons per Hour
-    var approximateGPH: Double {
-        let fuelRate = (try? fuelRateResponse.get())
-        let calculatedGPH = (fuelRate?.measurementResult?.value ?? 0.0) * 0.264172  // convert liters to gallons
-        obdDebug("In approximateGPH:  RateGPH: \(calculatedGPH) ")                                                                            // Returns 0.0 if the calculation is exactly 0, otherwise caps the minimum at 0.25
-        return calculatedGPH == 0.0 ? 0.0 : max(0.25, calculatedGPH)
-    }
+//    var approximateLPK: Double {
+//        let fuelRate = (try? fuelRateResponse.get()) // in liters
+//        //   let speed = (try? speedResponse.get())
+//        let speed = vehicleSpeed
+//
+//        return (fuelRate?.measurementResult?.value ?? 1.4) * speed
+//    }
     
     
     
-    //   approximate Liters  per Hour
-    var approximateLPH: Double {
-        let fuelRate = (try? fuelRateResponse.get())
-        let calculatedLPH = (fuelRate?.measurementResult?.value ?? 0.0)  // liters per Hour (native value returned by ECU)
-                                                                        // Returns 0.0 if the calculation is exactly 0, otherwise caps the minimum at 0.25
-        return calculatedLPH == 0.0 ? 0.0 : max(0.25, calculatedLPH)
-    }
+//    //   approximate Liters  per Hour
+//    var approximateLPH: Double {
+//        let fuelRate = (try? fuelRateResponse.get())
+//        let calculatedLPH = (fuelRate?.measurementResult?.value ?? 0.0)  // liters per Hour (native value returned by ECU)
+//        return calculatedLPH == 0.0 ? 0.0 : max(0.25, calculatedLPH)      // Returns 0.0 if the calculation is exactly 0, otherwise caps the minimum at 0.25
+//    }
+//    
+//    //   approximate Imperial Gallons per hour  per Hour
+//    var approximateIGPH: Double {
+//        let fuelRate = (try? fuelRateResponse.get())
+//        let calculatedIGPH = (fuelRate?.measurementResult?.value ?? 0.0) * 0.264172  // convert liters to gallons
+//        return calculatedIGPH == 0.0 ? 0.0 : max(0.25, calculatedIGPH)      // Returns 0.0 if the calculation is exactly 0, otherwise caps the minimum at 0.25
+//    }
     
     
-    
-    var approximateMPG: Double {
-        //   let speed1 = (try? speedResponse.get())
-        //   let speed = Double((speed1?.measurementResult?.value ?? 1.0))
-        //   if !approximateGPH.isFinite || !speed.isFinite { return 0.0 }
-        var calcApproximateMPG: Double = 0.0
-        let gph = approximateGPH.isFinite ? approximateGPH : 0.0
-        let speed = vehicleSpeed.isFinite ? vehicleSpeed : 0.0
-        let sf = approximate_MPG_SF.isFinite ? approximate_MPG_SF : 0.0
-        
-   //     if speed == 0 && gph > 0 {
-          if speed == 0  {
-              calcApproximateMPG = 0.0 }
-        else {
-            if gph > 0 {
-                calcApproximateMPG = (speed / gph) - 1.4
-                if calcApproximateMPG < 0 { calcApproximateMPG = 0.0}
-             }
-            else {
-                calcApproximateMPG = 0.0 }
-        }
-        
-        obdDebug("In approxMPG: SF:  \(sf)  speed: \(speed)  gph: \(gph)  calc_A_MPG: \(calcApproximateMPG)")
-        //   if calcApproximateMPG.isFinite {
-        //       if calcApproximateMPG < 1 {
-        //           return sf }
-        //      }
-        //   return calcApproximateMPG.isFinite ? calcApproximateMPG : sf
-        return calcApproximateMPG.isFinite ? calcApproximateMPG : 0
-    }
+// Associated with A1 old
+//    var approximateMPG: Double {
+//        //   let speed1 = (try? speedResponse.get())
+//        //   let speed = Double((speed1?.measurementResult?.value ?? 1.0))
+//        //   if !approximateGPH.isFinite || !speed.isFinite { return 0.0 }
+//        var calcApproximateMPG: Double = 0.0
+//        let gph = approximateGPH.isFinite ? approximateGPH : 0.0
+//        let speed = vehicleSpeed.isFinite ? vehicleSpeed : 0.0
+//        let sf = approximate_MPG_SF.isFinite ? approximate_MPG_SF : 0.0
+//        
+//   //     if speed == 0 && gph > 0 {
+//          if speed == 0  {
+//              calcApproximateMPG = 0.0 }
+//        else {
+//            if gph > 0 {
+//                calcApproximateMPG = (speed / gph) - 1.4
+//                if calcApproximateMPG < 0 { calcApproximateMPG = 0.0}
+//             }
+//            else {
+//                calcApproximateMPG = 0.0 }
+//        }
+//      //  LocalUnits(rawValue: yourInt) ?? .usg.)
+//  
+//        obdDebug("In approxMPG: SF:  \(sf)  speed: \(speed)  gph: \(gph)  calc_A_MPG: \(calcApproximateMPG)")
+//        return calcApproximateMPG.isFinite ? calcApproximateMPG : 0
+//    }
   
     
     
@@ -268,18 +325,18 @@ class ViewModel  {
     
     
     //TODO: fix this code to look like MPG approximate Kilometers per Liter
-    var approximateKPL: Double {
-        var calcApproximateKPL: Double = 0.0
-        let lph = approximateLPH.isFinite ? approximateLPH : 0
-        let speed = vehicleSpeed.isFinite ? vehicleSpeed : 1
-        let sf = approximate_KPL_SF.isFinite ? approximate_KPL_SF : 0.0
-        if lph > 0 {
-            calcApproximateKPL = speed /  lph }
-        else {
-            calcApproximateKPL = 3.86 }
-        return calcApproximateKPL.isFinite ? calcApproximateKPL : sf
-        
-    }
+//    var approximateKPL: Double {
+//        var calcApproximateKPL: Double = 0.0
+//        let lph = approximateLPH.isFinite ? approximateLPH : 0
+//        let speed = vehicleSpeed.isFinite ? vehicleSpeed : 1
+//        let sf = approximate_KPL_SF.isFinite ? approximate_KPL_SF : 0.0
+//        if lph > 0 {
+//            calcApproximateKPL = speed /  lph }
+//        else {
+//            calcApproximateKPL = 3.86 }
+//        return calcApproximateKPL.isFinite ? calcApproximateKPL : sf
+//        
+//    }
     
     
     var gallonsRemaining: Double {
@@ -302,26 +359,14 @@ class ViewModel  {
         if useUserFE  {
             mpg = userEnteredFE.isFinite  ?  userEnteredFE   : 2.4 }
                 else {
-            if useAlgorithm1 {
-              if approximate_MPG_SF.isFinite {
-                  mpg = approximate_MPG_SF }
-                      else {
-                  mpg = approximateMPG.isFinite  ?  approximateMPG   : 11.4 }
-              } else {  if !useAlgorithm1 {
               if apxnfuelEconomyMPG_SF.isFinite {
                  mpg = apxnfuelEconomyMPG_SF }
                      else {
                  mpg = apxnfuelEconomyMPG.isFinite ? apxnfuelEconomyMPG : 11.3}
-                }
-              }
            }
         let gr =  gallonsRemaining.isFinite  ? gallonsRemaining  :  gallonsRemaining_SF
-        if useAlgorithm1 {
-            sf =  distanceToEmpty_SF.isFinite ? distanceToEmpty_SF : 0.0 }
-                  else {
-                      sf = apxnfuelEconomyMPG_SF.isFinite ?
+              sf = apxnfuelEconomyMPG_SF.isFinite ?
                       (apxnfuelEconomyMPG_SF * gallonsRemaining) : 0.0
-                  }
         let calcDistanceToEmpty = gr * mpg
    //     obdDebug("In DTE: SF:  \(sf)  gr: \(gr)  mpg: \(mpg)  calcDTE: \(calcDistanceToEmpty) ")
         return calcDistanceToEmpty.isFinite ? calcDistanceToEmpty : sf
@@ -337,16 +382,11 @@ class ViewModel  {
 //    }
 
     var distanceToEmptySinceReset: Double {
-        if useAlgorithm1 {
-            if !fuelEconomy.isFinite  { return gallonsRemaining * 10.0 }
-            return gallonsRemaining *  fuelEconomy }
-        else {
             if apxnfuelEconomyMPG == 0 && totalDistanceMiles > 0 && totalFuelGallons > 0 {
                 let calc_apxnfuelEconomyMPG = totalDistanceMiles / totalFuelGallons
                 return gallonsRemaining *  calc_apxnfuelEconomyMPG
             } else {
                 return gallonsRemaining *  apxnfuelEconomyMPG }
-         }
       }
           
         
@@ -378,22 +418,12 @@ class ViewModel  {
         }
     }
   
-//    var napproximateMPG: Double {
-//        var calcApproximateMPG = 0.0
-//        calcApproximateMPG = new_ApproximateMPG.isFinite ? new_ApproximateMPG : 0.11
-//        obdDebug("In new_approxMPG: new_calc_A_MPG: \(calcApproximateMPG)  ")
-//        return calcApproximateMPG.isFinite ? calcApproximateMPG : 0.2
-//    }
    
-  
-    
     
     func new_ApproximateMPG () {
                     
             var currentSpeed:         Double     = 0.0
             var currentFuelRate:      Double     = 0.0
-     //       var napproximateMPG:      Double     = 0.11
-     //       var napproximateMPG_SF:   Double     = 0.11
             
             if connectionState == .connectedToVehicle {} else {
                 obdDebug("new_ApproximateMPG not connected > returning /(latestConnectionState) ")
@@ -427,7 +457,8 @@ class ViewModel  {
             let speedMeasurement = Measurement(value: currentSpeed, unit: UnitSpeed.kilometersPerHour)
             let speedInMPH = speedMeasurement.converted(to: .milesPerHour).value
        
-            let speed    = useMetric ?  currentSpeed : speedInMPH
+       //     let speed    = useMetric ?  currentSpeed : speedInMPH
+            let speed    =  speedInMPH
             let fuelRate = currentFuelRate
             let payload  = LiveOBD2Payload(
                     timestamp: Date(), // Initialized the EXACT millisecond the cycle completes
@@ -447,16 +478,44 @@ class ViewModel  {
     
     var currentTripMPG: Double {
             guard totalFuelGallons > 0 else { return 0.0 }
-            return totalDistanceMiles / totalFuelGallons
+        
+            let currentUnit = ViewModel.LocalUnits(rawValue: displayUnits) ?? .usg
+            let (tripMPG) =
+            switch currentUnit {
+                case .usg:
+                    (totalDistanceMiles / totalFuelGallons)
+                case .impg:
+                    (totalDistanceMiles / (totalFuelGallons * 0.8326741846))
+                case .ltr:
+                    (totalDistanceMiles / totalFuelGallons) // Liter convers handled in view
+              }
+                  
+            return tripMPG
+        
+          //  return totalDistanceMiles / totalFuelGallons
         }
     
     var currentTripMPG_SF: Double {
             guard totalFuelGallons_SF > 0 else { return 0.0 }
-            return totalDistanceMiles_SF / totalFuelGallons_SF
+        
+        let currentUnit = ViewModel.LocalUnits(rawValue: displayUnits) ?? .usg
+        let (tripMPG) =
+        switch currentUnit {
+            case .usg:
+                (totalDistanceMiles_SF / totalFuelGallons_SF)
+            case .impg:
+                (totalDistanceMiles_SF / (totalFuelGallons_SF * 0.8326741846))
+            case .ltr:
+                (totalDistanceMiles_SF / totalFuelGallons_SF) // Liter convers handled in view
+          }
+              
+        return tripMPG
+        
+         //   return totalDistanceMiles_SF / totalFuelGallons_SF
         }
     
     // A clean payload representing one cohesive moment in time
-  struct LiveOBD2Payload {
+    struct LiveOBD2Payload {
         let timestamp: Date
         let speedMPH: Double
         let fuelRateLitersPerHour: Double
@@ -498,8 +557,11 @@ class ViewModel  {
                 totalDistanceMiles_SF += payload.speedMPH * timeIntervalHours
         
                 let litersBurned     = payload.fuelRateLitersPerHour * timeIntervalHours
-                totalFuelGallons    += (litersBurned / 3.78541)
-                totalFuelGallons_SF += (litersBurned / 3.78541)
+           
+            
+            
+                totalFuelGallons    += (litersBurned / 3.785411784)
+                totalFuelGallons_SF += (litersBurned / 3.785411784)
             
                obdDebug("In NAMPGprocessPayLoad: LitersBurned: \(litersBurned) Accumulated_GallonsBurned: \(totalFuelGallons) TotalDistance: \(totalDistanceMiles)  ")
         
@@ -623,6 +685,10 @@ class ViewModel  {
     
     func getStatus() async {
         obdDebug(" === Trace === In ViewModel func  getStatus")
+        
+        obdDebug("displayUnits: \(displayUnits) localname: \(String(localized: LocalUnits.localizedNameLU(for: displayUnits, default: .ltr))) ")
+        obdDebug("displayUnits: \(displayUnits) shortname: \(LocalUnits(rawValue: displayUnits)?.unitAbrv ?? "USG") ")
+        
         let status = try? await obdService?.getStatus()
         if let status = status {
             switch status {
@@ -777,16 +843,18 @@ class ViewModel  {
  
     
     func ClearSinceFillAccumulator() {
+        ViewModel.shared.disconnectOBDII()
         accumulatedFuelEconomy_SF = 0.0
         fuelEconomyCount_SF       = 0
-        fuelEconomy_SF            = 0.0
+     //   fuelEconomy_SF            = 0.0
         gallonsRemaining_SF       = 0.0
         distanceToEmpty_SF        = 0.0
         approximate_MPG_SF        = 0.0
-        approximate_KPL_SF        = 0.0
+     //   approximate_KPL_SF        = 0.0
         totalDistanceMiles_SF     = 0.0 //new algorithm
         totalFuelGallons_SF       = 0.0
         apxnfuelEconomyMPG_SF     = 0.0
+        ViewModel.shared.connectOBDII()
     }
     
 }
@@ -1017,9 +1085,9 @@ struct ContentView: View {
                             NavigationLink(destination: SettingsView() ) {
                                 Label("Settings", systemImage: "gearshape")
                             }
-//                            NavigationLink(destination: MB_meSetup() ) {
-//                                Label("MB.me_setup", systemImage: "suv.side")
-//                            }
+                            NavigationLink(destination: LocalizationSetup() ) {
+                                Label("Localization Setup", systemImage: "globe")
+                            }
                             NavigationLink(destination: InfoView() ) {
                                 Label("Info", systemImage: "info.circle")
                             }
@@ -1048,7 +1116,8 @@ struct ContentView: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
         
-            }
+            }  // end of Simple Interface IF statement
+            
             else { // non-simple interface display follows
                 Form {
                     
@@ -1070,7 +1139,7 @@ struct ContentView: View {
                         }
                         Spacer()
                             .onChange(of: latestConnectionState) {
-                                    ViewModel.shared.connStateChgd = true  } 
+                                    ViewModel.shared.connStateChgd = true  }
                         
                        // update widget first time
                         if viewModel.connectionState != .connectedToVehicle {
@@ -1080,44 +1149,60 @@ struct ContentView: View {
                         
                         
                         
-                        //     let fuelUsage = (try?  viewModel.fuelRateResponse.get())
-                        // Engine Fuel Rate Section
-                        //   if (fuelUsage?.measurementResult?.value ?? 0.0 ) > 0 {
                         if viewModel.connectionState == .connectedToVehicle {
-                         //   let widget = (try? distanceToEmptyToWidget.updateWidgetDTE( to: viewModel.distanceToEmpty_SF ))
-                            let fuelRate = (try?  viewModel.fuelRateResponse.get()  )
-                            Text("Fuel Rate Usage LPH: \(fuelRate?.measurementResult?.value ?? 0.0, format: .number.precision(.fractionLength(2))) GPH: \(viewModel.approximateGPH,  format: .number.precision(.fractionLength(2))) ")
-                            //   Text("            Engine Fuel Rate: \(viewModel.fuelRateResponse ?? 0.0,  format: .number.precision(.fractionLength(2)))  L/H ")
-                            //   Text("            Engine Fuel Rate: (missing)  L/H ")
+                            Text("     Fuel Rate Usage: ")
+                                .onAppear {viewModel.getFuelRate()}
+                            Text("""
+                                 LPH: \(viewModel.approximateLPH, format: .number.precision(.fractionLength(2)))  \
+                                 GPH: \(viewModel.approximateGPH,  format: .number.precision(.fractionLength(2)))  \
+                                 IGPH: \(viewModel.approximateIGPH,  format: .number.precision(.fractionLength(2)))
+                                """)
+                            .font(.footnote)
+                            .bold()
                         } else {
-                            Text("Engine Fuel Rate:  N/A  ")
+                            Text("     Fuel Rate Usage:  N/A  ")
                         }
                         
-                        
-                        
-                        
-                        
-                        // Fuel Tank Level Section
+                        // Fuel Tank Level Section in Percent %
                         if viewModel.connectionState == .connectedToVehicle {
-                            //   if (fuelUsage?.measurementResult?.value ?? 0.0 ) > 0 {
-                            // Example assuming you can extract a Double from the success case
                             let fuelLevel = (try? viewModel.fuelLevelResponse.get())
                             Text("Fuel Tank Level: \(fuelLevel?.measurementResult?.value ?? 0.0, format: .number.precision(.fractionLength(2))) %")
-                            //  Text("            Fuel Tank Level: \(viewModel.fuelLevelResponse,  format: .number.precision(.fractionLength(2))) % ")
                         } else {
                             Text("Fuel Tank Level:  N/A  ")
                         }
                         
                         
+                    // Default to .usg if rawValue is invalid (matches your original ?? "USG" fallback)
+                    let currentUnit = ViewModel.LocalUnits(rawValue: viewModel.displayUnits) ?? .usg
+
+                    let (displaySpeed, displayUnit, displayEconomy, displayLevel, displayRemain,
+                         displayRangeSF, displayTotDist, displayECSF, displayECRST, displayRemainRST) =
                         
+                         switch currentUnit {
+                                 
+                         case .usg:
+                            (viewModel.speedInMPH, "MPH", "MPG", "Gallons", viewModel.gallonsRemaining,
+                             viewModel.distanceToEmpty, viewModel.totalDistanceMiles, viewModel.apxnfuelEconomyMPG_SF,
+                             viewModel.apxnfuelEconomyMPG, viewModel.distanceToEmptySinceReset )
+                         case .impg:
+                           // (viewModel.speedInMPH, "MPH", "iMPG", "Imperial Gallons", (viewModel.gallonsRemaining  * 0.8326741846),
+                            (viewModel.speedInMPH, "MPH", "iMPG", "Imperial Gallons", (viewModel.gallonsRemaining  * 1),
+                             (viewModel.distanceToEmpty ), viewModel.totalDistanceMiles, viewModel.apxnfuelEconomyMPG_SF,
+                             viewModel.apxnfuelEconomyMPG, viewModel.distanceToEmptySinceReset)
+                         case .ltr:
+                            (viewModel.speedInKPH, "KPH", "L/100 km", "Liters",  (viewModel.gallonsRemaining  * 3.785411784),
+                             (viewModel.distanceToEmpty * 1.609344), (viewModel.totalDistanceMiles * 1.609344),
+                             (235.215 / viewModel.apxnfuelEconomyMPG_SF ), (235.215 / viewModel.apxnfuelEconomyMPG ),
+                             (viewModel.distanceToEmptySinceReset * 1.609344) )
+                         default:
+                            (viewModel.vehicleSpeed, "MPH?", "MPG", "Gallons", viewModel.gallonsRemaining,
+                             viewModel.distanceToEmpty, viewModel.totalDistanceMiles, viewModel.apxnfuelEconomyMPG_SF,
+                             viewModel.apxnfuelEconomyMPG, viewModel.distanceToEmptySinceReset   ) // Or whichever speed applies to Imperial Gallons
+                        }
                         
                         // Vehicle Speed Section
                         if viewModel.connectionState == .connectedToVehicle {
-                            if viewModel.useMetric {
-                                Text("Vehicle Speed KPH: \(viewModel.vehicleSpeed, format: .number.precision(.fractionLength(2))) ")
-                            } else {
-                                Text("Vehicle Speed MPH: \(viewModel.vehicleSpeed, format: .number.precision(.fractionLength(2))) ")
-                            }
+                                Text("Vehicle Speed \(displayUnit): \(displaySpeed, format: .number.precision(.fractionLength(2))) ")
                         } else {
                             Text("Vehicle Speed: N/A  ")
                         }
@@ -1125,15 +1210,15 @@ struct ContentView: View {
                         
                         // Extracted computed math results displayed safely
                         HStack {
-                            Text("Gallons Remaining:  ")
+                            Text("\(displayLevel) Remaining:  ")
                  //   if viewModel.connectionState == .connectedToVehicle {
-                            Text("\((viewModel.gallonsRemaining), format: .number.precision(.fractionLength(2))) ")  // FTS: \(fueltankSize, format: .number.precision(.fractionLength(2)))")
+                            Text("\((displayRemain), format: .number.precision(.fractionLength(2))) ")  // FTS: \(fueltankSize, format: .number.precision(.fractionLength(2)))")
                                 .onChange(of: viewModel.gallonsRemaining) { _, newValue in
                                     if newValue  > 0 {
                                         viewModel.gallonsRemaining_SF = viewModel.gallonsRemaining }    }
-                                .onChange(of: viewModel.fuelEconomy_SF ) { _, newValue in
-                                      if newValue  > 0 {
-                                          viewModel.approximate_MPG_SF = viewModel.fuelEconomy_SF }    }
+//                                .onChange(of: viewModel.fuelEconomy_SF ) { _, newValue in
+//                                      if newValue  > 0 {
+//                                          viewModel.approximate_MPG_SF = viewModel.fuelEconomy_SF }    }
                                 .onChange(of: viewModel.distanceToEmpty) { _, newValue in
                                     if newValue  > 0 {
                                         viewModel.distanceToEmpty_SF = viewModel.distanceToEmpty  } }
@@ -1147,56 +1232,36 @@ struct ContentView: View {
                         .onAppear {obdDebug("ContentView Instance address:, \(ObjectIdentifier(ContentView.self))")
                                    obdDebug("ContentView viewModel Instance address:, \(ObjectIdentifier(viewModel))")
                                     }
-                              }
+                              } // end of HStack
                         
-                //   if viewModel.connectionState == .connectedToVehicle {
-                        Text("Distance to Empty Since Fill: \(viewModel.distanceToEmpty,  format: .number.precision(.fractionLength(2)))  ")
+                        
+                       // Text("Distance to Empty Since Fill Base: \(viewModel.distanceToEmpty,  format: .number.precision(.fractionLength(2)))  ")
+                        Text("Distance to Empty Since Fill: \(displayRangeSF,  format: .number.precision(.fractionLength(2)))  ")
                             .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
                         
-//                        if viewModel.useAlgorithm1 {
-//                            Text("Distance to Empty Since Fill: \(viewModel.distanceToEmpty,  format: .number.precision(.fractionLength(2)))  ")
-//                                .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
-//                        }
-//                        
-//                        if !viewModel.useAlgorithm1 {
-//                            Text("Distance to Empty Since Fill: \((viewModel.apxnfuelEconomyMPG_SF * viewModel.gallonsRemaining),  format: .number.precision(.fractionLength(2)))  ")
-//                                .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
-//                        }
                         
                         if viewModel.useUserFE {
-                            Text("Miles per Gallon From Settings:  \(viewModel.userEnteredFE,   format: .number.precision(.fractionLength(2)))  ")
+                            Text("Fuel Economy From Settings:  \(viewModel.userEnteredFE,   format: .number.precision(.fractionLength(2)))  ")
                                 .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
                           }
                      
-                        if viewModel.useAlgorithm1 {
-                            if !viewModel.useUserFE {
-                                
-                                Text("Miles per Gallon Since Fill:  \(viewModel.fuelEconomy_SF,   format: .number.precision(.fractionLength(2)))  ")
-                            }
-                        }
                         
-                        if !viewModel.useAlgorithm1 {
-                            if viewModel.apxnfuelEconomyMPG_SF == 0 && viewModel.totalDistanceMiles_SF > 0 && viewModel.totalFuelGallons_SF > 0 {
-                                let calc_apxnfuelEconomyMPG_SF = viewModel.totalDistanceMiles_SF / viewModel.totalFuelGallons_SF
-                                Text("Miles per Gallon Since Fill: \((calc_apxnfuelEconomyMPG_SF),     format: .number.precision(.fractionLength(2)))  ")
-                            } else {
-                                Text("Miles per Gallon Since Fill: \((viewModel.apxnfuelEconomyMPG_SF),     format: .number.precision(.fractionLength(2)))  ")
-                            }
-                        }
+//            if viewModel.apxnfuelEconomyMPG_SF == 0 && viewModel.totalDistanceMiles_SF > 0 && viewModel.totalFuelGallons_SF > 0 {
+//                let calc_apxnfuelEconomyMPG_SF = viewModel.totalDistanceMiles_SF / viewModel.totalFuelGallons_SF
+//                Text("\(displayEconomy) Since Fill: \((calc_apxnfuelEconomyMPG_SF),     format: .number.precision(.fractionLength(2)))  ")
+//            } else {
+                        Text("\(displayEconomy) Since Fill: \((displayECSF),     format: .number.precision(.fractionLength(2)))  ")
+//                  }
+                 
                         
-                        
-                        if viewModel.useAlgorithm1 {
-                            Text("MPG Since Reset: \((viewModel.fuelEconomy),   format: .number.precision(.fractionLength(2)))  ")
-                        } else {
-                            if viewModel.apxnfuelEconomyMPG == 0 && viewModel.totalDistanceMiles > 0 && viewModel.totalFuelGallons > 0 {
-                                let calc_apxnfuelEconomyMPG = viewModel.totalDistanceMiles / viewModel.totalFuelGallons
-                                Text("Miles per Gallon Since Reset: \((calc_apxnfuelEconomyMPG),     format: .number.precision(.fractionLength(2)))  ")
-                            } else {
-                                Text("Miles per Gallon Since Reset: \((viewModel.apxnfuelEconomyMPG),   format: .number.precision(.fractionLength(2)))  ")
-                                   }
-                          }
+//            if viewModel.apxnfuelEconomyMPG == 0 && viewModel.totalDistanceMiles > 0 && viewModel.totalFuelGallons > 0 {
+//                let calc_apxnfuelEconomyMPG = viewModel.totalDistanceMiles / viewModel.totalFuelGallons
+//                Text("\(displayEconomy) Since Reset: \((calc_apxnfuelEconomyMPG),     format: .number.precision(.fractionLength(2)))  ")
+//            } else {
+                        Text("\(displayEconomy) Since Reset: \((displayECRST),   format: .number.precision(.fractionLength(2)))  ")
+              // }
                             
-                        Text("Traveled Dist Since Reset: \((viewModel.totalDistanceMiles),   format: .number.precision(.fractionLength(2)))  ")
+                        Text("Traveled Dist Since Reset: \((displayTotDist),   format: .number.precision(.fractionLength(2)))  ")
 
                         
                         
@@ -1213,18 +1278,18 @@ struct ContentView: View {
                                     .foregroundStyle(.black)
                                     .font(.largeTitle)
                             }
-                            VStack(spacing: 5) {
-                                if !viewModel.useAlgorithm1 {
-                                    Text("(New (2))")
-                                        .font(.caption)
-                                    .foregroundStyle(.secondary)}
-                                if viewModel.useAlgorithm1 {
-                                    Text("(1)")
-                                        .font(.caption)
-                                    .foregroundStyle(.secondary)}
-                            }
+//                            VStack(spacing: 5) {
+//                                if !viewModel.useAlgorithm1 {
+//                                    Text("(New (2))")
+//                                        .font(.caption)
+//                                    .foregroundStyle(.secondary)}
+//                                if viewModel.useAlgorithm1 {
+//                                    Text("(1)")
+//                                        .font(.caption)
+//                                    .foregroundStyle(.secondary)}
+//                            }
                             VStack(spacing: 20) {
-                                Text("\(viewModel.distanceToEmptySinceReset,  format: .number.precision(.fractionLength(2)))  ")
+                                Text("\((displayRemainRST),  format: .number.precision(.fractionLength(2)))  ")
                                     .multilineTextAlignment(.trailing)
                                     .textFieldStyle(.roundedBorder)
                                     .bold()
@@ -1320,9 +1385,9 @@ struct ContentView: View {
                             NavigationLink(destination: SettingsView() ) {
                                 Label("Settings", systemImage: "gearshape")
                             }
-//                            NavigationLink(destination: MB_meSetup() ) {
-//                                Label("MB.me_setup", systemImage: "suv.side")
-//                            }
+                            NavigationLink(destination: LocalizationSetup() ) {
+                                Label("Localization Setup", systemImage: "globe")
+                            }
                             NavigationLink(destination: InfoView() ) {
                                 Label("Info", systemImage: "info.circle")
                             }
@@ -1451,7 +1516,7 @@ actor DataPoller {
                 case .success(let fuelRate):
                     obdDebug("In polling fuelRate:  \(fuelRate)")
                     obdDebug("In polling fuelRate:  \(fuelRate1)")
-                    
+                    await ViewModel.shared.getFuelRate()
                 case .failure(let error):
               //      let fuelRate = 0.0
                     obdDebug("Error decoding OBD data fuelRate: \(error)")
@@ -1474,39 +1539,29 @@ actor DataPoller {
             
                 //   Normalized fuelEconomy in MPG (later convert to LitersPerKilometer by dividing the fuel economy value by 2.352)
                 // skip excessive MPG as they seem to excessively skew results
-            var normalizedFuelEconomy: Double {
-                if ViewModel.shared.approximateMPG.isFinite && ViewModel.shared.approximateMPG > 0 && ViewModel.shared.approximateMPG < 55 {
-                    ViewModel.shared.fuelEconomyCount += 1
-                    ViewModel.shared.accumulatedFuelEconomy += ViewModel.shared.approximateMPG}
-                obdDebug("Normalizing Fuel Economy: \(ViewModel.shared.approximateMPG) -  count: \(ViewModel.shared.fuelEconomyCount)  Accum: \(ViewModel.shared.accumulatedFuelEconomy)")
-                guard ViewModel.shared.fuelEconomyCount > 0 else {
-                    return 0.0
-                }
-                return Double (ViewModel.shared.accumulatedFuelEconomy / Double (ViewModel.shared.fuelEconomyCount))
-            }
-            
-//            var new_normalizedFuelEconomy: Double {
-//                if viewModel.napproximateMPG.isFinite && viewModel.napproximateMPG > 0  {
-//                    viewModel.nfuelEconomyCount += 1
-//                    viewModel.naccumulatedFuelEconomy += viewModel.napproximateMPG }
-//               obdDebug("NewNormalizing Fuel Economy: \(viewModel.napproximateMPG) -  count: \(viewModel.nfuelEconomyCount)  Accum: \(viewModel.naccumulatedFuelEconomy)")
-//                guard viewModel.nfuelEconomyCount > 0 else {
+//            var normalizedFuelEconomy: Double {
+//                if ViewModel.shared.approximateMPG.isFinite && ViewModel.shared.approximateMPG > 0 && ViewModel.shared.approximateMPG < 55 {
+//                    ViewModel.shared.fuelEconomyCount += 1
+//                    ViewModel.shared.accumulatedFuelEconomy += ViewModel.shared.approximateMPG}
+//                obdDebug("Normalizing Fuel Economy: \(ViewModel.shared.approximateMPG) -  count: \(ViewModel.shared.fuelEconomyCount)  Accum: \(ViewModel.shared.accumulatedFuelEconomy)")
+//                guard ViewModel.shared.fuelEconomyCount > 0 else {
 //                    return 0.0
 //                }
-//               return Double (viewModel.naccumulatedFuelEconomy / Double (viewModel.nfuelEconomyCount))
+//                return Double (ViewModel.shared.accumulatedFuelEconomy / Double (ViewModel.shared.fuelEconomyCount))
 //            }
             
+            
             // skip excessive MPG as they seem to excessively skew results
-            var normalizedFuelEconomy_SF: Double {
-                if ViewModel.shared.approximateMPG.isFinite && ViewModel.shared.approximateMPG > 0 && ViewModel.shared.approximateMPG < 55 {
-                      ViewModel.shared.fuelEconomyCount_SF += 1
-                      ViewModel.shared.accumulatedFuelEconomy_SF += ViewModel.shared.approximateMPG}
-                obdDebug("Normalizing Fuel Economy SF: aMPG: \(ViewModel.shared.approximateMPG) -  count: \(ViewModel.shared.fuelEconomyCount_SF)  Accum: \(ViewModel.shared.accumulatedFuelEconomy_SF)")
-                guard ViewModel.shared.fuelEconomyCount_SF > 0 else {
-                    return 0.0
-                }
-                return Double (ViewModel.shared.accumulatedFuelEconomy_SF / Double (ViewModel.shared.fuelEconomyCount_SF))
-            }
+//            var normalizedFuelEconomy_SF: Double {
+//                if ViewModel.shared.approximateMPG.isFinite && ViewModel.shared.approximateMPG > 0 && ViewModel.shared.approximateMPG < 55 {
+//                      ViewModel.shared.fuelEconomyCount_SF += 1
+//                      ViewModel.shared.accumulatedFuelEconomy_SF += ViewModel.shared.approximateMPG}
+//                obdDebug("Normalizing Fuel Economy SF: aMPG: \(ViewModel.shared.approximateMPG) -  count: \(ViewModel.shared.fuelEconomyCount_SF)  Accum: \(ViewModel.shared.accumulatedFuelEconomy_SF)")
+//                guard ViewModel.shared.fuelEconomyCount_SF > 0 else {
+//                    return 0.0
+//                }
+//                return Double (ViewModel.shared.accumulatedFuelEconomy_SF / Double (ViewModel.shared.fuelEconomyCount_SF))
+//            }
             
             
             
@@ -1516,9 +1571,9 @@ actor DataPoller {
         // Thread-safe update back to Main actor view model
     //TODO: fix when not real fuel level returned it clears counters (this appears to be fixed needs more testing)
             await MainActor.run {
-                ViewModel.shared.fuelEconomy           = normalizedFuelEconomy
+             //   ViewModel.shared.fuelEconomy           = normalizedFuelEconomy
             //    ViewModel.shared.nfuelEconomy          = new_normalizedFuelEconomy
-                ViewModel.shared.fuelEconomy_SF        = normalizedFuelEconomy_SF
+            //    ViewModel.shared.fuelEconomy_SF        = normalizedFuelEconomy_SF
                 ViewModel.shared.fuelRateResponse      = fuelRate1
                 ViewModel.shared.speedResponse         = speed1
                 ViewModel.shared.fuelLevelResponse     = fuelLevel1
@@ -1654,7 +1709,7 @@ extension View {
 //
  struct SettingsView: View {
         @Environment(\.dismiss)                 private var dismiss
-  //      @EnvironmentObject                              var viewModel:  ViewModel
+        @Environment(\.locale)                  private var currentLocale
         @Environment(ViewModel.self)                    var viewModel
 
         
@@ -1696,73 +1751,165 @@ extension View {
         
             // Clamping Boundaries
         private var fuelminLevel: Double {
-            viewModel.useMetric ? 37.85 : 10.0 // Adjusted minimum for Liters vs Gallons
+//            viewModel.useMetric ? 37.85 : 10.0 // Adjusted minimum for Liters vs Gallons
+            if viewModel.displayUnits == ViewModel.LocalUnits.ltr.rawValue {
+                return   37.85 } //if liters
+            return 10            // Gallons
         }
         
         private var fuelmaxLevel: Double {
-            viewModel.useMetric ? 189.27 : 50.0
+  //         viewModel.useMetric ? 189.27 : 50.0
+            if viewModel.displayUnits == ViewModel.LocalUnits.ltr.rawValue {
+                return   189.27 } //Liters
+            return 50             //Gallons
         }
-        
-         let helpSimpleInterface = """
+
+     var helpSimpleInterface: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpSimpleInterface",
+             defaultValue: """
              Don't use OBD2 to calculate distance remaining, use simple math  \
              to generate based on new tank size. 
-             """
-         let helpAlgorithm = """
-             Algorithm1 uses accumulation over time of speed divided by usage\n
-             Algorithm2 uses distance divided by fuel use. Algorithm2 is \
-             likely more accurate when app is not always connected.
-             """
-         let helpUnits = """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+     
+//         let helpAlgorithm = """
+//             Algorithm1 uses accumulation over time of speed divided by usage\n
+//             Algorithm2 uses distance divided by fuel use. Algorithm2 is \
+//             likely more accurate when app is not always connected.
+//             """
+     var helpUnits: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpUnits",
+            defaultValue: """
             Units type selection for display or calculation: (off) for "US MPG" \
             (on) for "L/110K" or "Imperial MPG" for British. 
-            """
-         let helpPoll = """
+            """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+     
+     var helpPoll: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpPoll",
+            defaultValue: """
              Polling interval betwen requests to OBDII adapter, in  \
              general 1 second is good.  
-             """
-         let helpOEMTank = """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+     
+
+     
+     var helpOEMTank: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpOEMTank",
+            defaultValue: """
              OEM Fuel Tank size in gallons or liters depending on \
-             metric units switch. You can lookup size using a VIN decoder \
+             units switch in Localization Setup. You can lookup size using a VIN decoder \
              like this one\n\nwww.edmunds.com/how-to/how-to-quickly-decode-your-vin.html\n\n\
-             though this is not an endorsement of this service.
-             """
-         let helpTank = """
+             This is not an endorsement of this service.
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpTank: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpTank",
+            defaultValue: """
              New Fuel Tank size in gallons or liters depending on \
-             metric units switch.  
-             """
-         let helpClearEconomy = """
+             units switch in Localization Setup.  
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpClearEconomy: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpClearEconomy",
+            defaultValue: """
              Clear long term fuel economy counters. This clears the \
              counters used to calculate Large DTE display.  
-             You must STOP polling (Stop Continuous Update) from main screen before clearing
-             """
-         let helpShowEconomy = """
+             You must STOP Polling from main screen before clearing
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpShowEconomy: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpShowEconomy",
+            defaultValue: """
              AFE = Accumulated Fuel Economy   Count is number of times \
              sample taken. AFE \u{00F7} count to get avg. fuel economy.  
-             """
-         let helpClearRefill = """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpClearRefill: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpClearRefill",
+            defaultValue: """
              Clear accumulaters since last tank refill. These clear \
              automatically if tank fuel fill percentage increases.
-             You must STOP polling (Stop Continuous Update) from main screen before clearing
-             """
-         let helpShowRefill = """
+             You must STOP Polling from main screen before clearing
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpShowRefill: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpShowRefill",
+            defaultValue: """
              AFE: Accumulated Fuel Economy   Count: Number of times \
              sample taken. FE: Fuel Economy Remain: Fuel remaining \
              DTE: Distance to empty MPG: Miles per gallon  LPK: Liters \
              per 100 kilometers
-             """
-         let helpResume = """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpResume: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpResume",
+            defaultValue: """
              Autoresume session should automatically reconnect OBDII \
              adapter. It is not currently working and may be implemented \
              in a future release. 
-             """
-         let helpOverrideFE = """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpOverrideFE: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpOverrideFE",
+            defaultValue: """
              Use entered average fuel economy to calculate \
              DTE. When enable fields using this will be hilighted in blue.
-             """
-         let helpOverrideValue = """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
+     var helpOverrideValue: LocalizedStringResource {
+         var resource = LocalizedStringResource(
+             "helpOverrideValue",
+            defaultValue: """
              Enter average fuel economy value from your trip odometer \
              used to manually calculate DTE rather than using OBDII counters.
-             """
+             """ )
+                 resource.locale = currentLocale
+                 return resource
+         }
+
     
         
         var body: some View {
@@ -1776,10 +1923,10 @@ extension View {
                     
                     Section(header: Text("Units & Performance")) {
                         VStack(alignment: .leading, spacing: 8 ){
-                            Toggle("Use Metric Units (Liters)", isOn: $viewModel.useMetric)
-                                .toggleStyle(.switch)
-                                .touchHelp("\(helpUnits)")
-                            
+//                            Toggle("Use Metric Units (Liters)", isOn: $viewModel.useMetric)
+//                                .toggleStyle(.switch)
+//                                .touchHelp("\(helpUnits)")
+//                            
                             
                             Picker("Polling Interval", selection: $viewModel.pollingInterval) {
                                 ForEach([1, 5, 7, 11, 15, 25, 60], id: \.self) { number in
@@ -1787,21 +1934,21 @@ extension View {
                                 }
                             }
                             .pickerStyle(.menu)
-                            .touchHelp("\(helpPoll)")
+                            .touchHelp(String(localized:helpPoll))
                             
                             Toggle("Simple Interface (No OBDII)", isOn: $viewModel.useSimpleInterface)
                                 .toggleStyle(.switch)
-                                .touchHelp("\(helpSimpleInterface)")
+                                .touchHelp(String(localized:helpSimpleInterface))
                             
-                            Toggle("Use Algorithm 1 ", isOn: $viewModel.useAlgorithm1)
-                                .toggleStyle(.switch)
-                                .touchHelp("\(helpAlgorithm)")
-                            
+//                            Toggle("Use Algorithm 1 ", isOn: $viewModel.useAlgorithm1)
+//                                .toggleStyle(.switch)
+//                                .touchHelp("\(helpAlgorithm)")
+//                            
                             
                             //    Toggle("Try to automatically resume OBDII session", isOn: $autoResumeOBDII)
                             Toggle("Try to automatically resume OBDII session", isOn:  $dummy )
                                 .tint(viewModel.autoResumeOBDII  ? .green : .gray)
-                                .touchHelp("\(helpResume)")
+                                .touchHelp(String(localized:helpResume))
                             
                             Text("Experimental - unimplemented - results unpredictable")
                                 .font(.caption)
@@ -1824,7 +1971,7 @@ extension View {
                                     .multilineTextAlignment(.trailing)
                                     .textFieldStyle(.roundedBorder)
                                     .keyboardType(.decimalPad)
-                                    .touchHelp("\(helpOEMTank)")
+                                    .touchHelp(String(localized:helpOEMTank))
                                     .onChange(of: isFieldFocusedOEM) { _, isFocusedOEM in
                                         if !isFocusedOEM {
                                             commitAndClampValueOEM()
@@ -1843,7 +1990,7 @@ extension View {
                                     .multilineTextAlignment(.trailing)
                                     .textFieldStyle(.roundedBorder)
                                     .keyboardType(.decimalPad)
-                                    .touchHelp("\(helpTank)")
+                                    .touchHelp(String(localized:helpTank))
                                     .onChange(of: isFieldFocused) { _, isFocused in
                                         if !isFocused {
                                             commitAndClampValue()
@@ -1855,7 +2002,7 @@ extension View {
                                 Toggle("Override calculated Fuel Economy", isOn: $viewModel.useUserFE)
                                     .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
                                     .tint(viewModel.useUserFE  ? .green : .gray)
-                                    .touchHelp("\(helpOverrideFE)")
+                                    .touchHelp(String(localized:helpOverrideFE))
                                 HStack {
                                     Text("Fuel Economy Value:")
                                         .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
@@ -1865,7 +2012,7 @@ extension View {
                                         .focused($isFieldFocusedFE)
                                         .multilineTextAlignment(.trailing)
                                         .textFieldStyle(.roundedBorder)
-                                        .touchHelp("\(helpOverrideValue)")
+                                        .touchHelp(String(localized:helpOverrideValue))
                                         .onChange(of: isFieldFocusedFE) { _, isFocusedFE in
                                             if !isFocusedFE  {
                                                 commitAndClampValueFE()
@@ -1889,12 +2036,12 @@ extension View {
                             .tint(clearSFCounters  ? .green : .gray)
                             .toggleStyle(.switch)
                             .disabled(viewModel.isPolling)
-                            .touchHelp("\(helpClearEconomy)")
+                            .touchHelp(String(localized:helpClearEconomy))
                         
                         Text("AFE: \(viewModel.accumulatedFuelEconomy, format: .number.precision(.fractionLength(2))) | Count: \(String(viewModel.fuelEconomyCount)) | Polling: \(String(viewModel.isPolling))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                            .touchHelp("\(helpShowEconomy)")
+                            .touchHelp(String(localized:helpShowEconomy))
                         Text("NFE: TotDist: \(viewModel.totalDistanceMiles, format: .number.precision(.fractionLength(2)))  | ToTFuelused: \(viewModel.totalFuelGallons, format: .number.precision(.fractionLength(2))) NewFE: \(viewModel.apxnfuelEconomyMPG, format: .number.precision(.fractionLength(2))) ")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -1917,15 +2064,16 @@ extension View {
                             .tint(clearSFCounters  ? .green : .gray)
                             .toggleStyle(.switch)
                             .disabled(viewModel.isPolling)
-                            .touchHelp("\(helpClearRefill)")
+                            .touchHelp(String(localized:helpClearRefill))
                         Text("AFE: \(viewModel.accumulatedFuelEconomy_SF, format: .number.precision(.fractionLength(2))) | Count: \(viewModel.fuelEconomyCount_SF)")
                               .font(.caption)
                               .foregroundStyle(.secondary)
-                              .touchHelp("\(helpShowRefill)")
-                        Text("FE: \(viewModel.fuelEconomy_SF, format: .number.precision(.fractionLength(2))) | Remain: \(viewModel.gallonsRemaining_SF)")
-                              .font(.caption)
-                              .foregroundStyle(.secondary)
-                        Text("DTE: \(viewModel.distanceToEmpty_SF, format: .number.precision(.fractionLength(2))) | ~MPG: \(viewModel.approximate_MPG_SF)  | ~KPL: \(viewModel.approximate_KPL_SF)")
+                              .touchHelp(String(localized:helpShowRefill))
+//                        Text("FE: \(viewModel.fuelEconomy_SF, format: .number.precision(.fractionLength(2))) | Remain: \(viewModel.gallonsRemaining_SF)")
+//                              .font(.caption)
+//                              .foregroundStyle(.secondary)
+                        Text("DTE: \(viewModel.distanceToEmpty_SF, format: .number.precision(.fractionLength(2))) | ~MPG: \(viewModel.approximate_MPG_SF)  ")
+                       // Text("DTE: \(viewModel.distanceToEmpty_SF, format: .number.precision(.fractionLength(2))) | ~MPG: \(viewModel.approximate_MPG_SF)  | ~KPL: \(viewModel.approximate_KPL_SF)")
                               .font(.caption)
                               .foregroundStyle(.secondary)
                             Text("NFE: TotDist: \(viewModel.totalDistanceMiles_SF, format: .number.precision(.fractionLength(2)))  | ToTFuelused: \(viewModel.totalFuelGallons_SF, format: .number.precision(.fractionLength(2))) NewFE: \(viewModel.apxnfuelEconomyMPG_SF, format: .number.precision(.fractionLength(2))) ")
@@ -1979,6 +2127,7 @@ extension View {
                         .appendingPathComponent("\(bundleID).plist")
                     
                     print("UserDefaults path: \(plistURL.path)")
+                    print("Bundled localizations:", Bundle.main.localizations)
                 }
 
                
@@ -2112,36 +2261,145 @@ extension View {
 
 
 //
-//####################################    MB Setup for Trip data to get Distance To Empty from vehicle
+//####################################   Localization Setup for user pick
 //
 
-struct MB_meSetup: View {
+struct AppLocaleOption: Identifiable, Hashable {
+    let id: String // e.g., "en-US", "es", "fr-CA"
+    let displayName: String
     
+    init(identifier: String) {
+        self.id = identifier
+        let targetLocale = Locale(identifier: identifier)
+        // Displays the language/region in its own native script (e.g., "Español (México)")
+        let name = targetLocale.localizedString(forIdentifier: identifier) ?? identifier
+        self.displayName = name.capitalized(with: targetLocale)
+    }
+    
+    static var availableOptions: [AppLocaleOption] {
+        Bundle.main.localizations
+            .filter { $0 != "Base" }
+            .map { AppLocaleOption(identifier: $0) }
+            .sorted { $0.displayName < $1.displayName }
+    }
+}
+
+
+struct LocaleSelectionHelper {
+    // 1. Implemented UI Languages from your Bundle
+    static var availableLanguages: [(id: String, name: String)] {
+        let languageCodes = Bundle.main.localizations
+            .filter { $0 != "Base" }
+            .compactMap { Locale(identifier: $0).language.languageCode?.identifier }
+        
+        // Remove duplicates (e.g., if you have both en-US and en-GB)
+        let uniqueCodes = Array(Set(languageCodes))
+        
+        return uniqueCodes.map { code in
+            let locale = Locale(identifier: code)
+            let name = locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
+            return (id: code, name: name)
+        }
+        .sorted { $0.name < $1.name }
+    }
+    
+    // 2. All Standard Regions (or filter this array to regions you want to support)
+    static func availableRegions(displayLocale: Locale = .current) -> [(id: String, name: String)] {
+        Locale.Region.isoRegions
+            .filter { $0.subRegions.isEmpty } // Excludes macro-regions like "World" or "Europe"
+            .compactMap { region in
+                guard let name = displayLocale.localizedString(forRegionCode: region.identifier) else { return nil }
+                return (id: region.identifier, name: name)
+            }
+            .sorted { $0.name < $1.name }
+    }
+}
+
+
+//
+//####################################   Localization Setup
+//
+
+struct LocalizationSetup: View {
+    
+    @Environment(ViewModel.self)        var viewModel
     @Environment(\.dismiss)     private var dismiss
+    @Environment(\.locale)      private var currentLocale
+    
     @State                      private var isShowingInfo:    Bool = false
     @State                      private var navigateToDetail       = false
- 
+    
+    @AppStorage("selectedLocaleIdentifier") private var selectedLocaleID: String = ""
+    @AppStorage("selectedLanguageCode")     private var languageCode: String = ""
+    @AppStorage("selectedRegionCode")       private var regionCode: String = ""
+    
+    private let languages = LocaleSelectionHelper.availableLanguages
+    private let options   = AppLocaleOption.availableOptions
     
     var body: some View {
+        @Bindable var viewModel = viewModel
+        
+     //   let unitsSelection: ViewModel.LocalUnits
+        
+        
         NavigationStack { // Provides proper top/bottom spacing for Forms
-            Form {
+            
+            
                 
-                Text("MB Credential Setup")
-                    .font(.system(size: 12,  weight: .bold)) // Matches iOS Large Title size
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.top, 10)
-                    .listRowSeparator(.hidden)
-                
-                
-                ScrollView(.vertical, showsIndicators: true) {
-                    VStack(spacing: 10) {
-                        Text("Enter Vehicle VIN (17 digits) ")
-                        Text("Enter Mercedes.me userid")
-                        Text("Enter Mercedes.me password")
-                        
-                    }
-                    .padding(.horizontal)
+        Form {
+            
+        Section("App Language") {
+            Picker("Language", selection: $languageCode) {
+                Text("System Default").tag("")
+                ForEach(languages, id: \.id) { lang in
+                    Text(lang.name).tag(lang.id)
                 }
+            }
+            .buttonStyle(.bordered)
+            .font(.headline)
+            .bold()
+            .foregroundColor(.black)
+        }
+        
+        Section("Formatting Region") {
+            Picker("Region", selection: $regionCode) {
+                Text("System Default").tag("")
+                // Region names automatically translate when the app language changes
+                ForEach(LocaleSelectionHelper.availableRegions(displayLocale: currentLocale), id: \.id) { region in
+                    Text(region.name).tag(region.id)
+                }
+            }
+            .buttonStyle(.bordered)
+            .font(.headline)
+            .bold()
+            .foregroundColor(.black)
+        }
+        
+        Section("Format Preview") {
+            LabeledContent("Date",value: Date.now.formatted(
+                        Date.FormatStyle(date: .numeric, time: .shortened).locale(currentLocale) ) )
+            LabeledContent("Number",value: (12345.67).formatted(
+                           FloatingPointFormatStyle<Double>() .locale(currentLocale) ) )
+               }
+               
+                
+//        Form {
+                
+                
+               // let unitsSelection.raw = viewModel.displayUnits
+                Picker("Units", selection: $viewModel.displayUnits) {
+                    ForEach(ViewModel.LocalUnits.allCases) { unit in
+                        Text("\(unit.localizedName) \(unit.unitsInt) ")
+                            .tag(unit.unitsInt)
+ 
+                    }
+                  }
+                .pickerStyle(.menu)
+
+
+                
+              //  .touchHelp("\(helpPoll)")
+
                 // Keep the bar empty so it doesn't collide with your custom title
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationBarBackButtonHidden(true)
@@ -2153,22 +2411,11 @@ struct MB_meSetup: View {
                         }
                     }
                 }
-                VStack {
-                    Button("Test Authentication" )  {
-                        navigateToDetail = true
-                    }
-                }
-                .navigationDestination(isPresented: $navigateToDetail) {
-      //              MercedesLoginView()
-                   
-                }
+
                 .buttonStyle(.bordered)
                 .font(.headline)
                 .bold()
                 .foregroundColor(.black)
-                .onDisappear {
-                    navigateToDetail = false
-                             }
             }
         }
     }
@@ -2179,51 +2426,66 @@ struct MB_meSetup: View {
 //
 struct InfoView: View {
     @Environment(\.dismiss)     private var dismiss
+    @Environment(\.locale)      private var currentLocale
+    
     
     @State                      private var isShowingInfo:    Bool = false
+ 
+//    let generalInfoI: String = {
+//    return """
+//    localized: """
+//    let generalInfoI: String = String(
     
+    var generalInfoResource: LocalizedStringResource {
+        var resource = LocalizedStringResource(
+            "general_info_instructions",
+            defaultValue: """
+        The DRTE_Helper ("Distance Remaining To Empty") IOS App is used to calculate the \
+        "Distance To Empty" on MB Sprinter™ vans with \
+        non OEM fuel tank. The calculations rely \
+        on OBDII readings "Fuel Level", "Vehicle Speed", \
+        and "Engine Fuel Usage Rate." The \
+        DRTE is calculated by using the speed and fuel \
+        usage rate to calculate an average "MPG/LP100K" "Fuel Economy Rate." \
+        The percentage of fuel remaining in the tank is multiplied by \
+        the fuel tank size to get the volume of fuel \
+        remaining in the tank. The available volume units are \
+        multiplied by the average fuel economy rate to get the DRTE. \
+        The fuel tank size is a constant and the "Fuel Level" \
+        is accurate any time there is a OBDII App connection. The \
+        average more accurate fuel economy reading  depends upon the App being actively \
+        connected during driving. To get a "Point in Time" \
+        estimate you should enter the average fuel economy rate (MPG/LP100K) returned on the \
+        trip vehicle odometer and enable the setting for manual MPG/LP100K.\n\n\
+        Pull down keyboard to dismiss and cause data entry field to be recorded.\n\n\
+        Long press info circles to keep open, short press to auto dismiss.\n\n\
+        The is an option in settings for a simplified use \
+        which allows to enter the range \
+        from the vehicle trip settings, no OBDII needed.\n\n\
+        I looked into extracting the range as reported from "mercedes.me" but it is \
+        a cost item from "Mercedes™" which is financially prohibitive for this app.\n\n\
+        Widget will update every 10 minutes or so dependant on IOS widget budget, \
+        I've put a manual refresh button. IOS will limit to 40-70 refreshes daily. \
+        Widget can be added to CarPlay settings, refresh arrow and Connect/Disconnect \
+        are not available when vehicle is in motion. \n
+        """ )
+            resource.locale = currentLocale
+            return resource
+    }
 
-
-    let generalInfoI: String = {
-    return """
-    The DRTE_Helper ("Distance Remaining To Empty") App is used to calculate the \
-    "Distance To Empty" on MB Sprinter™ vans with \
-    non OEM fuel tank. The calculations rely \
-    on OBDII readings "Fuel Level", "Vehicle Speed",\ 
-     and "Engine Fuel Usage Rate." The \
-    DRTE is calculated by using the speed and fuel \
-    usage rate to calculate an average "MPG/LP100K" "Fuel Economy Rate." \ 
-    The percentage of fuel remaining in the tank is multiplied by \
-    the fuel tank size to get the volume of fuel \
-    remaining in the tank. The available volume units are \
-    multiplied by the average fuel economy rate to get the DRTE. \
-    The fuel tank size is a constant and the "Fuel Level" \ 
-    is accurate any time there is a OBDII App connection. The \
-    average more accurate fuel economy reading  depends upon the App being actively \
-    connected during driving. To get a "Point in Time" \
-    estimate you should enter the average fuel economy rate (MPG/LP100K) returned on the \
-    trip vehicle odometer and enable the setting for manual MPG/LP100K.\n\n\
-    Pull down keyboard to dismiss and cause data entry field to be recorded.\n\n\
-    Long press info circles to keep open, short press to auto dismiss.\n\n
-    The is an option in settings for a simplified use \
-    which allows to enter the range \
-    from the vehicle trip settings, no OBDII needed.\n\n
-    I looked into extracting the range as reported from "mercedes.me" but it is \
-    a cost item from "Mercedes™" which is financially prohibitive for this app.\n\n
-    Widget will update every 10 minutes or so dependant on IOS widget budget, \
-    I've put a manual refresh button but IOS will limit to 40-70 refreshes daily.\n
     
-    
-    """
-    }()
     
     let generalInfoM: String = { //Metric info
     return """
     """
     }()
     
-    let generalInfoOBD2: String = { //Metric info
-    return """
+    //    let generalInfoOBD2: String = { //Metric info
+    //    return """
+    var generalInfoOBD2: LocalizedStringResource {
+        var resource = LocalizedStringResource(
+            "general_info_OBD2",
+            defaultValue: """
     These OBD2 adapters have been tested and shown to work. \
     This is not an endorsement of any particuler OBD2 adapter.\n\
     
@@ -2233,8 +2495,10 @@ struct InfoView: View {
     These adapters are not currently working.\n\
     DA 100 \
     
-    """
-    }()
+    """)
+        resource.locale = currentLocale
+        return resource
+}
     
     
     
@@ -2262,7 +2526,7 @@ struct InfoView: View {
                         // Your content goes here
                         ForEach(1...9, id: \.self) { index in
                             if index == 1 {
-                                Text("\(generalInfoI)")
+                                Text(generalInfoResource)
                                     .font(.caption)
                                     .frame(maxWidth: .infinity)
                                     .multilineTextAlignment(.leading)
@@ -2270,7 +2534,7 @@ struct InfoView: View {
                                     .background(Color(.systemGray6))
                                 .cornerRadius(8)}
                             if index == 3 {
-                                Text("\(generalInfoOBD2)")
+                                Text(generalInfoOBD2)
                                     .font(.caption)
                                     .frame(maxWidth: .infinity)
                                     .multilineTextAlignment(.leading)
@@ -2307,12 +2571,18 @@ struct InfoView: View {
 //
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale)      private var currentLocale
     
     @State      private var isShowingInfo:    Bool = false
     @State              var aboutInfo1:       AttributedString = ""
+ 
     
-    let changeLog: String = {
-        return """
+    
+    var changeLog: LocalizedStringResource {
+        var resource = LocalizedStringResource(
+            "About_ChangeLog",
+            defaultValue: """
+     
      Public Link to Join via TestFlight:
      https://testflight.apple.com/join/Csx3uT1y
      
@@ -2346,16 +2616,27 @@ struct AboutView: View {
      Build 14:
             Update Widget workings and significant updating of internals \ 
      to accomodate widget updating and refresh\n 
+     Build 15:
+            Replaced useMetric switch with localization  
+            Removed old FuelEconomy calculation algorithm
+            Initial setup for language localization
+            Code metric unit conversion\n 
+     Build 16:
+            Complete localization and add translations
+            Support EN,FR,PT,ES translations
+            Update to version 1.0.0 and release
+            Use support email on support-drte@devadu.com
+      
      
      
      
-     """   }()
+     """)
+        resource.locale = currentLocale
+        return resource
+}
     
+    var appInfo = "App Information:"
     
-    let appInfo = "App Information:"
-    
-    //    var aboutInfo: String = { //Metric info
-    //   return """
 
     public  var aboutInfo = AttributedString("""
                 App Name: \(Bundle.main.appName)
@@ -2378,7 +2659,8 @@ struct AboutView: View {
         paragraphStyle.firstLineHeadIndent = 0.0
         
         return NSAttributedString(
-            string: changeLog,
+            string: String(localized: changeLog),
+    //        string: changeLog,
             attributes: [.paragraphStyle: paragraphStyle]
         )
     }
@@ -2427,7 +2709,7 @@ struct AboutView: View {
                         // Your content goes here
                         ForEach(1...9, id: \.self) { index in
                             if index == 1 {
-                                Text("\(appInfo)")
+                                Text(appInfo)
                                     .bold()
                                 //  .frame(maxWidth: .infinity)
                                 //    .multilineTextAlignment(.leading)
@@ -2521,16 +2803,34 @@ func applyTextStyles(to aboutInfo: AttributedString) -> AttributedString {
 //
 struct LegalView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale)      private var currentLocale
+    
     
     @State      private var isShowingInfo:    Bool = false
     
-    let kemoKonteh_SwiftOBD2_License: String = {
-        return """
+//    let kemoKonteh_SwiftOBD2_License: String = {
+//        return """
+    
+    
+var kemoKonteh_SwiftOBD2_License: LocalizedStringResource {
+    var resource = LocalizedStringResource(
+        "MIT_License_Swift",
+    defaultValue: """
+    
     MIT License
     
     SwiftOBD2 Library
     Copyright (c) 2024 Kemo Konteh
     
+    """)
+       resource.locale = currentLocale
+       return resource   }
+ 
+ var MIT_License: LocalizedStringResource {
+     var resource = LocalizedStringResource(
+         "MIT_License",
+         defaultValue: """
+         
     Permission is hereby granted, free of charge, to any person obtaining a copy \
     of this software and associated documentation files (the "Software"), to deal \
     in the Software without restriction, including without limitation the rights \
@@ -2548,39 +2848,42 @@ struct LegalView: View {
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, \
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE \
     SOFTWARE.
-    """
-    }()
+    """)
+      resource.locale = currentLocale
+      return resource  }
     
-    let steveRichards_License: String = {
-    return """
+    
+    
+    
+//    let steveRichards_License: String = {
+//    return """
+//    MIT License
+    
+    var steveRichards_License: LocalizedStringResource {
+        var resource = LocalizedStringResource(
+            "MIT_License_Steve",
+        defaultValue: """
+        
     MIT License
+        
     
     DRTE_Helper
     Copyright (c) 2026 Steve Richards
     
-    Permission is hereby granted, free of charge, to any person obtaining a copy \
-    of this software and associated documentation files (the "Software"), to deal \
-    in the Software without restriction, including without limitation the rights \
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell \
-    copies of the Software, and to permit persons to whom the Software is \
-    furnished to do so, subject to the following conditions:
+    """)
+      resource.locale = currentLocale
+      return resource  }
     
-    The above copyright notice and this permission notice shall be included in all \
-    copies or substantial portions of the Software.
-    
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR \
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, \
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE \
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER \
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, \
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE \
-    SOFTWARE.
-    """
-    }()
 
-    
-    let generalInfoTM: String = { // MB Sprinter TM disclaimer
-    return """
+
+//    
+//    let generalInfoTM: String = { // MB Sprinter TM disclaimer
+//    return """
+    var generalInfoTM: LocalizedStringResource {
+        var resource = LocalizedStringResource(
+            "generalInfoTM",
+        defaultValue: """
+            
     Trademark & Intellectual Property Disclaimer
     
     This application is independently \
@@ -2596,8 +2899,9 @@ struct LegalView: View {
     vehicle models, parts, or services under fair use principles. No claim \
     of ownership or official relationship is made to any Mercedes-Benz \
     intellectual property.
-    """
-    }()
+    """)
+        resource.locale = currentLocale
+        return resource  }
     
     var body: some View {
         NavigationStack { // Provides proper top/bottom spacing for Forms
@@ -2612,16 +2916,11 @@ struct LegalView: View {
                 
                 ScrollView(.vertical, showsIndicators: true) {
                     VStack(spacing: 10) {
-// Custom Centered Large Title
-//                        Text("About This App")
-//                            .font(.system(size: 34, weight: .bold)) // Matches iOS Large Title size
-//                            .frame(maxWidth: .infinity, alignment: .center)
-//                            .padding(.top, 10)
-//
+ 
                         // Your content goes here
-                        ForEach(1...9, id: \.self) { index in
+                        ForEach(1...10, id: \.self) { index in
                             if index == 7 {
-                                Text("\(steveRichards_License)")
+                                Text("\(steveRichards_License)\n\(MIT_License)")
                                     .font(.caption)
                                     .frame(maxWidth: .infinity)
                                     .multilineTextAlignment(.leading)
@@ -2629,7 +2928,7 @@ struct LegalView: View {
                                     .background(Color(.systemGray6))
                                 .cornerRadius(8)}
                             if index == 8 {
-                                Text("\(kemoKonteh_SwiftOBD2_License)")
+                                Text("\(kemoKonteh_SwiftOBD2_License)\n\(MIT_License)")
                                     .font(.caption)
                                     .frame(maxWidth: .infinity)
                                     .multilineTextAlignment(.leading)
@@ -2637,7 +2936,7 @@ struct LegalView: View {
                                     .background(Color(.systemGray6))
                                 .cornerRadius(8)}
                             if index == 9 {
-                                Text("\(generalInfoTM)")
+                                Text(generalInfoTM)
                                     .font(.caption)
                                     .frame(maxWidth: .infinity)
                                     .multilineTextAlignment(.leading)
@@ -2672,12 +2971,17 @@ struct LegalView: View {
 //
 //####################################    Preview and Execution
 //
-
-#Preview {
+//#Preview("French") {
+//    ContentView()
+//        .environment(\.locale, Locale(identifier: "fr"))
+//}
+//#Preview {
+#Preview("French") {
     @Previewable
     @State var viewModel = ViewModel()
     ContentView()
         .environment(viewModel)
+        .environment(\.locale, Locale(identifier: "fr"))
 }
 
 

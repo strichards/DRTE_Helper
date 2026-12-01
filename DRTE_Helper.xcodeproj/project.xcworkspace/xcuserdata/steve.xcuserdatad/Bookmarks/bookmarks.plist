@@ -121,13 +121,13 @@
 					<key>EndingColumnNumber</key>
 					<string>0</string>
 					<key>EndingLineNumber</key>
-					<string>1156</string>
+					<string>1242</string>
 					<key>StartingColumnNumber</key>
 					<string>0</string>
 					<key>StartingLineNumber</key>
-					<string>1155</string>
+					<string>1241</string>
 					<key>Timestamp</key>
-					<string>816789289.43404</string>
+					<string>817320949.639274</string>
 				</dict>
 				<key>rebasable-url</key>
 				<dict>
@@ -143,16 +143,16 @@
 			<key>text-context</key>
 			<dict>
 				<key>focused</key>
-				<string>//                        if viewModel.useAlgorithm1 {
+				<string>                        
 </string>
 				<key>leading</key>
 				<string>                            .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
                         
 </string>
 				<key>trailing</key>
-				<string>//                            Text("Distance to Empty Since Fill: \(viewModel.distanceToEmpty,  format: .number.precision(.fractionLength(2)))  ")
-//                                .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
-//                        }
+				<string>                        if viewModel.useUserFE {
+                            Text("Fuel Economy From Settings:  \(viewModel.userEnteredFE,   format: .number.precision(.fractionLength(2)))  ")
+                                .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
 </string>
 			</dict>
 			<key>type</key>

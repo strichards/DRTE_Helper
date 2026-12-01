@@ -19,6 +19,31 @@ import AppIntents
 @main
 struct DRTE_HelperApp: App {
     @State private var appRestartID = UUID()
+    @AppStorage("selectedLocaleIdentifier") private var selectedLocaleID: String = ""
+    @AppStorage("selectedLanguageCode")     private var languageCode:     String = ""
+    @AppStorage("selectedRegionCode")       private var regionCode:       String = ""
+    
+
+    private var activeLocale: Locale {
+        // If both are default, use the device's automatic locale
+        if languageCode.isEmpty && regionCode.isEmpty {
+            return .autoupdatingCurrent
+        }
+        
+        var components = Locale.Components(locale: .autoupdatingCurrent)
+        
+        selectedLocaleID.isEmpty ? .autoupdatingCurrent : Locale(identifier: selectedLocaleID)
+        
+        if !languageCode.isEmpty {
+            components.languageComponents.languageCode = Locale.LanguageCode(languageCode)
+        }
+        
+        if !regionCode.isEmpty {
+            components.region = Locale.Region(regionCode)
+        }
+        
+        return Locale(components: components)
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -26,6 +51,7 @@ struct DRTE_HelperApp: App {
                 .id(appRestartID)
                 .environment(\.restartApp, { appRestartID = UUID() })
                 .environment(ViewModel.shared)
+                .environment(\.locale, activeLocale)
                 .onAppear {
                     initializeAppIfNeeded()
                 }
@@ -41,7 +67,7 @@ struct DRTE_HelperApp: App {
             vm.fueltankSize = 40.0
             vm.fueltankSizeOEM = 24.5
             vm.pollingInterval = 1
-            vm.useAlgorithm1 = false
+         //   vm.useAlgorithm1 = false
             vm.firstTimeInitialized = true
         }
     }
@@ -64,6 +90,25 @@ extension EnvironmentValues {
     @Entry var restartApp: () -> Void = {}
 }
 
+import SwiftUI
+
+//@main
+//struct MyApp: App {
+//    // Empty string defaults to the device's system locale
+//    @AppStorage("selectedLocaleIdentifier") private var selectedLocaleID: String = ""
+//    
+//    private var activeLocale: Locale {
+//        selectedLocaleID.isEmpty ? .autoupdatingCurrent : Locale(identifier: selectedLocaleID)
+//    }
+//    
+//    var body: some Scene {
+//        WindowGroup {
+//            ContentView()
+//                .environment(\.locale, activeLocale)
+//        }
+//    }
+//}
+
 
 //struct MyApp: App {
 //    @State private var dataStore: DataStore
@@ -84,4 +129,37 @@ extension EnvironmentValues {
 //    }
 //}
 
+//import SwiftUI
+//
+//@main
+//struct MyApp: App {
+//    @AppStorage("selectedLanguageCode") private var languageCode: String = ""
+//    @AppStorage("selectedRegionCode") private var regionCode: String = ""
+//    
+//    private var activeLocale: Locale {
+//        // If both are default, use the device's automatic locale
+//        if languageCode.isEmpty && regionCode.isEmpty {
+//            return .autoupdatingCurrent
+//        }
+//        
+//        var components = Locale.Components(locale: .autoupdatingCurrent)
+//        
+//        if !languageCode.isEmpty {
+//            components.languageComponents.languageCode = Locale.LanguageCode(languageCode)
+//        }
+//        
+//        if !regionCode.isEmpty {
+//            components.region = Locale.Region(regionCode)
+//        }
+//        
+//        return Locale(components: components)
+//    }
+//    
+//    var body: some Scene {
+//        WindowGroup {
+//            ContentView()
+//                .environment(\.locale, activeLocale)
+//        }
+//    }
+//}
 
