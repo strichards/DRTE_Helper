@@ -1431,19 +1431,28 @@ struct ContentView: View {
            return
        }
        
-
-      currentDTE = typedValue
+       let clampedValue = typedValue
+      // currentDTE = typedValue
+      
+       if currentDTE != clampedValue {
+           currentDTE = clampedValue
+       }
        
-      formatDoubleToStringCurrentDTE(currentDTE)
-      isFieldFocused = false
+       formatDoubleToStringCurrentDTE(clampedValue)
+     //  formatDoubleToStringCurrentDTE(currentDTE)
+     // isFieldFocused = false
    }
    
    private func formatDoubleToStringCurrentDTE(_ value: Double) {
-       if value.truncatingRemainder(dividingBy: 1) == 0 {
-           inputString = String(format: "%.1f", value)
-       } else {
-           inputString = String(format: "%.1f", value)
+       let formatted = String(format: "%.1f", value)
+       if inputString != formatted {
+           inputString = formatted
        }
+//       if value.truncatingRemainder(dividingBy: 1) == 0 {
+//           inputString = String(format: "%.1f", value)
+//       } else {
+//           inputString = String(format: "%.1f", value)
+//       }
    }
 //=============User entered fuel economy functions
 //====================================================== end
@@ -1702,6 +1711,20 @@ extension View {
 }
 
 
+//extension UIResponder {
+//    private weak static var _currentFirstResponder: UIResponder?
+//
+//    static var currentFirstResponder: UIResponder? {
+//        _currentFirstResponder = nil
+//        UIApplication.shared.sendAction(#selector(findFirstResponder(_:)), to: nil, from: nil, for: nil)
+//        return _currentFirstResponder
+//    }
+//
+//    @objc private func findFirstResponder(_ sender: Any) {
+//        UIResponder._currentFirstResponder = self
+//    }
+//}
+
 
 
 //
@@ -1929,7 +1952,7 @@ extension View {
 //                            
                             
                             Picker("Polling Interval", selection: $viewModel.pollingInterval) {
-                                ForEach([1, 5, 7, 11, 15, 25, 60], id: \.self) { number in
+                                ForEach([1, 2, 5, 7, 11, 15, 25, 60], id: \.self) { number in
                                     Text("\(number)s").tag(number)
                                 }
                             }
@@ -2007,22 +2030,23 @@ extension View {
                                     Text("Fuel Economy Value:")
                                         .foregroundStyle(!viewModel.useUserFE ? .black : .blue)
                                     TextField("usage per distance", text: $inputStringFE)
-                                        .buttonStyle(.plain)
+                                     //   .buttonStyle(.plain)
                                         .keyboardType(.decimalPad)
                                         .focused($isFieldFocusedFE)
                                         .multilineTextAlignment(.trailing)
                                         .textFieldStyle(.roundedBorder)
-                                        .touchHelp(String(localized:helpOverrideValue))
                                         .onChange(of: isFieldFocusedFE) { _, isFocusedFE in
-                                            if !isFocusedFE  {
+                                            if !isFocusedFE {
                                                 commitAndClampValueFE()
                                             }
-                                          }
                                         }
+                                    .touchHelp(String(localized:helpOverrideValue))
+                                    }
                                   //  Text("FEV: \(userEnteredFE, format: .number.precision(.fractionLength(2))) ")
                                   //    .foregroundStyle(!useUserFE ? .black : .blue)
                                   //    .font(.caption)
                                   //    .foregroundStyle(.secondary)
+                                
                               }
                             
                             
@@ -2113,6 +2137,14 @@ extension View {
                     
                 }
                 .scrollDismissesKeyboard(.interactively)
+                // Push cursor to right of input field
+                .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { notification in
+                        guard let textField = notification.object as? UITextField else { return }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+                            let end = textField.endOfDocument
+                            textField.selectedTextRange = textField.textRange(from: end, to: end)
+                        }
+                    }
             }
     
 #if DEBUG
@@ -2164,28 +2196,25 @@ extension View {
                 return
             }
             
-                // Clamp between metric/imperial limits
-            if typedValue > fuelmaxLevel {
-                viewModel.fueltankSize = fuelmaxLevel
-            } else if typedValue < fuelminLevel {
-                viewModel.fueltankSize = fuelminLevel
-            } else {
-                viewModel.fueltankSize = typedValue
+            // Clamp between metric/imperial limits
+            let clampedValue = min(max(typedValue, fuelminLevel), fuelmaxLevel)
+            formatDoubleToString(clampedValue)
+            
+            // Only write to @AppStorage if the value actually changed (avoids needless view redraws)
+            if viewModel.fueltankSize != clampedValue {
+                viewModel.fueltankSize = clampedValue
             }
             
-            formatDoubleToString(viewModel.fueltankSize)
-            isFieldFocused = false
         }
      
-     
          private func formatDoubleToString(_ value: Double) {
-             if value.truncatingRemainder(dividingBy: 1) == 0 {
-                 inputString = String(format: "%.1f", value)
-             } else {
-                 inputString = String(format: "%.1f", value)
+             let formatted = String(format: "%.1f", value)
+             if inputString != formatted {
+                 inputString = formatted
              }
          }
-     
+
+//=============================================
      
      private func commitAndClampValueOEM() {
              // Handle localized decimal separators safely
@@ -2196,29 +2225,30 @@ extension View {
              return
          }
          
-             // Clamp between metric/imperial limits
-         if typedValue > fuelmaxLevel {
-             viewModel.fueltankSizeOEM = fuelmaxLevel
-         } else if typedValue < fuelminLevel {
-             viewModel.fueltankSizeOEM = fuelminLevel
-         } else {
-             viewModel.fueltankSizeOEM = typedValue
-         }
+         // Clamp between metric/imperial limits
+         let clampedValue = min(max(typedValue, fuelminLevel), fuelmaxLevel)
+         formatDoubleToStringOEM(clampedValue)
          
-         formatDoubleToStringOEM(viewModel.fueltankSizeOEM)
-         isFieldFocusedOEM = false
+         // Only write to @AppStorage if the value actually changed (avoids needless view redraws)
+         if viewModel.fueltankSizeOEM != clampedValue {
+             viewModel.fueltankSizeOEM = clampedValue
+            }
+//         if viewModel.fueltankSizeOEM != clampedValue {
+//             // Delay @AppStorage write slightly so the next field finishes activating its .decimalPad
+//             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+//                 viewModel.fueltankSizeOEM = clampedValue
+//             }
+//         }
      }
 
-     
-
-     
      private func formatDoubleToStringOEM(_ value: Double) {
-         if value.truncatingRemainder(dividingBy: 1) == 0 {
-             inputStringOEM = String(format: "%.1f", value)
-         } else {
-             inputStringOEM = String(format: "%.1f", value)
+         let formatted = String(format: "%.1f", value)
+         if inputStringOEM != formatted {
+             inputStringOEM = formatted
          }
      }
+
+     
   //=============User entered fuel tank size functions
   //====================================================== end
      
@@ -2233,26 +2263,23 @@ extension View {
              formatDoubleToStringFE(viewModel.userEnteredFE)
              return
          }
+
+         let clampedValue = typedValueFE
+         formatDoubleToStringFE(clampedValue)
          
-             // Clamp between metric/imperial limits
- //        if typedValue > fuelmaxLevel {
- //            fueltankSize = fuelmaxLevel
- //        } else if typedValue < fuelminLevel {
- //            fueltankSize = fuelminLevel
- //        } else {
-         viewModel.userEnteredFE = typedValueFE
- //        }
+         if viewModel.userEnteredFE != clampedValue {
+            viewModel.userEnteredFE  = clampedValue
+            }
          
-         formatDoubleToStringFE(viewModel.userEnteredFE)
-        isFieldFocusedFE = false
+         
      }
      
      private func formatDoubleToStringFE(_ value: Double) {
-         if value.truncatingRemainder(dividingBy: 1) == 0 {
-             inputStringFE = String(format: "%.1f", value)
-         } else {
-             inputStringFE = String(format: "%.1f", value)
+         let formatted = String(format: "%.1f", value)
+         if inputStringFE != formatted {
+             inputStringFE = formatted
          }
+         
      }
   //=============User entered fuel economy functions
   //====================================================== end
@@ -2452,19 +2479,19 @@ struct InfoView: View {
         remaining in the tank. The available volume units are \
         multiplied by the average fuel economy rate to get the DRTE. \
         The fuel tank size is a constant and the "Fuel Level" \
-        is accurate any time there is a OBDII App connection. The \
+        is accurate any time there is an OBDII App connection. The \
         average more accurate fuel economy reading  depends upon the App being actively \
         connected during driving. To get a "Point in Time" \
         estimate you should enter the average fuel economy rate (MPG/LP100K) returned on the \
         trip vehicle odometer and enable the setting for manual MPG/LP100K.\n\n\
         Pull down keyboard to dismiss and cause data entry field to be recorded.\n\n\
         Long press info circles to keep open, short press to auto dismiss.\n\n\
-        The is an option in settings for a simplified use \
-        which allows to enter the range \
+        There is an option in settings for a simplified use \
+        which allows you to enter the range \
         from the vehicle trip settings, no OBDII needed.\n\n\
         I looked into extracting the range as reported from "mercedes.me" but it is \
         a cost item from "Mercedes™" which is financially prohibitive for this app.\n\n\
-        Widget will update every 10 minutes or so dependant on IOS widget budget, \
+        The Widget will update about every 10 minutes depending on IOS widget budget, \
         I've put a manual refresh button. IOS will limit to 40-70 refreshes daily. \
         Widget can be added to CarPlay settings, refresh arrow and Connect/Disconnect \
         are not available when vehicle is in motion. \n
@@ -2493,7 +2520,14 @@ struct InfoView: View {
     VEEPeak OBD-II Scan Tool\n\
     
     These adapters are not currently working.\n\
-    DA 100 \
+    DA 100 \n\
+    
+    Connection Issues:\n Connection failure may be the result \
+    of an unsupported OBDII adapter or a hung adapter (especially \
+    if it has connected previously). If you have a known working adapter \
+    and it won't connect try "Restart App" from settings or \
+    force quit the app and retry.
+    
     
     """)
         resource.locale = currentLocale
@@ -2625,7 +2659,12 @@ struct AboutView: View {
             Complete localization and add translations
             Support EN,FR,PT,ES translations
             Update to version 1.0.0 and release
-            Use support email on support-drte@devadu.com
+            Use support email on support-drte@devadu.com\n
+     Build 17:
+            Added Privacy Policy\n
+     Build 18:
+            Add info about OBD2 connection retry
+            Change decimal field input cursor position\n 
       
      
      
@@ -2634,6 +2673,44 @@ struct AboutView: View {
         resource.locale = currentLocale
         return resource
 }
+    
+var privacyPolicy: LocalizedStringResource {
+    var resource = LocalizedStringResource(
+        "privacyPolicy",
+    defaultValue: """
+    Privacy Policy & Support for: DRTE_Helper
+
+    Effective Date: December 1, 2026
+    Privacy Policy
+
+    DRTE_Helper - ("we," "our," or "us") is developed by Steve Richards. We respect your privacy and are committed to protecting it.
+
+    No Data Collection: DRTE_Helper does not collect, store, transmit, or share any personal information, usage data, analytics, or device identifiers. Any information or settings you create within the app remain stored locally on your device and are never accessible to us.
+
+    Third-Party Services: This app does not use third-party analytics, advertising networks, or tracking SDKs.
+
+    Children’s Privacy: Because we do not collect any data, we do not knowingly collect personal information from anyone, including children under the age of 13.
+
+    Changes to This Policy: If we ever update this privacy policy, we will post the revised version on this page with an updated effective date.
+    
+    App Support & Contact:
+
+    If you have questions about this privacy policy, encounter a bug, or need support with DRTE_Helper, please contact us at:
+
+        Email: drte-support@devadu.com
+        Developer: Steve Richards
+  
+        Https://github.com/strichards/DRTE_Helper
+  
+  """)
+         resource.locale = currentLocale
+         return resource
+ }
+    
+    
+    
+    
+    
     
     var appInfo = "App Information:"
     
@@ -2728,6 +2805,16 @@ struct AboutView: View {
                             }
                             if index == 3 {
                                 Text("\(formattedChangeLog)")
+                                .font(.caption)
+                                .foregroundStyle(.black)
+                                .frame(maxWidth: .infinity)
+                                .multilineTextAlignment(.leading)
+                                .padding()
+                                .background(Color(.systemGray6))
+                                //    .cornerRadius(8)}
+                            }
+                            if index == 4 {
+                                Text(privacyPolicy)
                                 .font(.caption)
                                 .foregroundStyle(.black)
                                 .frame(maxWidth: .infinity)
@@ -2976,12 +3063,12 @@ var kemoKonteh_SwiftOBD2_License: LocalizedStringResource {
 //        .environment(\.locale, Locale(identifier: "fr"))
 //}
 //#Preview {
-#Preview("French") {
+#Preview("English") {
     @Previewable
     @State var viewModel = ViewModel()
     ContentView()
         .environment(viewModel)
-        .environment(\.locale, Locale(identifier: "fr"))
+        .environment(\.locale, Locale(identifier: "en"))
 }
 
 

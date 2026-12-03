@@ -6,20 +6,20 @@
 
 //  Application information
 let ApplicationName = "DRTE_WidgetExtension"
-let Configuration = "Debug"    // Configuration: Debug, Release, etc
+let Configuration = "Release"    // Configuration: Debug, Release, etc
 let CopyrightName = ""
 let CopyrightYear = "-2026"
 let Copyright = "Copyright \(CopyrightYear) by \(CopyrightName). All rights reserved."
 
 //  Version information
 let SimpleVersion = "1.0.0 "
-let Version = "1.0.0 (16) "    // From General tab or short bundle string in plist
-let FullVersion = "1.0.0 (16)  (dirty)"
+let Version = "1.0.0 (18) "    // From General tab or short bundle string in plist
+let FullVersion = "1.0.0 (18)  (dirty)"
 
 //  Information about this build
-let BuildNumber = "16"    // Increment this by changing CFBundleVersion in app plist.
+let BuildNumber = "18"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Tue Dec  1 14:09:26 UTC 2026"
+let BuildDate = "Thu Dec  3 16:16:20 UTC 2026"
 
 //  Environment version
 let XCODE_VERSION = "2720"

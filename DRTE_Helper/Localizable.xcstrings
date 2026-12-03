@@ -425,7 +425,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "\nPublic Link to Join via TestFlight:\nhttps://testflight.apple.com/join/Csx3uT1y\n\nChange Log:\n       Initial Release \n\nBuild 5:\n       Made default polling interval 1 second from 5\n\nBuild 6:\n       Modify Fuel Economy calculations to more closely reflect vechicle caclulations\n\nBuild 7:\n       Rework clear accumulators\n       Modify Polling to not corrupt connections status\n       Modify fuel economy algorithms to be somewhat more accurate\n       Change default polling interval back to 5 seconds\n       Lock out clear accumulator toggles when app actively polling\n\nBuild 8:\n       Fix refill tank clearing logic\n\nBuild 9:\n       More fuel economy algorithms tweaks & testing\n       Add new FuelEconomy algorithm based on time & distance\n\nBuild 10:\n       Change default polling interval back to 1 second\n       More complete implementation & testing of new FuelEconomy algorithm (2)\n\nBuild 11:\n       Rework internal code for newer Swift and performance optimazation\n\nBuild 12:\n       Add switch to select display data from algorithm 1 or 2\n       Algorithm 2 will be more accurate when app is only occasionally connected to OBD2.\n\nBuild 13:\n       Add support for Widget\n\nBuild 14:\n       Update Widget workings and significant updating of internals to accomodate widget updating and refresh\n \nBuild 15:\n       Replaced useMetric switch with localization  \n       Removed old FuelEconomy calculation algorithm\n       Initial setup for language localization\n       Code metric unit conversion\n \nBuild 16:\n       Complete localization and add translations\n       Support EN,FR,PT,ES translations\n       Update to version 1.0.0 and release\n       Use support email on support-drte@devadu.com\n \n\n\n"
+            "value" : "\nPublic Link to Join via TestFlight:\nhttps://testflight.apple.com/join/Csx3uT1y\n\nChange Log:\n       Initial Release \n\nBuild 5:\n       Made default polling interval 1 second from 5\n\nBuild 6:\n       Modify Fuel Economy calculations to more closely reflect vechicle caclulations\n\nBuild 7:\n       Rework clear accumulators\n       Modify Polling to not corrupt connections status\n       Modify fuel economy algorithms to be somewhat more accurate\n       Change default polling interval back to 5 seconds\n       Lock out clear accumulator toggles when app actively polling\n\nBuild 8:\n       Fix refill tank clearing logic\n\nBuild 9:\n       More fuel economy algorithms tweaks & testing\n       Add new FuelEconomy algorithm based on time & distance\n\nBuild 10:\n       Change default polling interval back to 1 second\n       More complete implementation & testing of new FuelEconomy algorithm (2)\n\nBuild 11:\n       Rework internal code for newer Swift and performance optimazation\n\nBuild 12:\n       Add switch to select display data from algorithm 1 or 2\n       Algorithm 2 will be more accurate when app is only occasionally connected to OBD2.\n\nBuild 13:\n       Add support for Widget\n\nBuild 14:\n       Update Widget workings and significant updating of internals to accomodate widget updating and refresh\n \nBuild 15:\n       Replaced useMetric switch with localization  \n       Removed old FuelEconomy calculation algorithm\n       Initial setup for language localization\n       Code metric unit conversion\n \nBuild 16:\n       Complete localization and add translations\n       Support EN,FR,PT,ES translations\n       Update to version 1.0.0 and release\n       Use support email on support-drte@devadu.com\n\nBuild 17:\n       Added Privacy Policy\n\nBuild 18:\n       Add info about OBD2 connection retry\n       Change decimal field input cursor position\n \n \n\n\n"
           }
         },
         "es" : {
@@ -1140,7 +1140,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "The DRTE_Helper (\"Distance Remaining To Empty\") IOS App is used to calculate the \"Distance To Empty\" on MB Sprinter™ vans with non OEM fuel tank. The calculations rely on OBDII readings \"Fuel Level\", \"Vehicle Speed\", and \"Engine Fuel Usage Rate.\" The DRTE is calculated by using the speed and fuel usage rate to calculate an average \"MPG/LP100K\" \"Fuel Economy Rate.\" The percentage of fuel remaining in the tank is multiplied by the fuel tank size to get the volume of fuel remaining in the tank. The available volume units are multiplied by the average fuel economy rate to get the DRTE. The fuel tank size is a constant and the \"Fuel Level\" is accurate any time there is a OBDII App connection. The average more accurate fuel economy reading  depends upon the App being actively connected during driving. To get a \"Point in Time\" estimate you should enter the average fuel economy rate (MPG/LP100K) returned on the trip vehicle odometer and enable the setting for manual MPG/LP100K.\n\nPull down keyboard to dismiss and cause data entry field to be recorded.\n\nLong press info circles to keep open, short press to auto dismiss.\n\nThe is an option in settings for a simplified use which allows to enter the range from the vehicle trip settings, no OBDII needed.\n\nI looked into extracting the range as reported from \"mercedes.me\" but it is a cost item from \"Mercedes™\" which is financially prohibitive for this app.\n\nWidget will update every 10 minutes or so dependant on IOS widget budget, I've put a manual refresh button. IOS will limit to 40-70 refreshes daily. Widget can be added to CarPlay settings, refresh arrow and Connect/Disconnect are not available when vehicle is in motion. \n"
+            "value" : "The DRTE_Helper (\"Distance Remaining To Empty\") IOS App is used to calculate the \"Distance To Empty\" on MB Sprinter™ vans with non OEM fuel tank. The calculations rely on OBDII readings \"Fuel Level\", \"Vehicle Speed\", and \"Engine Fuel Usage Rate.\" The DRTE is calculated by using the speed and fuel usage rate to calculate an average \"MPG/LP100K\" \"Fuel Economy Rate.\" The percentage of fuel remaining in the tank is multiplied by the fuel tank size to get the volume of fuel remaining in the tank. The available volume units are multiplied by the average fuel economy rate to get the DRTE. The fuel tank size is a constant and the \"Fuel Level\" is accurate any time there is an OBDII App connection. The average more accurate fuel economy reading  depends upon the App being actively connected during driving. To get a \"Point in Time\" estimate you should enter the average fuel economy rate (MPG/LP100K) returned on the trip vehicle odometer and enable the setting for manual MPG/LP100K.\n\nPull down keyboard to dismiss and cause data entry field to be recorded.\n\nLong press info circles to keep open, short press to auto dismiss.\n\nThere is an option in settings for a simplified use which allows you to enter the range from the vehicle trip settings, no OBDII needed.\n\nI looked into extracting the range as reported from \"mercedes.me\" but it is a cost item from \"Mercedes™\" which is financially prohibitive for this app.\n\nThe Widget will update about every 10 minutes depending on IOS widget budget, I've put a manual refresh button. IOS will limit to 40-70 refreshes daily. Widget can be added to CarPlay settings, refresh arrow and Connect/Disconnect are not available when vehicle is in motion. \n"
           }
         },
         "es" : {
@@ -1171,7 +1171,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "These OBD2 adapters have been tested and shown to work. This is not an endorsement of any particuler OBD2 adapter.\n\nvLinker MC+  BLE+Bluetooth\nVEEPeak OBD-II Scan Tool\n\nThese adapters are not currently working.\nDA 100 "
+            "value" : "These OBD2 adapters have been tested and shown to work. This is not an endorsement of any particuler OBD2 adapter.\n\nvLinker MC+  BLE+Bluetooth\nVEEPeak OBD-II Scan Tool\n\nThese adapters are not currently working.\nDA 100 \n\nConnection Issues:\n Connection failure may be the result of an unsupported OBDII adapter or a hung adapter (especially if it has connected previously). If you have a known working adapter and it won't connect try \"Restart App\" from settings or force quit the app and retry.\n\n"
           }
         },
         "es" : {
@@ -1737,6 +1737,12 @@
     },
     "Localization Setup" : {
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localization Setup"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1760,6 +1766,12 @@
     "LocalizationSetup" : {
       "extractionState" : "stale",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localization Setup"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -2053,6 +2065,19 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Intervalo de consulta"
+          }
+        }
+      }
+    },
+    "privacyPolicy" : {
+      "comment" : "Privacy Policy and Support for DRTE_Helper",
+      "extractionState" : "extracted_with_value",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "  Privacy Policy & Support for: DRTE_Helper\n\n  Effective Date: December 1, 2026\n  Privacy Policy\n\n  DRTE_Helper - (\"we,\" \"our,\" or \"us\") is developed by Steve Richards. We respect your privacy and are committed to protecting it.\n\n  No Data Collection: DRTE_Helper does not collect, store, transmit, or share any personal information, usage data, analytics, or device identifiers. Any information or settings you create within the app remain stored locally on your device and are never accessible to us.\n\n  Third-Party Services: This app does not use third-party analytics, advertising networks, or tracking SDKs.\n\n  Children’s Privacy: Because we do not collect any data, we do not knowingly collect personal information from anyone, including children under the age of 13.\n\n  Changes to This Policy: If we ever update this privacy policy, we will post the revised version on this page with an updated effective date.\n  \n  App Support & Contact:\n\n  If you have questions about this privacy policy, encounter a bug, or need support with DRTE_Helper, please contact us at:\n\n      Email: drte-support@devadu.com\n      Developer: Steve Richards\n\n      Https://github.com/strichards/DRTE_Helper\n"
           }
         }
       }
