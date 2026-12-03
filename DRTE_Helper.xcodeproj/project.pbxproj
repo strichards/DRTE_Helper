@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA163A4130C1D42700051E95 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = AA163A4030C1D42700051E95 /* README.md */; };
+		AA163A4230C1D42700051E95 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = AA163A4030C1D42700051E95 /* README.md */; };
 		AA6B355230A8EE16009F849D /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AA721066306EB5C30035213E /* SwiftOBD2 */; };
 		AA6B356C30A8F0FE009F849D /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AA6B356B30A8F0FE009F849D /* SwiftOBD2 */; };
 		AA7E259530AB5D4D00EF8D1A /* SwiftOBD2 in Frameworks */ = {isa = PBXBuildFile; productRef = AABBDFE43017DAA200261213 /* SwiftOBD2 */; };
@@ -28,6 +30,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		AA163A4030C1D42700051E95 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = DRTE_Helper/README.md; sourceTree = "<group>"; };
 		AA5711F0302664F8000FD611 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		AABBDFD13017BB5F00261213 /* DRTE_Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DRTE_Helper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DRTE_WidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -123,6 +126,7 @@
 		AABBDFC83017BB5F00261213 = {
 			isa = PBXGroup;
 			children = (
+				AA163A4030C1D42700051E95 /* README.md */,
 				AAFA478E30A8A82C0018B812 /* DRTE_WidgetExtension.entitlements */,
 				AABBDFD33017BB5F00261213 /* DRTE_Helper */,
 				AAFA477830A8A3720018B812 /* DRTE_Widget */,
@@ -240,11 +244,13 @@
 		AABBDFCF3017BB5F00261213 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				AA163A4130C1D42700051E95 /* README.md in Resources */,
 			);
 		};
 		AAFA477230A8A3720018B812 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				AA163A4230C1D42700051E95 /* README.md in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
