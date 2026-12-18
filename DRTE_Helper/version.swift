@@ -6,7 +6,7 @@
 
 //  Application information
 let ApplicationName = "DRTE_Helper"
-let Configuration = "Release"    // Configuration: Debug, Release, etc
+let Configuration = "Debug"    // Configuration: Debug, Release, etc
 let CopyrightName = "Steve Richards"
 let CopyrightYear = "2026"
 let Copyright = "Copyright \(CopyrightYear) by \(CopyrightName). All rights reserved."
@@ -19,9 +19,9 @@ let FullVersion = "1.0.0 (18)  (dirty)"
 //  Information about this build
 let BuildNumber = "18"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Thu Dec  3 16:16:22 UTC 2026"
+let BuildDate = "Fri Dec 18 20:50:09 UTC 2026"
 
 //  Environment version
-let XCODE_VERSION = "2720"
-let SDK_NAME = "iphoneos27.2"
+let XCODE_VERSION = "2730"
+let SDK_NAME = "iphoneos27.3"
 let DEPLOYMENT_TARGET = "17.0"

@@ -12,6 +12,7 @@ import SwiftOBD2
 import Observation
 import Foundation
 import AppIntents
+import CoreBluetooth
 
 
 
@@ -19,6 +20,7 @@ import AppIntents
 @main
 struct DRTE_HelperApp: App {
     @State private var appRestartID = UUID()
+
     @AppStorage("selectedLocaleIdentifier") private var selectedLocaleID: String = ""
     @AppStorage("selectedLanguageCode")     private var languageCode:     String = ""
     @AppStorage("selectedRegionCode")       private var regionCode:       String = ""
@@ -62,12 +64,13 @@ struct DRTE_HelperApp: App {
         let vm = ViewModel.shared
         let savedAutoResume = vm.autoResumeOBDII
         SetFromUserRestore(savedAutoResume)
-
+        obdDebug(" === Trace === In DRTE_HelperApp func: initializeAppIfNeeded()")
+        obdDebug(" vm.firstTimeInitialized: \(vm.firstTimeInitialized)   ")
         if !vm.firstTimeInitialized {
             vm.fueltankSize = 40.0
             vm.fueltankSizeOEM = 24.5
             vm.pollingInterval = 1
-         //   vm.useAlgorithm1 = false
+            vm.obTelemetryID = "NotSet"
             vm.firstTimeInitialized = true
         }
     }
@@ -88,9 +91,85 @@ public func SetFromUserRestore(_ setLocalBool: Bool) {
 
 extension EnvironmentValues {
     @Entry var restartApp: () -> Void = {}
+    
+ 
+
 }
 
-import SwiftUI
+//extension EnvironmentValues {
+//    @Entry var restartApp: () -> Void = {
+//        BluetoothManager.hardResetBluetoothStack()
+//    }
+//}
+
+
+
+class BluetoothManager: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
+    private var centralManager: CBCentralManager?
+    private var targetPeripheral: CBPeripheral?
+    private var lastKnownPeripheralUUID: UUID?
+    private let obdServiceUUID = CBUUID(string: "FFF0") // Replace with your adapter's service UUID
+
+    override init() {
+        super.init()
+        self.centralManager = CBCentralManager(delegate: self, queue: nil)
+    }
+
+    func hardResetBluetoothStack() {
+        // 1. Stop any active scanning
+        if centralManager?.isScanning == true {
+            centralManager?.stopScan()
+        }
+
+        // 2. Cancel existing connection and nil out delegates/references
+        if let peripheral = targetPeripheral {
+            peripheral.delegate = nil
+            centralManager?.cancelPeripheralConnection(peripheral)
+        }
+        targetPeripheral = nil
+
+        // 3. Tear down the central manager completely
+        centralManager?.delegate = nil
+        centralManager = nil
+
+        // 4. Re-initialize on a slight delay to let iOS clean up the session
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            guard let self = self else { return }
+            self.centralManager = CBCentralManager(delegate: self, queue: nil)
+        }
+    }
+
+    // MARK: - Required CBCentralManagerDelegate Method
+    func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        guard central.state == .poweredOn else { return }
+
+        if let uuid = lastKnownPeripheralUUID,
+           let peripheral = central.retrievePeripherals(withIdentifiers: [uuid]).first {
+            self.targetPeripheral = peripheral
+            self.targetPeripheral?.delegate = self
+            central.connect(peripheral, options: nil)
+        } else {
+            central.scanForPeripherals(withServices: [obdServiceUUID], options: nil)
+        }
+    }
+}
+
+
+
+
+
+
+
+#Preview("English") {
+    @Previewable
+    @State var viewModel = ViewModel()
+    ContentView()
+        .environment(viewModel)
+        .environment(\.locale, Locale(identifier: "en"))
+}
+
+
+// import SwiftUI
 
 //@main
 //struct MyApp: App {

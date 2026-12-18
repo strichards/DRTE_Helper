@@ -25,5 +25,5 @@ extension EnvironmentValues {
 //    DTE_Entry(date: .now, dte_SinceFill: 0.0, dte_SinceReset: 0.0, connectionState: false)
 ////    SimpleEntry(date: .now.addingTimeInterval(3600), emoji: "🤩")
 //}
-
+//
 

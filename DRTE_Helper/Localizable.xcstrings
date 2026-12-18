@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "     Fuel Rate Usage: " : {
       "localizations" : {
         "es" : {
@@ -44,6 +47,9 @@
           }
         }
       }
+    },
+    "   Message: %@. \n \n\nEither uninstall and then reinstall app, or Disconnect from OBD2, then go to Settings and Clear both Accumulators. Or do nothing but data may be incorrect, turn off Use Unique VehicleID in Settings." : {
+
     },
     " Connected " : {
       "comment" : "A label displayed when a device is connected.",
@@ -425,7 +431,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "\nPublic Link to Join via TestFlight:\nhttps://testflight.apple.com/join/Csx3uT1y\n\nChange Log:\n       Initial Release \n\nBuild 5:\n       Made default polling interval 1 second from 5\n\nBuild 6:\n       Modify Fuel Economy calculations to more closely reflect vechicle caclulations\n\nBuild 7:\n       Rework clear accumulators\n       Modify Polling to not corrupt connections status\n       Modify fuel economy algorithms to be somewhat more accurate\n       Change default polling interval back to 5 seconds\n       Lock out clear accumulator toggles when app actively polling\n\nBuild 8:\n       Fix refill tank clearing logic\n\nBuild 9:\n       More fuel economy algorithms tweaks & testing\n       Add new FuelEconomy algorithm based on time & distance\n\nBuild 10:\n       Change default polling interval back to 1 second\n       More complete implementation & testing of new FuelEconomy algorithm (2)\n\nBuild 11:\n       Rework internal code for newer Swift and performance optimazation\n\nBuild 12:\n       Add switch to select display data from algorithm 1 or 2\n       Algorithm 2 will be more accurate when app is only occasionally connected to OBD2.\n\nBuild 13:\n       Add support for Widget\n\nBuild 14:\n       Update Widget workings and significant updating of internals to accomodate widget updating and refresh\n \nBuild 15:\n       Replaced useMetric switch with localization  \n       Removed old FuelEconomy calculation algorithm\n       Initial setup for language localization\n       Code metric unit conversion\n \nBuild 16:\n       Complete localization and add translations\n       Support EN,FR,PT,ES translations\n       Update to version 1.0.0 and release\n       Use support email on support-drte@devadu.com\n\nBuild 17:\n       Added Privacy Policy\n\nBuild 18:\n       Add info about OBD2 connection retry\n       Change decimal field input cursor position\n \n \n\n\n"
+            "value" : "\nPublic Link to Join via TestFlight:\nhttps://testflight.apple.com/join/Csx3uT1y\n\nChange Log:\n       Initial Release \n\nBuild 5:\n       Made default polling interval 1 second from 5\n\nBuild 6:\n       Modify Fuel Economy calculations to more closely reflect vechicle caclulations\n\nBuild 7:\n       Rework clear accumulators\n       Modify Polling to not corrupt connections status\n       Modify fuel economy algorithms to be somewhat more accurate\n       Change default polling interval back to 5 seconds\n       Lock out clear accumulator toggles when app actively polling\n\nBuild 8:\n       Fix refill tank clearing logic\n\nBuild 9:\n       More fuel economy algorithms tweaks & testing\n       Add new FuelEconomy algorithm based on time & distance\n\nBuild 10:\n       Change default polling interval back to 1 second\n       More complete implementation & testing of new FuelEconomy algorithm (2)\n\nBuild 11:\n       Rework internal code for newer Swift and performance optimazation\n\nBuild 12:\n       Add switch to select display data from algorithm 1 or 2\n       Algorithm 2 will be more accurate when app is only occasionally connected to OBD2.\n\nBuild 13:\n       Add support for Widget\n\nBuild 14:\n       Update Widget workings and significant updating of internals to accomodate widget updating and refresh\n \nBuild 15:\n       Replaced useMetric switch with localization  \n       Removed old FuelEconomy calculation algorithm\n       Initial setup for language localization\n       Code metric unit conversion\n \nBuild 16:\n       Complete localization and add translations\n       Support EN,FR,PT,ES translations\n       Update to version 1.0.0 and release\n       Use support email on support-drte@devadu.com\n\nBuild 17:\n       Added Privacy Policy\n\nBuild 18:\n       Add info about OBD2 connection retry\n       Change decimal field input cursor position\n \nBuild 19:\n       Rewrite logic when tank is filled to reset accumulators\n       Clean up widget refresh timing\n       Add OBDII Adapter derived information to About screen\n       Changed to dynamic CAN/ISO protocol detection for ELM327\n       Revise and test Restart App for hung adapter, seems to work better now\n       Added check for a physical vehicleID to match app data vehicleID\n       Updated Privacy information to indicate storage of vehicleID in app\n       Added setting to not store vehicleID in app which eliminates verification check\n       Added lookup of vehicle via VIN using NHTS API (US Vehicles)\n       Removed setting for auto OBD2 reconnect\n\n \n\n\n"
           }
         },
         "es" : {
@@ -448,7 +454,11 @@
         }
       }
     },
+    "Acknowledge" : {
+
+    },
     "AFE: %@ | Count: %@ | Polling: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -477,6 +487,7 @@
       }
     },
     "AFE: %@ | Count: %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -573,6 +584,7 @@
       }
     },
     "Clear Fuel Economy Counters" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -593,6 +605,9 @@
           }
         }
       }
+    },
+    "Clear/Reset Fuel Economy Accumulators" : {
+
     },
     "Configuration" : {
       "comment" : "Title of the configuration intent.",
@@ -647,6 +662,7 @@
       }
     },
     "Connection State:  %@ " : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -735,6 +751,9 @@
           }
         }
       }
+    },
+    "Device/Data Mis-Match" : {
+
     },
     "Disconnect OBD-II" : {
       "localizations" : {
@@ -900,7 +919,11 @@
         }
       }
     },
+    "DTE: %@" : {
+
+    },
     "DTE: %@ | ~MPG: %lf  " : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -928,7 +951,18 @@
         }
       }
     },
+    "DTE: %@ | TotDist: %@ " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "DTE: %1$@ | TotDist: %2$@ "
+          }
+        }
+      }
+    },
     "Experimental - unimplemented - results unpredictable" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1285,6 +1319,19 @@
         }
       }
     },
+    "helpGetNHTSInfo" : {
+      "comment" : "Help text for getting vehicle make, model, and year from NHTS API.",
+      "extractionState" : "extracted_with_value",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Use NHTS API to identify Make, Mode, and Year of vehicle. Works for US only, turn off to stop access to external site. "
+          }
+        }
+      }
+    },
     "helpOEMTank" : {
       "comment" : "Help text for the OEM Fuel Tank size field.",
       "extractionState" : "extracted_with_value",
@@ -1448,7 +1495,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "AFE = Accumulated Fuel Economy   Count is number of times sample taken. AFE ÷ count to get avg. fuel economy.  "
+            "value" : "DTE: Distance to empty since reset NFE: Fuel Economy since reset (not localized)TotDist: Distance traveled since reset TotFuelused: amount of fuel used since reset NewFE: calculated fuel economy since reset using new aglorithm "
           }
         },
         "es" : {
@@ -1479,7 +1526,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "AFE: Accumulated Fuel Economy   Count: Number of times sample taken. FE: Fuel Economy Remain: Fuel remaining DTE: Distance to empty MPG: Miles per gallon  LPK: Liters per 100 kilometers"
+            "value" : "SFL: SavedFuelLevel used for clearing counts on fill SFD: SavedFuelDate date and time fuel level saved DTE: Distance to empty TotDist: distance since tank fill (or reset) TotFuelused: amount of fuel used since fill NFE: calculated fuel economy"
           }
         },
         "es" : {
@@ -1591,6 +1638,19 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Seleção do tipo de unidades para visualização ou cálculo: (desativado) para \"US MPG\", (ativado) para \"L/110K\" ou \"Imperial MPG\" para britânico. "
+          }
+        }
+      }
+    },
+    "helpUseUniqueID" : {
+      "comment" : "Help text for the use of a unique ID for the app.",
+      "extractionState" : "extracted_with_value",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Use and store a unique ID (not human readable) to be used to check if app data is for connected vehicle. Effective after next OBDII connection."
           }
         }
       }
@@ -1929,7 +1989,18 @@
         }
       }
     },
+    "NFE: TotDist: %@  | ToTFuelused: %@ | NewFE: %@ " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "NFE: TotDist: %1$@  | ToTFuelused: %2$@ | NewFE: %3$@ "
+          }
+        }
+      }
+    },
     "NFE: TotDist: %@  | ToTFuelused: %@ NewFE: %@ " : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -2048,6 +2119,7 @@
       }
     },
     "Polling Interval" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2069,6 +2141,12 @@
         }
       }
     },
+    "Polling Interval in Seconds" : {
+
+    },
+    "Polling: %@" : {
+
+    },
     "privacyPolicy" : {
       "comment" : "Privacy Policy and Support for DRTE_Helper",
       "extractionState" : "extracted_with_value",
@@ -2077,7 +2155,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "  Privacy Policy & Support for: DRTE_Helper\n\n  Effective Date: December 1, 2026\n  Privacy Policy\n\n  DRTE_Helper - (\"we,\" \"our,\" or \"us\") is developed by Steve Richards. We respect your privacy and are committed to protecting it.\n\n  No Data Collection: DRTE_Helper does not collect, store, transmit, or share any personal information, usage data, analytics, or device identifiers. Any information or settings you create within the app remain stored locally on your device and are never accessible to us.\n\n  Third-Party Services: This app does not use third-party analytics, advertising networks, or tracking SDKs.\n\n  Children’s Privacy: Because we do not collect any data, we do not knowingly collect personal information from anyone, including children under the age of 13.\n\n  Changes to This Policy: If we ever update this privacy policy, we will post the revised version on this page with an updated effective date.\n  \n  App Support & Contact:\n\n  If you have questions about this privacy policy, encounter a bug, or need support with DRTE_Helper, please contact us at:\n\n      Email: drte-support@devadu.com\n      Developer: Steve Richards\n\n      Https://github.com/strichards/DRTE_Helper\n"
+            "value" : "  Privacy Policy & Support for: DRTE_Helper\n\n  Effective Date: December 1, 2026\n  Privacy Policy\n\n  DRTE_Helper - (\"we,\" \"our,\" or \"us\") is developed by Steve Richards. We respect your privacy and are committed to protecting it.\n\n  Data Collection: DRTE_Helper does not collect, store, transmit, or share any personal information, usage data, analytics, or device identifiers. Any information or settings you create within the app remain stored locally on your device and are never accessible to us.\n  This app does make use of and store a unique vehicle ID which is used to verify the app data is from the current vehicle. You can turn this feature off in Settings in which case this check will not be made and nothing will be stored to uniquely identify the vehicle.\n\n  Third-Party Services: This app does not use third-party analytics, advertising networks, or tracking SDKs. This app does make use of \"https://vpic.nhtsa.dot.gov/\" to get vehicle Make, Model, and  ModelYear based on vehicle VIN. You can disable this access in Settings.\n\n\n\n  Children’s Privacy: Because we do not collect any data, we do not knowingly collect personal information from anyone, including children under the age of 13.\n\n  Changes to This Policy: If we ever update this privacy policy, we will post the revised version on this page with an updated effective date.\n  \n  App Support & Contact:\n\n  If you have questions about this privacy policy, encounter a bug, or need support with DRTE_Helper, please contact us at:\n\n      Email: drte-support@devadu.com\n      Developer: Steve Richards\n\n      Https://github.com/strichards/DRTE_Helper\n"
           }
         }
       }
@@ -2220,6 +2298,12 @@
         }
       }
     },
+    "SFD: %@" : {
+
+    },
+    "SFL: %@   | " : {
+
+    },
     "Simple Interface (No OBDII)" : {
       "localizations" : {
         "es" : {
@@ -2314,6 +2398,16 @@
         }
       }
     },
+    "ToTFuelused: %@ NewFE: %@ " : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "ToTFuelused: %1$@ NewFE: %2$@ "
+          }
+        }
+      }
+    },
     "Traveled Dist Since Reset: %@  " : {
       "localizations" : {
         "es" : {
@@ -2337,6 +2431,7 @@
       }
     },
     "Try to automatically resume OBDII session" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -2449,6 +2544,12 @@
           }
         }
       }
+    },
+    "Use NHTS Vehicle Info" : {
+
+    },
+    "Use Unique VehicleID" : {
+
     },
     "Vehicle Speed %@: %@ " : {
       "localizations" : {

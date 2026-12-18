@@ -30,7 +30,7 @@ struct RefreshWidgetIntent: AppIntent {
         // 1. Modify or fetch your updated data here (e.g., via App Groups or UserDefaults)
 
         // 2. Ask WidgetKit to reload the widget timeline
-        WidgetCenter.shared.reloadTimelines(ofKind: "YourWidgetKind")
+        WidgetCenter.shared.reloadAllTimelines()
 
         return .result()
     }
@@ -42,9 +42,10 @@ struct RunMainAppFunctionIntent: AppIntent {
      
     static var title: LocalizedStringResource = "Run Main App Function"
     static var openAppWhenRun: Bool = true
+    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     #if MAIN_APP
-    // Automatically retrieves the DataStore instance registered in MyApp.init()
+ // Automatically retrieves the DataStore instance registered in MyApp.init()
  //   @Dependency
  //   private var dataStore: DataStore
     #endif
