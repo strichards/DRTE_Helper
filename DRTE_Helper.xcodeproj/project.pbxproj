@@ -18,6 +18,10 @@
 		AAA70B7730D721A6002809A2 /* License.md in Resources */ = {isa = PBXBuildFile; fileRef = AAA70B7530D721A6002809A2 /* License.md */; };
 		AAC06C3530CC4A16003E2B9D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AAC06C3430CC4A16003E2B9D /* PrivacyInfo.xcprivacy */; };
 		AAC06C3630CC4A16003E2B9D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AAC06C3430CC4A16003E2B9D /* PrivacyInfo.xcprivacy */; };
+		AAF0AF6D30D72FF200B07FE5 /* PrivacyPolicy.md in Resources */ = {isa = PBXBuildFile; fileRef = AAF0AF6C30D72FF200B07FE5 /* PrivacyPolicy.md */; };
+		AAF0AF6E30D72FF200B07FE5 /* PrivacyPolicy.md in Resources */ = {isa = PBXBuildFile; fileRef = AAF0AF6C30D72FF200B07FE5 /* PrivacyPolicy.md */; };
+		AAF0AF7030D7301A00B07FE5 /* Readme.md in Resources */ = {isa = PBXBuildFile; fileRef = AAF0AF6F30D7301A00B07FE5 /* Readme.md */; };
+		AAF0AF7130D7301A00B07FE5 /* Readme.md in Resources */ = {isa = PBXBuildFile; fileRef = AAF0AF6F30D7301A00B07FE5 /* Readme.md */; };
 		AAFA477630A8A3720018B812 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AAFA477530A8A3720018B812 /* WidgetKit.framework */; };
 		AAFA477730A8A3720018B812 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA5711F0302664F8000FD611 /* SwiftUI.framework */; };
 		AAFA478430A8A3720018B812 /* DRTE_WidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -42,6 +46,8 @@
 		AAA70B7530D721A6002809A2 /* License.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = License.md; path = DRTE_Helper/License.md; sourceTree = "<group>"; };
 		AABBDFD13017BB5F00261213 /* DRTE_Helper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DRTE_Helper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AAC06C3430CC4A16003E2B9D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AAF0AF6C30D72FF200B07FE5 /* PrivacyPolicy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PrivacyPolicy.md; sourceTree = "<group>"; };
+		AAF0AF6F30D7301A00B07FE5 /* Readme.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Readme.md; sourceTree = "<group>"; };
 		AAFA477430A8A3720018B812 /* DRTE_WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DRTE_WidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AAFA477530A8A3720018B812 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		AAFA478E30A8A82C0018B812 /* DRTE_WidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DRTE_WidgetExtension.entitlements; sourceTree = "<group>"; };
@@ -135,11 +141,13 @@
 		AABBDFC83017BB5F00261213 = {
 			isa = PBXGroup;
 			children = (
+				AAF0AF6F30D7301A00B07FE5 /* Readme.md */,
+				AAF0AF6C30D72FF200B07FE5 /* PrivacyPolicy.md */,
+				AAFA478E30A8A82C0018B812 /* DRTE_WidgetExtension.entitlements */,
 				AAA70B6F30D71EDA002809A2 /* Copyright.md */,
 				AAA70B7530D721A6002809A2 /* License.md */,
-				AAC06C3430CC4A16003E2B9D /* PrivacyInfo.xcprivacy */,
 				AA163A4030C1D42700051E95 /* Readme.md */,
-				AAFA478E30A8A82C0018B812 /* DRTE_WidgetExtension.entitlements */,
+				AAC06C3430CC4A16003E2B9D /* PrivacyInfo.xcprivacy */,
 				AABBDFD33017BB5F00261213 /* DRTE_Helper */,
 				AAFA477830A8A3720018B812 /* DRTE_Widget */,
 				AA5711ED302664F8000FD611 /* Frameworks */,
@@ -258,6 +266,8 @@
 			files = (
 				AAC06C3630CC4A16003E2B9D /* PrivacyInfo.xcprivacy in Resources */,
 				AAA70B7730D721A6002809A2 /* License.md in Resources */,
+				AAF0AF7030D7301A00B07FE5 /* Readme.md in Resources */,
+				AAF0AF6E30D72FF200B07FE5 /* PrivacyPolicy.md in Resources */,
 				AAA70B7030D71EDA002809A2 /* Copyright.md in Resources */,
 				AA163A4130C1D42700051E95 /* Readme.md in Resources */,
 			);
@@ -267,6 +277,8 @@
 			files = (
 				AAC06C3530CC4A16003E2B9D /* PrivacyInfo.xcprivacy in Resources */,
 				AAA70B7630D721A6002809A2 /* License.md in Resources */,
+				AAF0AF7130D7301A00B07FE5 /* Readme.md in Resources */,
+				AAF0AF6D30D72FF200B07FE5 /* PrivacyPolicy.md in Resources */,
 				AAA70B7130D71EDA002809A2 /* Copyright.md in Resources */,
 				AA163A4230C1D42700051E95 /* Readme.md in Resources */,
 			);
