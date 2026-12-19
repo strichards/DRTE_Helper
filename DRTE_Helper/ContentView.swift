@@ -2778,7 +2778,7 @@ var privacyPolicy: LocalizedStringResource {
     defaultValue: """
     Privacy Policy & Support for: DRTE_Helper
 
-    Effective Date: December 1, 2026
+    Effective Date: December 18, 2026
     Privacy Policy
 
     DRTE_Helper - ("we," "our," or "us") is developed by Steve Richards. We respect your privacy and are committed to protecting it.
