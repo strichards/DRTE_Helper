@@ -7,7 +7,7 @@ DRTE_Helper - ("we," "our," or "us") is developed by Steve Richards. We respect 
 
 **No Data Collection**
 DRTE_Helper does not collect, store, transmit, or share any personal information, usage data, analytics, or device identifiers. Any information or settings you create within the app remain stored locally on your device and are never accessible to us. 
-This app does make use of and store a unique vehicle ID which is used to verify the app data is from the current vehicle. You can turn this feature off in Settings in which case this check will not be made and nothing will be stored to uniquely identify the vehicle.
+This app does make use of and store a unique vehicle ID which is used to verify that the app data is from the current vehicle. You can turn this feature off in Settings which will stop this check and nothing will be stored to uniquely identify the vehicle.
   
 
 **Third-Party Services**
