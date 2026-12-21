@@ -19,7 +19,7 @@ let FullVersion = "1.0.1 (19)  (dirty)"
 //  Information about this build
 let BuildNumber = "19"    // Increment this by changing CFBundleVersion in app plist.
 let BuildHash = "(dirty)"        // git commit hash (dirty if not checked in)
-let BuildDate = "Sat Dec 19 17:45:21 UTC 2026"
+let BuildDate = "Mon Dec 21 19:36:31 UTC 2026"
 
 //  Environment version
 let XCODE_VERSION = "2730"

@@ -2,25 +2,44 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      }
     },
     "     Fuel Rate Usage: " : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     Consumo de combustible: "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     Débit de carburant : "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     Consumo de combustível: "
           }
         }
@@ -30,26 +49,45 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     Consumo de combustible:  N/D  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     Débit de carburant :  N/D  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     Consumo de combustível:  N/D  "
           }
         }
       }
     },
     "   Message: %@. \n \n\nEither uninstall and then reinstall app, or Disconnect from OBD2, then go to Settings and Clear both Accumulators. Or do nothing but data may be incorrect, turn off Use Unique VehicleID in Settings." : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "   Mensaje: %@.\n\n\n Desinstala y vuelve a instalar la app, o desconéctate del OBD2, ve a Ajustes y borra ambos acumuladores. También puedes no hacer nada, pero los datos pueden ser incorrectos; desactiva «Usar ID único del vehículo» en Ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message : %@.\n\n\nDésinstallez puis réinstallez l'application, ou déconnectez-vous de l'OBD2, puis allez dans Réglages et effacez les deux accumulateurs. Vous pouvez aussi ne rien faire, mais les données risquent d'être incorrectes : désactivez « Utiliser l'identifiant unique du véhicule » dans Réglages."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "  Mensagem: %@.\n\n\nDesinstale e reinstale o aplicativo, ou desconecte do OBD2, vá em Ajustes e limpe os dois acumuladores. Você também pode não fazer nada, mas os dados podem ficar incorretos; desative «Usar ID exclusivo do veículo» em Ajustes."
+          }
+        }
+      }
     },
     " Connected " : {
       "comment" : "A label displayed when a device is connected.",
@@ -81,19 +119,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " Entrada manual de autonomía (DRTE): "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " Saisie manuelle DRTE : "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " Introdução manual DRTE: "
           }
         }
@@ -105,19 +143,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " Autonomía desde repostaje: "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " DRTE depuis le plein : "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " DRTE desde o abastecimento: "
           }
         }
@@ -133,19 +171,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " LPH: %1$@   GPH: %2$@   IGPH: %3$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " LPH : %1$@   GPH : %2$@   IGPH : %3$@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : " LPH: %1$@   GPH: %2$@   IGPH: %3$@"
           }
         }
@@ -179,19 +217,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@"
           }
         }
@@ -209,19 +247,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@\n%2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@\n%2$@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@\n%2$@"
           }
         }
@@ -231,19 +269,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@ "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@ "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@ "
           }
         }
@@ -253,19 +291,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@  "
           }
         }
@@ -283,19 +321,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ %2$lld "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ %2$lld "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ %2$lld "
           }
         }
@@ -305,19 +343,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@ restante:  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@ restant :  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%@ restante:  "
           }
         }
@@ -333,19 +371,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ desde repostaje: %2$@  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ depuis le plein : %2$@  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ desde o abastecimento: %2$@  "
           }
         }
@@ -361,19 +399,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ desde reinicio: %2$@  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ depuis la réinitialisation : %2$@  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%1$@ desde a reposição: %2$@  "
           }
         }
@@ -383,19 +421,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%llds"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%llds"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "%llds"
           }
         }
@@ -405,19 +443,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Acerca de"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "À propos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Sobre"
           }
         }
@@ -431,86 +469,47 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "\nPublic Link to Join via TestFlight:\nhttps://testflight.apple.com/join/Csx3uT1y\n\nChange Log:\n       Initial Release \n\nBuild 5:\n       Made default polling interval 1 second from 5\n\nBuild 6:\n       Modify Fuel Economy calculations to more closely reflect vechicle caclulations\n\nBuild 7:\n       Rework clear accumulators\n       Modify Polling to not corrupt connections status\n       Modify fuel economy algorithms to be somewhat more accurate\n       Change default polling interval back to 5 seconds\n       Lock out clear accumulator toggles when app actively polling\n\nBuild 8:\n       Fix refill tank clearing logic\n\nBuild 9:\n       More fuel economy algorithms tweaks & testing\n       Add new FuelEconomy algorithm based on time & distance\n\nBuild 10:\n       Change default polling interval back to 1 second\n       More complete implementation & testing of new FuelEconomy algorithm (2)\n\nBuild 11:\n       Rework internal code for newer Swift and performance optimazation\n\nBuild 12:\n       Add switch to select display data from algorithm 1 or 2\n       Algorithm 2 will be more accurate when app is only occasionally connected to OBD2.\n\nBuild 13:\n       Add support for Widget\n\nBuild 14:\n       Update Widget workings and significant updating of internals to accomodate widget updating and refresh\n \nBuild 15:\n       Replaced useMetric switch with localization  \n       Removed old FuelEconomy calculation algorithm\n       Initial setup for language localization\n       Code metric unit conversion\n \nBuild 16:\n       Complete localization and add translations\n       Support EN,FR,PT,ES translations\n       Update to version 1.0.0 and release\n       Use support email on support-drte@devadu.com\n\nBuild 17:\n       Added Privacy Policy\n\nBuild 18:\n       Add info about OBD2 connection retry\n       Change decimal field input cursor position\n \nBuild 19:\n       Rewrite logic when tank is filled to reset accumulators\n       Clean up widget refresh timing\n       Add OBDII Adapter derived information to About screen\n       Changed to dynamic CAN/ISO protocol detection for ELM327\n       Revise and test Restart App for hung adapter, seems to work better now\n       Added check for a physical vehicleID to match app data vehicleID\n       Updated Privacy information to indicate storage of vehicleID in app\n       Added setting to not store vehicleID in app which eliminates verification check\n       Added lookup of vehicle via VIN using NHTS API (US Vehicles)\n       Removed setting for auto OBD2 reconnect\n\n \n\n\n"
+            "value" : "\nPublic Link to Join via TestFlight:\nhttps://testflight.apple.com/join/Csx3uT1y\n\nChange Log:\n       Initial Release \n\nBuild 5:\n       Made default polling interval 1 second from 5\n\nBuild 6:\n       Modify Fuel Economy calculations to more closely reflect vechicle caclulations\n\nBuild 7:\n       Rework clear accumulators\n       Modify Polling to not corrupt connections status\n       Modify fuel economy algorithms to be somewhat more accurate\n       Change default polling interval back to 5 seconds\n       Lock out clear accumulator toggles when app actively polling\n\nBuild 8:\n       Fix refill tank clearing logic\n\nBuild 9:\n       More fuel economy algorithms tweaks & testing\n       Add new FuelEconomy algorithm based on time & distance\n\nBuild 10:\n       Change default polling interval back to 1 second\n       More complete implementation & testing of new FuelEconomy algorithm (2)\n\nBuild 11:\n       Rework internal code for newer Swift and performance optimazation\n\nBuild 12:\n       Add switch to select display data from algorithm 1 or 2\n       Algorithm 2 will be more accurate when app is only occasionally connected to OBD2.\n\nBuild 13:\n       Add support for Widget\n\nBuild 14:\n       Update Widget workings and significant updating of internals to accomodate widget updating and refresh\n \nBuild 15:\n       Replaced useMetric switch with localization  \n       Removed old FuelEconomy calculation algorithm\n       Initial setup for language localization\n       Code metric unit conversion\n \nBuild 16:\n       Complete localization and add translations\n       Support EN,FR,PT,ES translations\n       Update to version 1.0.0 and release\n       Use support email on support-drte@devadu.com\n\nBuild 17:\n       Added Privacy Policy\n\nBuild 18:\n       Add info about OBD2 connection retry\n       Change decimal field input cursor position\n \nBuild 19:\n       Rewrite logic when tank is filled to reset accumulators\n       Clean up widget refresh timing\n       Add OBDII Adapter derived information to About screen\n       Changed to dynamic CAN/ISO protocol detection for ELM327\n       Revise and test Restart App for hung adapter, seems to work better now\n       Added check for a physical vehicleID to match app data vehicleID\n       Updated Privacy information to indicate storage of vehicleID in app\n       Added setting to not store vehicleID in app which eliminates verification check\n       Added lookup of vehicle via VIN using NHTS API (US Vehicles)\n       Removed setting for auto OBD2 reconnect\n\nBuild 20:\n       Refresh translations\n\n \n\n\n"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "\nEnlace público para unirse mediante TestFlight:\napple.com\n\nRegistro de cambios:\n       Versión inicial\n\nCompilación 5:\n       Se cambió el intervalo de consulta predeterminado de 5 a 1 segundo\n\nCompilación 6:\n       Se modificaron los cálculos de consumo de combustible para reflejar con mayor precisión los cálculos del vehículo\n\nCompilación 7:\n       Se rediseñó el borrado de acumuladores\n       Se modificó la consulta para no corromper el estado de conexión\n       Se ajustaron los algoritmos de consumo de combustible para mayor precisión\n       Se volvió a cambiar el intervalo de consulta predeterminado a 5 segundos\n       Se bloquearon los controles de borrado de acumuladores mientras la app consulta activamente\n\nCompilación 8:\n       Se corrigió la lógica de borrado al repostar el depósito\n\nCompilación 9:\n       Más ajustes y pruebas de algoritmos de consumo de combustible\n       Se añadió un nuevo algoritmo de consumo basado en tiempo y distancia\n\nCompilación 10:\n       Se volvió a cambiar el intervalo de consulta predeterminado a 1 segundo\n       Implementación y pruebas más completas del nuevo algoritmo de consumo (2)\n\nCompilación 11:\n       Se reestructuró el código interno para versiones más recientes de Swift y optimización del rendimiento\n\nCompilación 12:\n       Se añadió un interruptor para seleccionar los datos del algoritmo 1 o 2\n       El algoritmo 2 será más preciso cuando la app se conecte solo ocasionalmente al OBD2.\n\nCompilación 13:\n       Se añadió compatibilidad con widgets\n\nCompilación 14:\n       Se actualizó el funcionamiento del widget y se realizaron mejoras internas importantes para su actualización\n\nCompilación 15:\n       Se reemplazó el interruptor useMetric por la localización\n       Se eliminó el antiguo algoritmo de cálculo de consumo de combustible\n       Configuración inicial para la localización de idiomas\n       Conversión de unidades métricas en el código\n"
+            "state" : "translated",
+            "value" : "\nEnlace público para unirse mediante TestFlight:\napple.com\n\nRegistro de cambios:\n       Versión inicial\n\nCompilación 5:\n       Se cambió el intervalo de consulta predeterminado de 5 a 1 segundo\n\nCompilación 6:\n       Se modificaron los cálculos de consumo de combustible para reflejar con mayor precisión los cálculos del vehículo\n\nCompilación 7:\n       Se rediseñó el borrado de acumuladores\n       Se modificó la consulta para no corromper el estado de conexión\n       Se ajustaron los algoritmos de consumo de combustible para mayor precisión\n       Se volvió a cambiar el intervalo de consulta predeterminado a 5 segundos\n       Se bloquearon los controles de borrado de acumuladores mientras la app consulta activamente\n\nCompilación 8:\n       Se corrigió la lógica de borrado al repostar el depósito\n\nCompilación 9:\n       Más ajustes y pruebas de algoritmos de consumo de combustible\n       Se añadió un nuevo algoritmo de consumo basado en tiempo y distancia\n\nCompilación 10:\n       Se volvió a cambiar el intervalo de consulta predeterminado a 1 segundo\n       Implementación y pruebas más completas del nuevo algoritmo de consumo (2)\n\nCompilación 11:\n       Se reestructuró el código interno para versiones más recientes de Swift y optimización del rendimiento\n\nCompilación 12:\n       Se añadió un interruptor para seleccionar los datos del algoritmo 1 o 2\n       El algoritmo 2 será más preciso cuando la app se conecte solo ocasionalmente al OBD2.\n\nCompilación 13:\n       Se añadió compatibilidad con widgets\n\nCompilación 14:\n       Se actualizó el funcionamiento del widget y se realizaron mejoras internas importantes para su actualización\n\nCompilación 15:\n       Se reemplazó el interruptor useMetric por la localización\n       Se eliminó el antiguo algoritmo de cálculo de consumo de combustible\n       Configuración inicial para la localización de idiomas\n       Conversión de unidades métricas en el código\n\nCompilación 16:\n• Localización completa y adición de traducciones\n• Soporte para traducciones EN, FR, PT, ES\n• Actualización a la versión 1.0.0 y lanzamiento\n• Uso del correo electrónico de soporte: support-drte@devadu.com\n\nCompilación 17:\n• Política de privacidad añadida\n\nCompilación 18:\n• Información añadida sobre el reintento de conexión OBD2\n• Cambio en la posición del cursor de entrada en el campo decimal\n\nCompilación 19:\n• Reescritura de la lógica al llenar el tanque para reiniciar los acumuladores\n• Optimización del tiempo de actualización de los widgets\n• Información derivada del adaptador OBDII añadida a la pantalla «Acerca de»\n• Cambio a detección dinámica de protocolo CAN/ISO para ELM327\n• Revisión y prueba de «Reiniciar aplicación» para adaptadores bloqueados (ahora parece funcionar mejor)\n• Comprobación añadida de un ID físico del vehículo para que coincida con el vehicleID de los datos de la aplicación\n• Información de privacidad actualizada para indicar el almacenamiento del vehicleID en la aplicación\n• Ajuste añadido para no almacenar el vehicleID en la aplicación, lo que elimina la comprobación de verificación\n• Búsqueda de vehículos añadida mediante VIN usando la API de la NHTSA (vehículos de EE. UU.)\n• Ajuste de reconexión automática OBD2 eliminado\n\nCompilación 20:\nActualizar traducciones"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lien public pour rejoindre via TestFlight : apple.com\n\nJournal des modifications :\nVersion initiale\n\nBuild 5 :\n• Passage de l'intervalle d'interrogation (polling) par défaut de 5 à 1 seconde\n\nBuild 6 :\n• Modification des calculs de consommation de carburant pour refléter plus fidèlement ceux du véhicule\n\nBuild 7 :\n• Refonte de la réinitialisation des accumulateurs\n• Modification de l'interrogation (polling) pour ne pas corrompre l'état de la connexion\n• Modification des algorithmes de consommation de carburant pour une précision légèrement accrue\n• Retour de l'intervalle d'interrogation par défaut à 5 secondes\n• Verrouillage des boutons de réinitialisation des accumulateurs lorsque l'application interroge activement les données\n\nBuild 8 :\n• Correction de la logique de réinitialisation lors du plein de carburant\n\nBuild 9 :\n• Ajustements et tests supplémentaires des algorithmes de consommation de carburant\n• Ajout d'un nouvel algorithme de consommation de carburant (FuelEconomy) basé sur le temps et la distance\n\nBuild 10 :\n• Retour de l'intervalle d'interrogation par défaut à 1 seconde\n• Implémentation plus complète et tests du nouvel algorithme de consommation de carburant (2)\n\nBuild 11 :\n• Refonte du code interne pour les versions plus récentes de Swift et optimisation des performances\n\nBuild 12 :\n• Ajout d'un sélecteur pour afficher les données de l'algorithme 1 ou 2\n• L'algorithme 2 sera plus précis lorsque l'application n'est connectée qu'occasionnellement à l'OBD2\n\nBuild 13 :\n• Ajout de la prise en charge des widgets\n\nBuild 14 :\n• Mise à jour du fonctionnement des widgets et refonte importante des composants internes pour prendre en charge la mise à jour et l'actualisation des widgets\n\nBuild 15 :\n• Remplacement du commutateur « useMetric » par la localisation régionale\n• Suppression de l'ancien algorithme de calcul de consommation de carburant\n• Configuration initiale de la localisation linguistique\n• Conversion des unités métriques dans le code"
+            "state" : "translated",
+            "value" : "Lien public pour rejoindre via TestFlight : apple.com\n\nJournal des modifications :\nVersion initiale\n\nBuild 5 :\n• Passage de l'intervalle d'interrogation (polling) par défaut de 5 à 1 seconde\n\nBuild 6 :\n• Modification des calculs de consommation de carburant pour refléter plus fidèlement ceux du véhicule\n\nBuild 7 :\n• Refonte de la réinitialisation des accumulateurs\n• Modification de l'interrogation (polling) pour ne pas corrompre l'état de la connexion\n• Modification des algorithmes de consommation de carburant pour une précision légèrement accrue\n• Retour de l'intervalle d'interrogation par défaut à 5 secondes\n• Verrouillage des boutons de réinitialisation des accumulateurs lorsque l'application interroge activement les données\n\nBuild 8 :\n• Correction de la logique de réinitialisation lors du plein de carburant\n\nBuild 9 :\n• Ajustements et tests supplémentaires des algorithmes de consommation de carburant\n• Ajout d'un nouvel algorithme de consommation de carburant (FuelEconomy) basé sur le temps et la distance\n\nBuild 10 :\n• Retour de l'intervalle d'interrogation par défaut à 1 seconde\n• Implémentation plus complète et tests du nouvel algorithme de consommation de carburant (2)\n\nBuild 11 :\n• Refonte du code interne pour les versions plus récentes de Swift et optimisation des performances\n\nBuild 12 :\n• Ajout d'un sélecteur pour afficher les données de l'algorithme 1 ou 2\n• L'algorithme 2 sera plus précis lorsque l'application n'est connectée qu'occasionnellement à l'OBD2\n\nBuild 13 :\n• Ajout de la prise en charge des widgets\n\nBuild 14 :\n• Mise à jour du fonctionnement des widgets et refonte importante des composants internes pour prendre en charge la mise à jour et l'actualisation des widgets\n\nBuild 15 :\n• Remplacement du commutateur « useMetric » par la localisation régionale\n• Suppression de l'ancien algorithme de calcul de consommation de carburant\n• Configuration initiale de la localisation linguistique\n• Conversion des unités métriques dans le code\n\nBuild 16 :\n• Localisation complète et ajout des traductions\n• Prise en charge des traductions EN, FR, PT, ES\n• Mise à jour vers la version 1.0.0 et publication\n• Utilisation de l'e-mail d'assistance : support-drte@devadu.com\n\nBuild 17 :\n• Ajout de la politique de confidentialité\n\nBuild 18 :\n• Ajout d'informations concernant la nouvelle tentative de connexion OBD2\n• Modification de la position du curseur de saisie dans le champ décimal\n\nBuild 19 :\n• Réécriture de la logique lors du plein du réservoir pour réinitialiser les accumulateurs\n• Optimisation du délai d'actualisation des widgets\n• Ajout d'informations dérivées de l'adaptateur OBDII à l'écran « À propos »\n• Passage à la détection dynamique du protocole CAN/ISO pour ELM327\n• Révision et test du redémarrage de l'application pour les adaptateurs bloqués (fonctionne mieux désormais)\n• Ajout d'une vérification d'un identifiant physique du véhicule pour correspondre à l'identifiant (vehicleID) des données de l'application\n• Mise à jour des informations de confidentialité pour indiquer le stockage du vehicleID dans l'application\n• Ajout d'un paramètre permettant de ne pas stocker le vehicleID dans l'application, ce qui supprime la vérification\n• Ajout de la recherche de véhicule par numéro de série (VIN) via l'API NHTSA (véhicules américains)\n• Suppression du paramètre de reconnexion automatique OBD2\n\nBuild 20 :\nActualiser les traductions"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "\nLigação pública para aderir via TestFlight:\napple.com\n\nRegisto de alterações:\n       Lançamento inicial\n\nCompilação 5:\n       Intervalo de consulta predefinido alterado de 5 para 1 segundo\n\nCompilação 6:\n       Cálculos de consumo de combustível modificados para refletir com maior exatidão os cálculos do veículo\n\nCompilação 7:\n       Reformulação da limpeza dos acumuladores\n       Consulta modificada para não corromper o estado da ligação\n       Algoritmos de consumo de combustível ajustados para maior precisão\n       Intervalo de consulta predefinido reposto para 5 segundos\n       Controlos de limpeza de acumuladores bloqueados durante a consulta ativa\n\nCompilação 8:\n       Correção da lógica de limpeza ao atestar o depósito\n\nCompilação 9:\n       Mais ajustes e testes aos algoritmos de consumo de combustível\n       Adicionado novo algoritmo de consumo baseado no tempo e na distância\n\nCompilação 10:\n       Intervalo de consulta predefinido reposto para 1 segundo\n       Implementação e testes mais completos do novo algoritmo de consumo (2)\n\nCompilação 11:\n       Código interno reestruturado para versões mais recentes do Swift e otimização de desempenho\n\nCompilação 12:\n       Adicionado seletor para apresentar dados do algoritmo 1 ou 2\n       O algoritmo 2 será mais preciso quando a aplicação estiver ligada apenas ocasionalmente ao OBD2.\n\nCompilação 13:\n       Adicionado suporte para widget\n\nCompilação 14:\n       Atualização do funcionamento do widget e melhorias internas significativas para suportar a atualização do widget\n\nCompilação 15:\n       Interruptor useMetric substituído pela localização\n       Removido o algoritmo antigo de cálculo de consumo de combustível\n       Configuração inicial para localização de idiomas\n       Conversão de unidades métricas no código\n"
+            "state" : "translated",
+            "value" : "\nLigação pública para aderir via TestFlight:\napple.com\n\nRegisto de alterações:\n       Lançamento inicial\n\nCompilação 5:\n       Intervalo de consulta predefinido alterado de 5 para 1 segundo\n\nCompilação 6:\n       Cálculos de consumo de combustível modificados para refletir com maior exatidão os cálculos do veículo\n\nCompilação 7:\n       Reformulação da limpeza dos acumuladores\n       Consulta modificada para não corromper o estado da ligação\n       Algoritmos de consumo de combustível ajustados para maior precisão\n       Intervalo de consulta predefinido reposto para 5 segundos\n       Controlos de limpeza de acumuladores bloqueados durante a consulta ativa\n\nCompilação 8:\n       Correção da lógica de limpeza ao atestar o depósito\n\nCompilação 9:\n       Mais ajustes e testes aos algoritmos de consumo de combustível\n       Adicionado novo algoritmo de consumo baseado no tempo e na distância\n\nCompilação 10:\n       Intervalo de consulta predefinido reposto para 1 segundo\n       Implementação e testes mais completos do novo algoritmo de consumo (2)\n\nCompilação 11:\n       Código interno reestruturado para versões mais recentes do Swift e otimização de desempenho\n\nCompilação 12:\n       Adicionado seletor para apresentar dados do algoritmo 1 ou 2\n       O algoritmo 2 será mais preciso quando a aplicação estiver ligada apenas ocasionalmente ao OBD2.\n\nCompilação 13:\n       Adicionado suporte para widget\n\nCompilação 14:\n       Atualização do funcionamento do widget e melhorias internas significativas para suportar a atualização do widget\n\nCompilação 15:\n       Interruptor useMetric substituído pela localização\n       Removido o algoritmo antigo de cálculo de consumo de combustível\n       Configuração inicial para localização de idiomas\n       Conversão de unidades métricas no código\n\nCompilação 16:\n• Localização completa e adição de traduções\n• Suporte para traduções EN, FR, PT, ES\n• Atualização para a versão 1.0.0 e lançamento\n• Uso do e-mail de suporte: support-drte@devadu.com\n\nCompilação 17:\n• Política de Privacidade adicionada\n\nCompilação 18:\n• Adicionadas informações sobre a nova tentativa de conexão OBD2\n• Alterada a posição do cursor de entrada no campo decimal\n\nCompilação  19:\n• Reescrita da lógica ao encher o tanque para redefinir os acumuladores\n• Otimização do tempo de atualização dos widgets\n• Adicionadas informações derivadas do adaptador OBDII à tela «Sobre»\n• Alteração para detecção dinâmica de protocolo CAN/ISO para ELM327\n• Revisão e teste de «Reiniciar aplicativo» para adaptadores travados (parece funcionar melhor agora)\n• Adicionada verificação de um ID físico do veículo para corresponder ao vehicleID dos dados do aplicativo\n• Informações de privacidade atualizadas para indicar o armazenamento do vehicleID no aplicativo\n• Adicionada configuração para não armazenar o vehicleID no aplicativo, o que elimina a verificação\n• Adicionada consulta de veículo via VIN usando a API NHTSA (veículos dos EUA)\n• Removida a configuração de reconexão automática OBD2\n\nCompilação 20:\nAtualizar traduções\n"
           }
         }
       }
     },
     "Acknowledge" : {
-
-    },
-    "AFE: %@ | Count: %@ | Polling: %@" : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "AFE: %1$@ | Count: %2$@ | Polling: %3$@"
-          }
-        },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AFE: %1$@ | Conteo: %2$@ | Consulta: %3$@"
+            "state" : "translated",
+            "value" : "Reconocer"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AFE : %1$@ | Total : %2$@ | Interrogation : %3$@"
+            "state" : "translated",
+            "value" : "Reconnaître"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AFE: %1$@ | Contagem: %2$@ | Consulta: %3$@"
-          }
-        }
-      }
-    },
-    "AFE: %@ | Count: %lld" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "AFE: %1$@ | Count: %2$lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AFE: %1$@ | Conteo: %2$lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AFE : %1$@ | Total : %2$lld"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "AFE: %1$@ | Contagem: %2$lld"
+            "state" : "translated",
+            "value" : "Reconhecer"
           }
         }
       }
@@ -519,19 +518,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Todos los campos calculados son aproximaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Tous les champs calculés sont des approximations"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Todos os campos calculados são aproximações"
           }
         }
@@ -543,19 +542,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Idioma de la app"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Langue de l'app"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Idioma da aplicação"
           }
         }
@@ -565,49 +564,45 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Borrar acumuladores desde el repostaje"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Effacer les accumulateurs depuis le plein"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Limpar acumuladores desde o abastecimento"
           }
         }
       }
     },
-    "Clear Fuel Economy Counters" : {
-      "extractionState" : "stale",
+    "Clear/Reset Fuel Economy Accumulators" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Borrar contadores de consumo"
+            "state" : "translated",
+            "value" : "Borrar/Restablecer acumuladores de economía de combustible "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Effacer les compteurs de consommation"
+            "state" : "translated",
+            "value" : "Effacer/Réinitialiser les accumulateurs de consommation de carburant"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Limpar contadores de consumo"
+            "state" : "translated",
+            "value" : "Limpar/Redefinir acumuladores de economia de consumo de combustível "
           }
         }
       }
-    },
-    "Clear/Reset Fuel Economy Accumulators" : {
-
     },
     "Configuration" : {
       "comment" : "Title of the configuration intent.",
@@ -615,19 +610,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Configuración"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Configuration"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Configuração"
           }
         }
@@ -661,46 +656,23 @@
         }
       }
     },
-    "Connection State:  %@ " : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Estado de conexión:  %@ "
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "État de la connexion :  %@ "
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Estado da ligação:  %@ "
-          }
-        }
-      }
-    },
     "Connection State: %@ " : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Estado de conexión: %@ "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "État de la connexion : %@ "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Estado da ligação: %@ "
           }
         }
@@ -710,19 +682,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomía actual en pantalla del vehículo:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Affichage actuel de l'autonomie du véhicule :"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomia atual no ecrã do veículo:"
           }
         }
@@ -734,26 +706,45 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Fecha"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Date"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Data"
           }
         }
       }
     },
     "Device/Data Mis-Match" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discrepancia de dispositivo/datos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incompatibilité appareil/données"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incompatibilidade de dispositivo/dados "
+          }
+        }
+      }
     },
     "Disconnect OBD-II" : {
       "localizations" : {
@@ -787,19 +778,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Distancia restante hasta vaciar: "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomie restante : "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Distância restante até esvaziar: "
           }
         }
@@ -809,19 +800,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomía desde repostaje: %@  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomie depuis le plein : %@  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomia desde o abastecimento: %@  "
           }
         }
@@ -833,19 +824,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "DRTE desde reinicio:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "DRTE depuis la réinitialisation :"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "DRTE desde a reposição:"
           }
         }
@@ -857,19 +848,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Información de DRTE_Helper"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Infos sur l'app DRTE_Helper"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Informações da app DRTE_Helper"
           }
         }
@@ -879,19 +870,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomía desde reinicio: "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomie depuis la réinitialisation : "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Autonomia desde a reposição: "
           }
         }
@@ -901,52 +892,42 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Valor de autonomía"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Valeur d'autonomie"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Valor de autonomia"
           }
         }
       }
     },
     "DTE: %@" : {
-
-    },
-    "DTE: %@ | ~MPG: %lf  " : {
-      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "DTE: %1$@ | ~MPG: %2$lf  "
-          }
-        },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DTE: %1$@ | ~MPG: %2$lf  "
+            "state" : "translated",
+            "value" : "DTE: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DTE : %1$@ | ~MPG : %2$lf  "
+            "state" : "translated",
+            "value" : "DTE: %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "DTE: %1$@ | ~MPG: %2$lf  "
+            "state" : "translated",
+            "value" : "DTE: %@"
           }
         }
       }
@@ -956,6 +937,24 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "DTE: %1$@ | TotDist: %2$@ "
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DTE: %1$@ | TotDist: %2$@ "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DTE: %1$@ | TotDist: %2$@ "
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
             "value" : "DTE: %1$@ | TotDist: %2$@ "
           }
         }
@@ -990,19 +989,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Emoji favorito"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Emoji favori"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Emoji favorito"
           }
         }
@@ -1014,19 +1013,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Vista previa de formato"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Aperçu du format"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Pré-visualização do formato"
           }
         }
@@ -1038,19 +1037,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Región de formato"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Région de formatage"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Região de formatação"
           }
         }
@@ -1060,19 +1059,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Configuración de combustible"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Configuration du carburant"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Configuração de combustível"
           }
         }
@@ -1082,19 +1081,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Consumo desde ajustes:  %@  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Consommation des réglages :  %@  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Consumo das definições:  %@  "
           }
         }
@@ -1104,19 +1103,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Valor de consumo:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Valeur de consommation :"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Valor de consumo:"
           }
         }
@@ -1126,19 +1125,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nivel del depósito:  N/D  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Niveau du réservoir :  N/D  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nível do depósito:  N/D  "
           }
         }
@@ -1148,19 +1147,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nivel del depósito: %@ %%"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Niveau du réservoir : %@ %%"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nível do depósito: %@ %%"
           }
         }
@@ -1179,19 +1178,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "La aplicación iOS DRTE_Helper (\"Distance Remaining To Empty\") se utiliza para calcular la autonomía restante (\"Distance To Empty\") en furgonetas MB Sprinter™ con depósito de combustible no original (no OEM). Los cálculos se basan en las lecturas OBDII de \"Nivel de combustible\", \"Velocidad del vehículo\" y \"Tasa de consumo de combustible del motor\". La DRTE se calcula utilizando la velocidad y la tasa de consumo para obtener un consumo medio en \"MPG/L/100 km\". El porcentaje de combustible restante en el depósito se multiplica por la capacidad del depósito para obtener el volumen de combustible disponible. Las unidades de volumen disponibles se multiplican por el consumo medio para calcular la DRTE. La capacidad del depósito es constante y el \"Nivel de combustible\" es preciso siempre que exista una conexión OBDII con la aplicación. Una lectura media más precisa depende de que la aplicación esté conectada activamente durante la conducción. Para obtener una estimación puntual, introduzca el consumo medio (MPG/L/100 km) mostrado en el ordenador de viaje del vehículo y active la opción manual de MPG/L/100 km.\n\nDeslice el teclado hacia abajo para cerrarlo y guardar el valor introducido.\n\nMantenga pulsados los círculos de información para mantenerlos abiertos, o pulse brevemente para que se cierren automáticamente.\n\nEn los ajustes hay una opción de uso simplificado que permite introducir la autonomía directamente desde los ajustes de viaje del vehículo, sin necesidad de OBDII.\n\nConsideré extraer la autonomía reportada por \"mercedes.me\", pero es un servicio de pago de \"Mercedes™\" cuyo coste resulta prohibitivo para esta aplicación.\n\nEl widget se actualizará cada 10 minutos aproximadamente según el límite de actualización de iOS; he incluido un botón de actualización manual. iOS limita las actualizaciones a unas 40-70 al día. El widget se puede añadir a los ajustes de CarPlay; la flecha de actualización y los botones Conectar/Desconectar no están disponibles con el vehículo en movimiento.\n"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "L'application iOS DRTE_Helper (Distance Remaining To Empty) permet de calculer l'autonomie restante (Distance To Empty) sur les fourgons MB Sprinter™ équipés d'un réservoir de carburant non d'origine (non OEM). Les calculs reposent sur les données OBDII suivantes : le niveau de carburant, la vitesse du véhicule et le taux de consommation de carburant du moteur. La DRTE est calculée en utilisant la vitesse et le taux de consommation pour déterminer une consommation moyenne en MPG ou en L/100 km. Le pourcentage de carburant restant dans le réservoir est multiplié par la capacité du réservoir afin d'obtenir le volume de carburant restant. Les unités de volume disponibles sont ensuite multipliées par la consommation moyenne pour obtenir la DRTE. La capacité du réservoir est une constante, et le niveau de carburant est précis dès lors qu'il existe une connexion OBDII avec l'application. Pour obtenir une mesure de consommation moyenne plus précise, l'application doit rester activement connectée pendant la conduite. Pour obtenir une estimation ponctuelle, saisissez la consommation moyenne (MPG/L/100 km) affichée sur l'ordinateur de bord du trajet et activez l'option de saisie manuelle des MPG/L/100 km.  \n\nFaites glisser le clavier vers le bas pour le fermer et enregistrer la valeur saisie.\n\nMaintenez l'appui sur les icônes d'information pour les garder ouvertes, ou appuyez brièvement pour une fermeture automatique.\n\nLes réglages proposent une option d'utilisation simplifiée permettant de saisir directement l'autonomie depuis les paramètres de trajet du véhicule, sans OBDII.\n\nJ'ai envisagé d'extraire l'autonomie affichée dans mercedes.me, mais Mercedes™ facture cet accès à un coût prohibitif pour cette application.\n\n Le widget se met à jour environ toutes les 10 minutes selon le budget d'actualisation d'iOS, et j'ai ajouté un bouton d'actualisation manuelle. iOS limite ce nombre à 40–70 actualisations par jour. Le widget peut être ajouté dans les réglages “CarPlay”, mais la flèche d'actualisation ainsi que les boutons Connecter/Déconnecter sont indisponibles lorsque le véhicule est en mouvement."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "A aplicação iOS DRTE_Helper (\"Distance Remaining To Empty\") é utilizada para calcular a autonomia restante (\"Distance To Empty\") em furgões MB Sprinter™ com depósito de combustível não original (não OEM). Os cálculos baseiam-se nas leituras OBDII de \"Nível de combustível\", \"Velocidade do veículo\" e \"Taxa de consumo de combustível do motor\". A DRTE é calculada utilizando a velocidade e a taxa de consumo para obter uma média de consumo em \"MPG/L/100 km\". A percentagem de combustível restante no depósito é multiplicada pela capacidade do depósito para obter o volume de combustível disponível. As unidades de volume disponíveis são multiplicadas pelo consumo médio para obter a DRTE. A capacidade do depósito é uma constante e o \"Nível de combustível\" é preciso sempre que exista uma ligação OBDII à aplicação. Uma leitura média mais exata depende de a aplicação estar ativamente ligada durante a condução. Para obter uma estimativa pontual, introduza o consumo médio (MPG/L/100 km) apresentado no computador de bordo do veículo e ative a definição manual de MPG/L/100 km.\n\nDeslize o teclado para baixo para o fechar e guardar o valor introduzido.\n\nMantenha premidos os círculos de informação para os manter abertos, ou toque brevemente para fechar automaticamente.\n\nExiste uma opção nas definições para utilização simplificada que permite introduzir a autonomia a partir das definições de viagem do veículo, sem necessidade de OBDII.\n\nConsiderei extrair a autonomia apresentada no \"mercedes.me\", mas trata-se de um serviço pago da \"Mercedes™\" financeiramente proibitivo para esta aplicação.\n\nO widget é atualizado a cada 10 minutos aproximadamente, consoante o limite de atualizações do iOS; incluí um botão de atualização manual. O iOS limita a 40–70 atualizações diárias. O widget pode ser adicionado às definições do CarPlay; a seta de atualização e os botões Conectar/Desconectar não estão disponíveis com o veículo em movimento.\n"
           }
         }
@@ -1210,19 +1209,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Estos adaptadores OBD2 se han probado y funcionan correctamente. Esto no constituye una recomendación de ningún adaptador OBD2 en particular.\n\nvLinker MC+  BLE+Bluetooth\nVEEPeak OBD-II Scan Tool\n\nEstos adaptadores no funcionan actualmente:\nDA 100 "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Ces adaptateurs OBD2 ont été testés et se sont révélés fonctionnels. Ceci ne constitue pas une recommandation d'un adaptateur OBD2 en particulier.\n\nvLinker MC+  BLE+Bluetooth\nVEEPeak OBD-II Scan Tool\n\nCes adaptateurs ne sont actuellement pas fonctionnels :\nDA 100 "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Estes adaptadores OBD2 foram testados e funcionam corretamente. Isto não constitui uma recomendação de qualquer adaptador OBD2 em particular.\n\nvLinker MC+  BLE+Bluetooth\nVEEPeak OBD-II Scan Tool\n\nEstes adaptadores não estão atualmente a funcionar:\nDA 100 "
           }
         }
@@ -1241,19 +1240,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "        \nAviso legal sobre marcas comerciales y propiedad intelectual\n\nEsta aplicación se ha desarrollado de forma independiente y no está afiliada, autorizada, mantenida, patrocinada ni respaldada por Mercedes-Benz Group AG, Mercedes-Benz AG, Mercedes-Benz Vans ni ninguna de sus filiales o subsidiarias.\n\n\"MB\", \"Mercedes-Benz\", \"Mercedes.me\" y \"Sprinter\" son marcas registradas (™) propiedad de Mercedes-Benz Group AG (o de sus respectivos titulares de derechos). Cualquier uso de estos nombres comerciales, designaciones de modelos o imágenes asociadas dentro de esta aplicación tiene como único fin identificar y describir modelos de vehículos, piezas o servicios compatibles conforme a los principios de uso legítimo. No se reclama propiedad ni relación oficial alguna respecto a la propiedad intelectual de Mercedes-Benz."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Clause de non-responsabilité relative aux marques déposées et à la propriété intellectuelle\n\nLa présente application a été développée en toute indépendance et n'est en aucun cas affiliée à Mercedes-Benz Group AG, Mercedes-Benz AG, Mercedes-Benz Vans ou à l'une quelconque de leurs sociétés affiliées ou filiales, ni autorisée, exploitée, parrainée ou approuvée par ces dernières.\n\n« MB », « Mercedes-Benz », « Mercedes.me » et « Sprinter » constituent des marques déposées (™) détenues par Mercedes-Benz Group AG (ou par leurs titulaires de droits respectifs). Toute mention de ces dénominations protégées, des références de modèles ou des éléments visuels associés au sein de la présente application a pour objet exclusif l'identification et la description de modèles de véhicules, de pièces détachées ou de prestations compatibles, conformément aux exceptions légales relatives à la référence nécessaire. Aucune revendication de propriété ni aucun lien officiel n'est allégué à l'égard des droits de propriété intellectuelle de Mercedes-Benz."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "        \nAviso legal sobre marcas registadas e propriedade intelectual\n\nEsta aplicação foi desenvolvida de forma independente e não é afiliada, autorizada, mantida, patrocinada ou aprovada pela Mercedes-Benz Group AG, Mercedes-Benz AG, Mercedes-Benz Vans ou por qualquer uma das suas afiliadas ou subsidiárias.\n\n\"MB\", \"Mercedes-Benz\", \"Mercedes.me\" e \"Sprinter\" são marcas registadas (™) detidas pela Mercedes-Benz Group AG (ou pelos respetivos titulares de direitos). Qualquer utilização destes nomes registados, designações de modelos ou imagens associadas nesta aplicação destina-se exclusivamente a identificar e descrever modelos de veículos, peças ou serviços compatíveis ao abrigo dos princípios de utilização justa. Não é reivindicada qualquer propriedade ou relação oficial relativamente à propriedade intelectual da Mercedes-Benz."
           }
         }
@@ -1272,19 +1271,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Borra los contadores de consumo de combustible a largo plazo. Esto borra los contadores usados para calcular la pantalla grande de DTE.  \nDebe DETENER la consulta en la pantalla principal antes de borrar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Efface les compteurs de consommation à long terme. Cela efface les compteurs utilisés pour calculer le grand affichage DTE.  \nVous devez ARRÊTER l'interrogation sur l'écran principal avant d'effacer"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Limpa os contadores de consumo de combustível a longo prazo. Isto limpa os contadores usados para calcular o ecrã grande de DTE.  \nDeve PARAR a consulta no ecrã principal antes de limpar"
           }
         }
@@ -1301,19 +1300,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Borra los acumuladores desde el último repostaje. Se borran automáticamente si aumenta el porcentaje de combustible en el depósito.\nDebe DETENER la consulta en la pantalla principal antes de borrar"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Efface les accumulateurs depuis le dernier plein. Ils s'effacent automatiquement si le pourcentage de carburant du réservoir augmente.\nVous devez ARRÊTER l'interrogation sur l'écran principal avant d'effacer"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Limpa os acumuladores desde o último abastecimento. São limpos automaticamente se a percentagem de combustível no depósito aumentar.\nDeve PARAR a consulta no ecrã principal antes de limpar"
           }
         }
@@ -1328,6 +1327,24 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Use NHTS API to identify Make, Mode, and Year of vehicle. Works for US only, turn off to stop access to external site. "
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use la API de NHTSA para identificar la marca, el modelo y el año del vehículo. Funciona solo en EE. UU.; desactívela para detener el acceso al sitio externo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez l'API NHTSA pour identifier la marque, le modèle et l'année du véhicule. Fonctionne uniquement aux États-Unis, désactivez-la pour bloquer l'accès au site externe."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilize a API NHTSA para identificar a marca, o modelo e o ano do veículo. Funciona apenas nos EUA; desative para impedir o acesso ao site externo."
           }
         }
       }
@@ -1345,19 +1362,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacidad del depósito original (OEM) en galones o litros según el selector de unidades en Configuración regional. Puede consultar la capacidad usando un decodificador de VIN como este\n\nwww.edmunds.com/how-to/how-to-quickly-decode-your-vin.html\n\nEsto no constituye una recomendación de este servicio."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacité du réservoir d'origine (OEM) en gallons ou en litres selon le sélecteur d'unités dans Configuration régionale. Vous pouvez rechercher la capacité à l'aide d'un décodeur VIN comme celui-ci\n\nwww.edmunds.com/how-to/how-to-quickly-decode-your-vin.html\n\nCeci ne constitue pas une recommandation de ce service."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacidade do depósito original (OEM) em galões ou litros, consoante o seletor de unidades na Configuração regional. Pode consultar a capacidade utilizando um descodificador de VIN como este\n\nwww.edmunds.com/how-to/how-to-quickly-decode-your-vin.html\n\nIsto não constitui uma recomendação deste serviço."
           }
         }
@@ -1376,19 +1393,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Usar el consumo medio introducido para calcular la DTE. Cuando esté activado, los campos que lo usen se resaltarán en azul."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Utiliser la consommation moyenne saisie pour calculer la DTE. Lorsqu'elle est activée, les champs concernés sont surlignés en bleu."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Usar o consumo médio introduzido para calcular a DTE. Quando ativada, os campos que utilizam este valor ficam destacados a azul."
           }
         }
@@ -1407,19 +1424,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Introduzca el valor de consumo medio de su odómetro de viaje para calcular manualmente la DTE en lugar de usar los contadores OBDII."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Saisissez la consommation moyenne de votre compteur journalier pour calculer manuellement la DTE au lieu d'utiliser les compteurs OBDII."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Introduza o valor de consumo médio do conta-quilómetros parcial para calcular manualmente a DTE em vez de utilizar os contadores OBDII."
           }
         }
@@ -1438,19 +1455,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Intervalo de consulta entre solicitudes al adaptador OBDII; por lo general, 1 segundo es adecuado.  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Intervalle d'interrogation entre les requêtes vers l'adaptateur OBDII ; en général, 1 seconde convient bien.  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Intervalo de consulta entre pedidos ao adaptador OBDII; de modo geral, 1 segundo é adequado.  "
           }
         }
@@ -1469,19 +1486,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "La reanudación automática debería volver a conectar el adaptador OBDII automáticamente. Actualmente no funciona y podría implementarse en una futura versión. "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "La reprise automatique devrait reconnecter automatiquement l'adaptateur OBDII. Cette fonction n'est pas opérationnelle actuellement et pourra être ajoutée dans une future version. "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "A retoma automática da sessão deverá voltar a ligar automaticamente o adaptador OBDII. Atualmente não funciona e poderá ser implementada numa versão futura. "
           }
         }
@@ -1500,19 +1517,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "AFE = Consumo acumulado   Conteo es el número de muestras tomadas. AFE ÷ conteo para obtener el consumo medio.  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "AFE = Consommation cumulée   Total correspond au nombre d'échantillons prélevés. AFE ÷ total pour obtenir la consommation moyenne.  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "AFE = Consumo acumulado   Contagem é o número de amostras recolhidas. AFE ÷ contagem para obter o consumo médio.  "
           }
         }
@@ -1531,19 +1548,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "AFE: Consumo acumulado   Conteo: Número de muestras tomadas. FE: Consumo de combustible Restante: Combustible restante DTE: Distancia hasta vaciar MPG: Millas por galón  LPK: Litros cada 100 kilómetros"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "AFE : Consommation cumulée   Total : Nombre d'échantillons prélevés. FE : Consommation Restant : Carburant restant DTE : Autonomie restante MPG : Miles par gallon  LPK : Litres aux 100 kilomètres"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "AFE: Consumo acumulado   Contagem: Número de amostras recolhidas. FE: Consumo de combustível Restante: Combustível restante DTE: Distância até esvaziar MPG: Milhas por galão  LPK: Litros por 100 quilómetros"
           }
         }
@@ -1562,19 +1579,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "No usar OBD2 para calcular la distancia restante; usar cálculo simple basado en la nueva capacidad del depósito. "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Ne pas utiliser l'OBD2 pour calculer l'autonomie restante ; utiliser un calcul simple basé sur la nouvelle capacité du réservoir. "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Não utilizar OBD2 para calcular a distância restante; utilizar cálculo simples com base na nova capacidade do depósito. "
           }
         }
@@ -1593,19 +1610,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nueva capacidad del depósito de combustible en galones o litros según el selector de unidades en Configuración regional.  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nouvelle capacité du réservoir de carburant en gallons ou en litres selon le sélecteur d'unités dans Configuration régionale.  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nova capacidade do depósito de combustível em galões ou litros, consoante o seletor de unidades na Configuração regional.  "
           }
         }
@@ -1624,19 +1641,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Selección de unidades para visualización o cálculo: (desactivado) para \"US MPG\", (activado) para \"L/110K\" o \"Imperial MPG\" para británico. "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Sélection du type d'unités pour l'affichage ou le calcul : (désactivé) pour « US MPG », (activé) pour « L/110K » ou « Imperial MPG » pour le système britannique. "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Seleção do tipo de unidades para visualização ou cálculo: (desativado) para \"US MPG\", (ativado) para \"L/110K\" ou \"Imperial MPG\" para britânico. "
           }
         }
@@ -1652,6 +1669,24 @@
             "state" : "new",
             "value" : "Use and store a unique ID (not human readable) to be used to check if app data is for connected vehicle. Effective after next OBDII connection."
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar y almacenar un ID único (no legible por humanos) para comprobar si los datos de la aplicación corresponden a un vehículo conectado. Vigente tras la próxima conexión OBDII."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser et enregistrer un identifiant unique (non lisible par l'homme) pour vérifier si les données de l'application concernent un véhicule connecté. Effectif après la prochaine connexion OBDII."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilizar e guardar um ID único (não legível por humanos) para verificar se os dados da aplicação pertencem a um veículo conectado. Em vigor após a próxima ligação OBDII."
+          }
         }
       }
     },
@@ -1661,19 +1696,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Galones imperiales"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Gallons impériaux"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Galões imperiais"
           }
         }
@@ -1683,19 +1718,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Información"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Infos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Informação"
           }
         }
@@ -1707,19 +1742,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Idioma"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Langue"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Idioma"
           }
         }
@@ -1729,19 +1764,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Legal"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Mentions légales"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Informação legal"
           }
         }
@@ -1753,19 +1788,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Información legal"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Informations légales"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Informações legais"
           }
         }
@@ -1777,19 +1812,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Litros"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Litres"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Litros"
           }
         }
@@ -1823,35 +1858,6 @@
         }
       }
     },
-    "LocalizationSetup" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Localization Setup"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Configuración regional"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Configuration régionale"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Configuração regional"
-          }
-        }
-      }
-    },
     "MIT_License" : {
       "comment" : "The MIT License for the SwiftOBD2 project.",
       "extractionState" : "extracted_with_value",
@@ -1865,19 +1871,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     \nPor la presente se concede permiso, de forma gratuita, a cualquier persona que obtenga una copia de este software y de los archivos de documentación asociados (el \"Software\"), para utilizar el Software sin restricción, incluyendo sin limitación los derechos a usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y/o vender copias del Software, y a permitir a las personas a las que se les proporcione el Software a hacer lo mismo, sujeto a las siguientes condiciones:\n\nEl aviso de copyright anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del Software.\n\nEL SOFTWARE SE PROPORCIONA \"TAL CUAL\", SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUYENDO PERO NO LIMITADO A GARANTÍAS DE COMERCIALIZACIÓN, IDONEIDAD PARA UN PROPÓSITO PARTICULAR E INCUMPLIMIENTO. EN NINGÚN CASO LOS AUTORES O TITULARES DEL COPYRIGHT SERÁN RESPONSABLES DE NINGUNA RECLAMACIÓN, DAÑOS U OTRAS RESPONSABILIDADES, YA SEA EN UNA ACCIÓN DE CONTRATO, AGRAVIO O CUALQUIER OTRO MOTIVO, DERIVADAS DE, FUERA DE O EN CONEXIÓN CON EL SOFTWARE O EL USO U OTRO TIPO DE ACCIONES EN EL SOFTWARE."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "L'autorisation est accordée, gratuitement, à toute personne obtenant une copie de ce logiciel et des fichiers de documentation associés (le « Logiciel »), de traiter le Logiciel sans restriction, y compris, sans limitation, les droits d'utiliser, de copier, de modifier, de fusionner, de publier, de distribuer, de concéder en sous-licence et/ou de vendre des copies du Logiciel, et d'autoriser les personnes auxquelles le Logiciel est fourni à le faire, sous réserve des conditions suivantes :\n\nL'avis de droit d'auteur ci-dessus et le présent avis d'autorisation doivent être inclus dans toutes les copies ou parties substantielles du Logiciel.\n\nLE LOGICIEL EST FOURNI « TEL QUEL », SANS GARANTIE D'AUCUNE SORTE, EXPRESSE OU IMPLICITE, Y COMPRIS, MAIS SANS S'Y LIMITER, LES GARANTIES DE QUALITÉ MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER ET D'ABSENCE DE CONTREFAÇON. EN AUCUN CAS LES AUTEURS OU TITULAIRES DU DROIT D'AUTEUR NE SERONT RESPONSABLES DE TOUTE RÉCLAMATION, DE TOUT DOMMAGE OU DE TOUTE AUTRE RESPONSABILITÉ, QUE CE SOIT DANS LE CADRE D'UNE ACTION CONTRACTUELLE, DÉLICTUELLE OU AUTRE, DÉCOULANT DE, HORS DE OU EN RELATION AVEC LE LOGICIEL OU L'UTILISATION OU D'AUTRES INTERACTIONS AVEC LE LOGICIEL."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "     \nÉ concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia deste software e dos ficheiros de documentação associados (o \"Software\"), para lidar com o Software sem restrições, incluindo, sem limitação, os direitos de utilizar, copiar, modificar, fundir, publicar, distribuir, sublicenciar e/ou vender cópias do Software, e permitir às pessoas a quem o Software é fornecido que o façam, sujeito às seguintes condições:\n\nO aviso de direitos de autor acima e este aviso de permissão devem ser incluídos em todas as cópias ou partes substanciais do Software.\n\nO SOFTWARE É FORNECIDO \"TAL COMO ESTÁ\", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO A, GARANTIAS DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM DETERMINADO FIM E NÃO INFRAÇÃO. EM NENHUM CASO OS AUTORES OU TITULARES DOS DIREITOS DE AUTOR SERÃO RESPONSÁVEIS POR QUALQUER RECLAMAÇÃO, DANOS OU OUTRA RESPONSABILIDADE, QUER NUMA AÇÃO CONTRATUAL, DELITUAL OU OUTRA, DECORRENTE DE, FORA DE OU EM LIGAÇÃO COM O SOFTWARE OU A UTILIZAÇÃO OU OUTRAS INTERAÇÕES NO SOFTWARE."
           }
         }
@@ -1896,19 +1902,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "    \nLicencia MIT\n    \n\nDRTE_Helper\nCopyright (c) 2026 Steve Richards\n"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "    \nLicence MIT\n    \n\nDRTE_Helper\nCopyright (c) 2026 Steve Richards\n"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "    \nLicença MIT\n    \n\nDRTE_Helper\nCopyright (c) 2026 Steve Richards\n"
           }
         }
@@ -1927,19 +1933,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "\nLicencia MIT\n\nBiblioteca SwiftOBD2\nCopyright (c) 2024 Kemo Konteh\n"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "\nLicence MIT\n\nBibliothèque SwiftOBD2\nCopyright (c) 2024 Kemo Konteh\n"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "\nLicença MIT\n\nBiblioteca SwiftOBD2\nCopyright (c) 2024 Kemo Konteh\n"
           }
         }
@@ -1949,19 +1955,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nueva capacidad del depósito:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nouvelle capacité du réservoir :"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nova capacidade do depósito:"
           }
         }
@@ -1971,19 +1977,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nueva capacidad"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nouvelle capacité"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nova capacidade"
           }
         }
@@ -1996,34 +2002,23 @@
             "state" : "new",
             "value" : "NFE: TotDist: %1$@  | ToTFuelused: %2$@ | NewFE: %3$@ "
           }
-        }
-      }
-    },
-    "NFE: TotDist: %@  | ToTFuelused: %@ NewFE: %@ " : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "NFE: TotDist: %1$@  | ToTFuelused: %2$@ NewFE: %3$@ "
-          }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "NFE: DistTot: %1$@  | CombUsadoTot: %2$@ NuevoFE: %3$@ "
+            "state" : "translated",
+            "value" : "NFE: DistTot: %1$@  | CombUsadoTot: %2$@ | NuevoFE: %3$@ "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "NFE : DistTot : %1$@  | CarbUtilTot : %2$@ NouvFE : %3$@ "
+            "state" : "translated",
+            "value" : "NFE : DistTot : %1$@  | CarbUtilTot : %2$@ | NouvFE : %3$@ "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "NFE: DistTot: %1$@  | CombUsadoTot: %2$@ NovoFE: %3$@ "
+            "state" : "translated",
+            "value" : "NFE: DistTot: %1$@  | CombUsadoTot: %2$@ | NovoFE: %3$@ "
           }
         }
       }
@@ -2034,19 +2029,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Número"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Nombre"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Número"
           }
         }
@@ -2056,19 +2051,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacidad del depósito original (OEM):"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacité du réservoir d'origine (OEM) :"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacidade do depósito original (OEM):"
           }
         }
@@ -2078,19 +2073,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacidad OEM"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacité OEM"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Capacidade OEM"
           }
         }
@@ -2100,52 +2095,67 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Anular el consumo calculado"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Remplacer la consommation calculée"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Substituir o consumo calculado"
           }
         }
       }
     },
-    "Polling Interval" : {
-      "extractionState" : "stale",
+    "Polling Interval in Seconds" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Intervalo de consulta"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Intervalle d'interrogation"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Intervalo de consulta"
           }
         }
       }
     },
-    "Polling Interval in Seconds" : {
-
-    },
     "Polling: %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polling: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polling: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polling: %@"
+          }
+        }
+      }
     },
     "privacyPolicy" : {
       "comment" : "Privacy Policy and Support for DRTE_Helper",
@@ -2157,6 +2167,24 @@
             "state" : "new",
             "value" : "  Privacy Policy & Support for: DRTE_Helper\n\n  Effective Date: December 18, 2026\n  Privacy Policy\n\n  DRTE_Helper - (\"we,\" \"our,\" or \"us\") is developed by Steve Richards. We respect your privacy and are committed to protecting it.\n\n  Data Collection: DRTE_Helper does not collect, store, transmit, or share any personal information, usage data, analytics, or device identifiers. Any information or settings you create within the app remain stored locally on your device and are never accessible to us.\n  This app does make use of and store a unique vehicle ID which is used to verify the app data is from the current vehicle. You can turn this feature off in Settings in which case this check will not be made and nothing will be stored to uniquely identify the vehicle.\n\n  Third-Party Services: This app does not use third-party analytics, advertising networks, or tracking SDKs. This app does make use of \"https://vpic.nhtsa.dot.gov/\" to get vehicle Make, Model, and  ModelYear based on vehicle VIN. You can disable this access in Settings.\n\n\n\n  Children’s Privacy: Because we do not collect any data, we do not knowingly collect personal information from anyone, including children under the age of 13.\n\n  Changes to This Policy: If we ever update this privacy policy, we will post the revised version on this page with an updated effective date.\n  \n  App Support & Contact:\n\n  If you have questions about this privacy policy, encounter a bug, or need support with DRTE_Helper, please contact us at:\n\n      Email: drte-support@devadu.com\n      Developer: Steve Richards\n\n      Https://github.com/strichards/DRTE_Helper\n"
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad y soporte para: DRTE_Helper\n\nFecha de entrada en vigor: 18 de diciembre de 2026\n\nPolítica de privacidad\n\nDRTE_Helper (\"nosotros\", \"nuestro\" o \"nos\") es desarrollada por Steve Richards. Respetamos su privacidad y nos comprometemos a protegerla.\nRecopilación de datos: DRTE_Helper no recopila, almacena, transmite ni comparte ninguna información personal, datos de uso, analíticas ni identificadores de dispositivos. Cualquier información o configuración que cree dentro de la aplicación permanece almacenada localmente en su dispositivo y nunca es accesible para nosotros.\nEsta aplicación utiliza y almacena un identificador único del vehículo que se usa para verificar que los datos de la aplicación provienen del vehículo actual. Puede desactivar esta función en Ajustes; en ese caso, no se realizará esta comprobación y no se almacenará nada para identificar el vehículo de forma única.\n\nServicios de terceros: Esta aplicación no utiliza herramientas de análisis de terceros, redes publicitarias ni SDK de seguimiento. Esta aplicación utiliza \"https://vpic.nhtsa.dot.gov/\" para obtener la marca, el modelo y el año del modelo del vehículo según su número de identificación (VIN). Puede desactivar este acceso en Ajustes.\n\nPrivacidad de los niños: Debido a que no recopilamos ningún dato, no recopilamos intencionalmente información personal de nadie, incluidos los niños menores de 13 años.\n\nCambios en esta política: Si alguna vez actualizamos esta política de privacidad, publicaremos la versión revisada en esta página con una fecha de entrada en vigor actualizada.\n\nSoporte de la aplicación y contacto:\n\nSi tiene preguntas sobre esta política de privacidad, encuentra algún error o necesita soporte con DRTE_Helper, póngase en contacto con nosotros en:\n\n• Correo electrónico: drte-support@devadu.com\n• Desarrollador: Steve Richards\n• Sitio web: https://github.com/strichards/DRTE_Helper"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité et assistance pour : DRTE_Helper\n\nDate d'entrée en vigueur : 18 Décembre 2026\n\nPolitique de confidentialité\n\nDRTE_Helper (« nous », « notre » ou « nos ») est développé par Steve Richards. Nous respectons votre vie privée et nous nous engageons à la protéger.\n\nCollecte de données:\n DRTE_Helper ne collecte, ne stocke, ne transmet ni ne partage aucune information personnelle, donnée d'utilisation, donnée analytique ou identifiant d'appareil. Toutes les informations ou tous les paramètres que vous créez dans l'application restent stockés localement sur votre appareil et ne nous sont jamais accessibles.\n Cette application utilise et stocke un identifiant unique de véhicule qui sert à vérifier que les données de l'application proviennent bien du véhicule actuel. Vous pouvez désactiver cette fonctionnalité dans les Paramètres ; dans ce cas, cette vérification ne sera pas effectuée et rien ne sera stocké pour identifier le véhicule de manière unique.\nServices tiers : Cette application n'utilise pas d'outils d'analyse tiers, de réseaux publicitaires ni de SDK de suivi. Cette application utilise « https://vpic.nhtsa.dot.gov/ » pour obtenir la marque, le modèle et l'année-modèle du véhicule à partir de son numéro d'identification (VIN). Vous pouvez désactiver cet accès dans les Paramètres.\n\nConfidentialité des enfants :\n Étant donné que nous ne collectons aucune donnée, nous ne collectons pas sciemment d'informations personnelles auprès de qui que ce soit, y compris des enfants de moins de 13 ans.\n\nModifications de cette politique : Si nous mettons à jour cette politique de confidentialité, nous publierons la version révisée sur cette page avec une nouvelle date d'entrée en vigueur.\n\nAssistance et contact de l'application :\n\nSi vous avez des questions concernant cette politique de confidentialité, si vous rencontrez un bug ou si vous avez besoin d'aide avec DRTE_Helper, veuillez nous contacter à l'adresse suivante :\n\n• E-mail : drte-support@devadu.com\n• Développeur : Steve Richards\n• Site web : https://github.com/strichards/DRTE_Helper"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de Privacidade e Suporte para: DRTE_Helper\n\nData de entrada em vigor: 18 de dezembro de 2026\n\nPolítica de Privacidade\n\nA DRTE_Helper («nós», «nosso» ou «nossos») é desenvolvida por Steve Richards. Respeitamos a sua privacidade e estamos empenhados em protegê-la.\n\nRecolha de Dados: A DRTE_Helper não recolhe, armazena, transmite ou partilha quaisquer informações pessoais, dados de utilização, análises ou identificadores de dispositivos. Quaisquer informações ou definições que crie na aplicação permanecem armazenadas localmente no seu dispositivo e nunca nos são acessíveis.\nEsta aplicação utiliza e armazena um identificador único do veículo, que é usado para verificar se os dados da aplicação são provenientes do veículo atual. Pode desativar esta funcionalidade nas Definições; nesse caso, esta verificação não será efetuada e nada será armazenado para identificar o veículo de forma única.\n\nServiços de Terceiros: Esta aplicação não utiliza ferramentas de análise de terceiros, redes de publicidade ou SDKs de rastreamento. Esta aplicação utiliza «https://vpic.nhtsa.dot.gov/» para obter a Marca, o Modelo e o Ano do Modelo do veículo com base no número de identificação do veículo (VIN). Pode desativar este acesso nas Definições.\n\nPrivacidade das Crianças: Como não recolhemos quaisquer dados, não recolhemos intencionalmente informações pessoais de ninguém, incluindo crianças com menos de 13 anos.\n\nAlterações a Esta Política: Caso venhamos a atualizar esta política de privacidade, publicaremos a versão revista nesta página com uma data de entrada em vigor atualizada.\n\nSuporte da Aplicação e Contacto:\n\nSe tiver dúvidas sobre esta política de privacidade, encontrar um erro (bug) ou precisar de suporte com a DRTE_Helper, contacte-nos através de:\n\n• E-mail: drte-support@devadu.com\n• Programador: Steve Richards\n• Website: https://github.com/strichards/DRTE_Helper"
+          }
         }
       }
     },
@@ -2164,19 +2192,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Deslice hacia abajo para calcular y cerrar el teclado"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Glissez vers le bas pour calculer et fermer le clavier"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Deslize para baixo para calcular e fechar o teclado"
           }
         }
@@ -2188,19 +2216,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Actualizar widget"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Actualiser le widget"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Atualizar widget"
           }
         }
@@ -2212,19 +2240,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Región"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Région"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Região"
           }
         }
@@ -2234,19 +2262,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Reiniciar app"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Redémarrer l'app"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Reiniciar aplicação"
           }
         }
@@ -2258,19 +2286,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Ejecutar función principal de la app"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Exécuter la fonction principale de l'app"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Executar função principal da aplicação"
           }
         }
@@ -2280,47 +2308,85 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Ajustes"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Réglages"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Definições"
           }
         }
       }
     },
     "SFD: %@" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFD: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFD: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFD: %@"
+          }
+        }
+      }
     },
     "SFL: %@   | " : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFL: %@   | "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFL: %@   | "
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SFL: %@   | "
+          }
+        }
+      }
     },
     "Simple Interface (No OBDII)" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Interfaz simple (sin OBDII)"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Interface simplifiée (sans OBDII)"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Interface simples (sem OBDII)"
           }
         }
@@ -2332,19 +2398,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Predeterminado del sistema"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Par défaut du système"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Predefinição do sistema"
           }
         }
@@ -2356,19 +2422,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Este es un widget de ejemplo."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Ceci est un widget d'exemple."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Este é um widget de exemplo."
           }
         }
@@ -2380,19 +2446,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Hora: %@ "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Heure : %@ "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Hora: %@ "
           }
         }
@@ -2405,6 +2471,24 @@
             "state" : "new",
             "value" : "ToTFuelused: %1$@ NewFE: %2$@ "
           }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ToTFuelused: %1$@ NewFE: %2$@ "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ToTFuelused: %1$@ NewFE: %2$@ "
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ToTFuelused: %1$@ NewFE: %2$@ "
+          }
         }
       }
     },
@@ -2412,19 +2496,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Dist. recorrida desde reinicio: %@  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Dist. parcourue depuis réinit. : %@  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Dist. percorrida desde reposição: %@  "
           }
         }
@@ -2459,19 +2543,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Unidades"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Unités"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Unidades"
           }
         }
@@ -2481,19 +2565,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Unidades y rendimiento"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Unités et performances"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Unidades e desempenho"
           }
         }
@@ -2527,29 +2611,67 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "consumo por distancia"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "consommation par distance"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "consumo por distância"
           }
         }
       }
     },
     "Use NHTS Vehicle Info" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Información del vehículo de la NHTSA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Infos véhicule NHTSA"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Informações do veículo da NHTSA"
+          }
+        }
+      }
     },
     "Use Unique VehicleID" : {
-
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identificador único del vehículo "
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dentifiant unique du véhicule "
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identificador único do veículo "
+          }
+        }
+      }
     },
     "Vehicle Speed %@: %@ " : {
       "localizations" : {
@@ -2561,19 +2683,19 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Velocidad del vehículo %1$@: %2$@ "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Vitesse du véhicule %1$@ : %2$@ "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Velocidade do veículo %1$@: %2$@ "
           }
         }
@@ -2583,19 +2705,19 @@
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Velocidad del vehículo: N/D  "
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Vitesse du véhicule : N/D  "
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Velocidade do veículo: N/D  "
           }
         }

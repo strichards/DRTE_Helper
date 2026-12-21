@@ -2763,6 +2763,8 @@ struct AboutView: View {
             Added setting to not store vehicleID in app which eliminates verification check
             Added lookup of vehicle via VIN using NHTS API (US Vehicles)
             Removed setting for auto OBD2 reconnect\n
+     Build 20:
+            Refresh translations\n
       
      
      
