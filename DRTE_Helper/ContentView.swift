@@ -6,17 +6,17 @@
 //
 //  Created by Steve on 7/27/26 from sample code
 
-//TODO: ReTest and get working multiple PID and continous updates
-//TODO: Add Simple manual entry interface
-//TODO: finish Imperial/Metric display and GB Imperial gallons etc
-//TODO: (done) add Info Page credit SwiftOBD2 project and developer
-//TODO: update Info and About Pages with manual MPG, restart app info
-//TODO: (done) add license info
-//TODO: update project page info for submission
+///~~TODO: Add Simple manual entry interface
+///TODO: finish Imperial/Metric display and GB Imperial gallons etc
+///TODO: (done) add Info Page credit SwiftOBD2 project and developer
+///TODO: update Info and About Pages with manual MPG, restart app info
+///TODO: (done) add license info
+///TODO: update project page info for submission
+///TODO: (done) Add to settings (Manual MPG ) for not full time connection (also maybe tank percent or miles since last fill)
+///TODO: App Icon
 //TODO: Review swift UI guidlines to make sure package conforms
-//TODO: App Icon
 //TODO: Carplay
-//TODO: (done) Add to settings (Manual MPG ) for not full time connection (also maybe tank percent or miles since last fill)
+//TODO: ReTest and get working multiple PID and continous updates
 //TODO: (partial needs testing) Add setting for WillRestoreState True or False (RestoreState does not work as coded in library)
 //TODO: (re-try continous update )
 
@@ -28,7 +28,6 @@ import Foundation
 import UIKit
 import Observation
 import WidgetKit
-//import DH_MBtrip
 import CoreBluetooth
 
 
@@ -495,6 +494,7 @@ class ViewModel  {
     
 
     private func setupBindings() {
+        obdDebug(" === Trace === In ViewModel func setupBindings for  init.obdService ")
         obdService.$connectionState
             .receive(on: DispatchQueue.main)
             .assign(to: \.connectionState, on: self)
@@ -606,7 +606,7 @@ class ViewModel  {
                 stopConnection()
                 try await startConnection()
                 // ⚠️ SKIPPED if startConnection() throws an error:
-            //    if let vin = try await obdService.requestVIN() {
+                //    if let vin = try await obdService.requestVIN() {
                 ViewModel.shared.connStateChgd = true
                 // Pass the view model reference directly to the actor
                 // let poller = DataPoller(viewModel: viewModel)
@@ -1551,18 +1551,7 @@ actor DataPoller {
             }
              
             let speed1: Result<DecodeResult, DecodeError> =  await viewModel.fetchOBDDataSpeed()
-//            var speedDecoded: Double = 0.0
-//            switch speed1 {
-//                        //                      case .success(let speed):
-//                case .success(let speed):
-//                    obdDebug("In polling speed:  \(speed)")
-//                    obdDebug("In polling speed:  \(speed1)")
-//                    speedDecoded = speed.measurementResult?.value ?? 0.0
-//                case .failure(let error):
-//       //             let speed = 0.0
-//                    obdDebug("Error decoding OBD data speed: \(error)")
-//                    
-//            }
+ 
             
             
         // Thread-safe update back to Main actor view model
